@@ -1,14 +1,15 @@
+import Link from "next/link";
 import { SITE } from "@/constants";
 import { ArchIcon, MapPinIcon, WhatsAppIcon } from "@/components/icons";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 
 const LINKS = [
-  { href: "#que-es", label: "La pintura" },
-  { href: "#beneficios", label: "Beneficios" },
-  { href: "#galeria", label: "Antes y después" },
-  { href: "#para-quien", label: "Para quién es" },
-  { href: "#proceso", label: "Cómo trabajamos" },
-  { href: "#faq", label: "Preguntas frecuentes" },
+  { href: "/#que-es", label: "La pintura" },
+  { href: "/#beneficios", label: "Beneficios" },
+  { href: "/#galeria", label: "Antes y después" },
+  { href: "/#para-quien", label: "Para quién es" },
+  { href: "/#proceso", label: "Cómo trabajamos" },
+  { href: "/#faq", label: "Preguntas frecuentes" },
 ];
 
 export function SiteFooter() {
@@ -26,12 +27,12 @@ export function SiteFooter() {
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-8 pt-16 sm:px-8 sm:pt-20">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <a href="#inicio" className="inline-flex items-center gap-3" aria-label={`${SITE.name} — inicio`}>
+            <Link href="/#inicio" className="inline-flex items-center gap-3" aria-label={`${SITE.name} — inicio`}>
               <span className="grid h-11 w-11 place-items-center rounded-full border border-cream/25 bg-cream/5 text-ochre">
                 <ArchIcon className="h-6 w-6" />
               </span>
               <span className="font-display text-2xl leading-none">{SITE.name}</span>
-            </a>
+            </Link>
             <p className="mt-5 max-w-sm text-pretty text-sm leading-relaxed text-cream/65">
               Pintura a la cal artesanal para fachadas y exteriores. Un acabado
               natural, transpirable y de estilo villa para renovar tu casa en
@@ -49,12 +50,12 @@ export function SiteFooter() {
             <ul className="mt-5 space-y-3">
               {LINKS.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     className="text-sm text-cream/70 transition hover:text-cream"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -93,21 +94,27 @@ export function SiteFooter() {
               </li>
             </ul>
 
-            <a
-              href="#cotizar"
+            <Link
+              href="/#cotizar"
               className="mt-6 inline-flex items-center justify-center rounded-full bg-clay px-5 py-3 text-sm font-semibold text-cream transition hover:bg-clay-dark"
             >
               Cotizar mi fachada
-            </a>
+            </Link>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-cream/10 pt-6 text-xs text-cream/40 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {SITE.name}. Todos los derechos reservados.</p>
-          <p className="text-cream/35">
-            Sitio en construcción · Imágenes de muestra · Hecho a mano en
-            Valencia
-          </p>
+          <div className="flex flex-wrap items-center gap-4 text-cream/40">
+            <Link href="/privacidad" className="transition hover:text-cream">
+              Política de privacidad
+            </Link>
+            <span aria-hidden>·</span>
+            <p className="text-cream/35">
+              Sitio en construcción · Imágenes de muestra · Hecho a mano en
+              Valencia
+            </p>
+          </div>
         </div>
       </div>
     </footer>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useEffect, useRef, type ReactNode } from "react";
 import { track } from "@vercel/analytics";
 import { submitLead } from "@/lib/actions";
@@ -55,6 +56,7 @@ export function LeadForm() {
     initialLeadState,
   );
   const errors = state.fieldErrors;
+  const values = state.values;
   const lastTracked = useRef<number | null>(null);
 
   useEffect(() => {
@@ -194,6 +196,7 @@ export function LeadForm() {
                       required
                       autoComplete="name"
                       maxLength={80}
+                      defaultValue={values?.nombre ?? ""}
                       placeholder="Tu nombre"
                       className={fieldClass}
                       aria-invalid={Boolean(errors?.nombre)}
@@ -211,6 +214,7 @@ export function LeadForm() {
                       autoComplete="tel"
                       inputMode="tel"
                       maxLength={25}
+                      defaultValue={values?.telefono ?? ""}
                       placeholder="+58 412 000 0000"
                       className={fieldClass}
                       aria-invalid={Boolean(errors?.telefono)}
@@ -232,6 +236,7 @@ export function LeadForm() {
                       required
                       autoComplete="address-level2"
                       maxLength={120}
+                      defaultValue={values?.ubicacion ?? ""}
                       placeholder="Ciudad o zona"
                       className={fieldClass}
                       aria-invalid={Boolean(errors?.ubicacion)}
@@ -252,6 +257,7 @@ export function LeadForm() {
                         type="text"
                         inputMode="decimal"
                         maxLength={12}
+                        defaultValue={values?.metros_cuadrados ?? ""}
                         placeholder="120"
                         className={`${fieldClass} pr-11`}
                         aria-invalid={Boolean(errors?.metros_cuadrados)}
@@ -284,6 +290,7 @@ export function LeadForm() {
                     name="mensaje"
                     rows={4}
                     maxLength={1500}
+                    defaultValue={values?.mensaje ?? ""}
                     placeholder="Cuéntanos del estado de tu fachada, el color que imaginas o si tienes fotos para compartir."
                     className={`${fieldClass} resize-y`}
                     aria-invalid={Boolean(errors?.mensaje)}
@@ -338,7 +345,14 @@ export function LeadForm() {
 
                 <p className="text-center text-[0.68rem] leading-relaxed text-ink-soft/80">
                   Usamos tus datos solo para contactarte sobre tu cotización. Al
-                  enviar aceptas que te escribamos por WhatsApp o teléfono.
+                  enviar aceptas nuestra{" "}
+                  <Link
+                    href="/privacidad"
+                    className="underline decoration-clay/40 underline-offset-2 transition hover:text-clay"
+                  >
+                    política de privacidad
+                  </Link>{" "}
+                  y que te escribamos por WhatsApp o teléfono.
                 </p>
               </form>
             )}

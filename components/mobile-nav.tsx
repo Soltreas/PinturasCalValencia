@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { CloseIcon, MenuIcon } from "@/components/icons";
@@ -101,22 +102,22 @@ export function MobileNav({ items }: { items: NavItem[] }) {
             >
               <nav aria-label="Menú principal" className="flex flex-col">
                 {items.map((item) => (
-                  <a
+                  <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
                     className="rounded-md border-b border-line/70 py-4 font-display text-2xl text-ink transition hover:text-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 ))}
-                <a
-                  href="#cotizar"
+                <Link
+                  href="/#cotizar"
                   onClick={() => setOpen(false)}
                   className="mt-6 inline-flex items-center justify-center rounded-full bg-clay px-6 py-3.5 text-sm font-semibold tracking-wide text-cream transition hover:bg-clay-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
                 >
                   Cotizar ahora
-                </a>
+                </Link>
                 <p className="mt-5 text-center text-xs uppercase tracking-[0.22em] text-ink-soft">
                   Valencia, Venezuela
                 </p>

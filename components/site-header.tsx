@@ -1,12 +1,13 @@
+import Link from "next/link";
 import { MobileNav } from "@/components/mobile-nav";
 import { SITE } from "@/constants";
 
 const NAV_ITEMS = [
-  { href: "#que-es", label: "La pintura" },
-  { href: "#beneficios", label: "Beneficios" },
-  { href: "#galeria", label: "Antes y después" },
-  { href: "#proceso", label: "Cómo trabajamos" },
-  { href: "#faq", label: "Preguntas" },
+  { href: "/#que-es", label: "La pintura" },
+  { href: "/#beneficios", label: "Beneficios" },
+  { href: "/#galeria", label: "Antes y después" },
+  { href: "/#proceso", label: "Cómo trabajamos" },
+  { href: "/#faq", label: "Preguntas" },
 ];
 
 function BrandMark() {
@@ -29,8 +30,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-cream/85 backdrop-blur-md">
       <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a
-          href="#inicio"
+        <Link
+          href="/#inicio"
           className="group flex shrink-0 items-center gap-3"
           aria-label={`${SITE.name} — inicio`}
         >
@@ -43,30 +44,30 @@ export function SiteHeader() {
               Pintura a la cal
             </span>
           </span>
-        </a>
+        </Link>
 
         <nav aria-label="Navegación principal" className="hidden lg:block">
           <ul className="flex items-center gap-7">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
                   className="text-[0.82rem] font-medium tracking-wide text-ink-soft transition hover:text-clay"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href="#cotizar"
+          <Link
+            href="/#cotizar"
             className="hidden items-center justify-center rounded-full bg-clay px-5 py-2.5 text-[0.82rem] font-semibold tracking-wide text-cream shadow-sm transition hover:bg-clay-dark sm:inline-flex"
           >
             Cotizar ahora
-          </a>
+          </Link>
           <MobileNav items={NAV_ITEMS} />
         </div>
       </div>

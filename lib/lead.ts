@@ -5,10 +5,13 @@ export type LeadField =
   | "metros_cuadrados"
   | "mensaje";
 
+export type LeadFormValues = Partial<Record<LeadField, string>>;
+
 export type LeadFormState = {
   status: "idle" | "success" | "error";
   message: string;
-  fieldErrors?: Partial<Record<LeadField, string>>;
+  fieldErrors?: LeadFormValues;
+  values?: LeadFormValues;
   submittedAt?: number;
 };
 

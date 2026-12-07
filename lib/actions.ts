@@ -1,7 +1,7 @@
 "use server";
 
 import { getSql } from "@/lib/db";
-import type { LeadFormState } from "@/lib/lead";
+import type { LeadFormState, LeadFormValues } from "@/lib/lead";
 
 function text(formData: FormData, name: string): string {
   return String(formData.get(name) ?? "").trim();
@@ -68,11 +68,20 @@ export async function submitLead(
     fieldErrors.mensaje = "El mensaje es demasiado largo (máximo 1500 caracteres).";
   }
 
+  const values: LeadFormValues = {
+    nombre,
+    telefono,
+    ubicacion,
+    metros_cuadrados: rawMetros,
+    mensaje,
+  };
+
   if (Object.keys(fieldErrors).length > 0) {
     return {
       status: "error",
       message: "Revisa los campos marcados y vuelve a intentarlo.",
       fieldErrors,
+      values,
     };
   }
 
@@ -101,6 +110,7 @@ export async function submitLead(
       status: "error",
       message:
         "No pudimos guardar tu solicitud en este momento. Escríbenos por WhatsApp y te atendemos de inmediato.",
+      values,
     };
   }
 }
