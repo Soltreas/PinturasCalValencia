@@ -19,7 +19,7 @@ const LINKS = [
 export function SiteFooter() {
   return (
     <footer className="bg-cream px-5 pb-10 pt-6 sm:px-8">
-      <div className="footer-wash mx-auto w-full max-w-[1200px] overflow-hidden rounded-2xl border border-line p-8 sm:p-12">
+      <div className="footer-wash mx-auto w-full max-w-[1200px] overflow-hidden rounded-xl border border-line p-8 sm:p-12">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <Link
@@ -27,10 +27,10 @@ export function SiteFooter() {
               className="inline-flex items-center gap-2.5 text-ink transition hover:opacity-80"
               aria-label={`${SITE.name} — inicio`}
             >
-              <span className="grid h-9 w-9 place-items-center rounded-[6px] border border-line bg-cream text-ink">
+              <span className="grid h-8 w-8 place-items-center rounded-[6px] border border-line bg-cream text-ink">
                 <ArchIcon className="h-5 w-5" />
               </span>
-              <span className="text-xl font-semibold tracking-[-0.02em] text-ink">
+              <span className="text-lg font-semibold tracking-[-0.02em] text-ink">
                 {SITE.name}
               </span>
             </Link>

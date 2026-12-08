@@ -4,14 +4,14 @@ import { COMPARISON_ROWS } from "@/constants";
 export function Comparison() {
   return (
     <section id="comparativa" className="relative">
-      <div className="mx-auto w-full max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
+      <div className="mx-auto w-full max-w-[1200px] px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
         <SectionHeading
           eyebrow="Cal o acrílico"
           title="Dos formas de pintar. Una se siente distinta."
           description="No se trata de cuál es mejor en abstracto, sino de qué acabado le sienta a tu casa. Esta comparación te ayuda a decidir con calma."
         />
 
-        <div className="mt-10 overflow-x-auto rounded-xl border border-line bg-cream">
+        <div className="mt-12 overflow-x-auto rounded-xl border border-line bg-cream">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
               <tr className="border-b border-line">

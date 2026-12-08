@@ -39,14 +39,14 @@ const REFERENCES = [
 export function Inspiration() {
   return (
     <section id="inspiracion" className="relative">
-      <div className="mx-auto w-full max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
+      <div className="mx-auto w-full max-w-[1200px] px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             eyebrow="Paleta y ambiente"
             title="El blanco cremoso también vive en estas fachadas."
             description="Referencias de estilo para que imagines cómo se ve la cal en una casa real: tonos cálidos, textura y vegetación."
           />
-          <span className="inline-flex w-fit items-center rounded-full border border-line bg-cream px-3.5 py-1.5 text-xs font-normal text-muted">
+          <span className="inline-flex w-fit items-center rounded-full border border-line bg-cream px-3 py-1 text-xs font-normal text-muted">
             Fotos de referencia · no son proyectos propios
           </span>
         </div>
@@ -66,7 +66,7 @@ export function Inspiration() {
                 className="h-auto w-full object-cover"
               />
               <figcaption className="flex flex-wrap items-baseline justify-between gap-2 border-t border-line px-5 py-4">
-                <span className="text-[1.05rem] font-normal text-ink">
+                <span className="text-base font-medium text-ink">
                   {reference.caption}
                 </span>
                 <span className="text-xs font-normal text-muted">

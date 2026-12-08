@@ -6,7 +6,7 @@ import { SITE, ZONES } from "@/constants";
 export function Zones() {
   return (
     <section id="zonas" className="relative">
-      <div className="mx-auto grid w-full max-w-[1200px] gap-10 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16 lg:py-32">
+      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16 lg:py-28">
         <div>
           <SectionHeading
             eyebrow="Dónde trabajamos"
@@ -35,9 +35,9 @@ export function Zones() {
             {ZONES.map((zone) => (
               <li
                 key={zone.name}
-                className="rounded-[6px] border border-line bg-cream px-4 py-3"
+                className="rounded-lg border border-line bg-cream px-4 py-3"
               >
-                <span className="block text-sm font-semibold text-ink">
+                <span className="block text-sm font-medium text-ink">
                   {zone.name}
                 </span>
                 <span className="block text-xs font-normal text-muted">

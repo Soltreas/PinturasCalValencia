@@ -6,7 +6,7 @@ import { WhatsAppLink } from "@/components/whatsapp-link";
 export function Faq() {
   return (
     <section id="faq" className="relative">
-      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:py-32">
+      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:py-28">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <SectionHeading
             eyebrow="Preguntas frecuentes"
@@ -26,7 +26,7 @@ export function Faq() {
           {FAQS.map((faq) => (
             <details key={faq.question} className="group py-5">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                <h3 className="max-w-xl text-[1.125rem] font-normal leading-[1.35] text-ink sm:text-[1.25rem]">
+                <h3 className="max-w-xl text-lg font-normal leading-[1.35] text-ink sm:text-xl">
                   {faq.question}
                 </h3>
                 <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line bg-cream text-ink transition group-open:rotate-45 group-open:bg-ink group-open:text-offwhite">

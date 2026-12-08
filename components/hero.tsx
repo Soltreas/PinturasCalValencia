@@ -35,7 +35,7 @@ export function Hero() {
 
       <div className="relative mx-auto w-full max-w-[1200px] px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24 lg:pb-24 lg:pt-28">
         <div className="max-w-2xl">
-          <p className="animation-rise inline-flex items-center rounded-full border border-line bg-cream/90 px-3.5 py-1 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted backdrop-blur-sm">
+          <p className="animation-rise inline-flex items-center rounded-full border border-line bg-cream/90 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-muted backdrop-blur-sm">
             Pintura a la cal · Valencia, Venezuela
           </p>
 

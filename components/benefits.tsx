@@ -12,7 +12,7 @@ const ICONS = {
 export function Benefits() {
   return (
     <section id="beneficios" className="relative">
-      <div className="mx-auto w-full max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
+      <div className="mx-auto w-full max-w-[1200px] px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             eyebrow="Por qué elegirla"
@@ -41,7 +41,7 @@ export function Benefits() {
                     0{index + 1}
                   </span>
                 </div>
-                <h3 className="mt-6 text-[1.25rem] font-normal leading-[1.25] text-ink">
+                <h3 className="mt-5 text-xl font-normal leading-[1.25] text-ink">
                   {benefit.title}
                 </h3>
                 <p className="mt-2.5 text-sm font-normal leading-[1.5] text-muted">

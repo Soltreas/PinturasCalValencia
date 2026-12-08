@@ -21,7 +21,7 @@ const ICONS = {
 export function Services() {
   return (
     <section id="servicios" className="relative">
-      <div className="mx-auto w-full max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
+      <div className="mx-auto w-full max-w-[1200px] px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             eyebrow="Servicios"
@@ -45,7 +45,7 @@ export function Services() {
                 <span className="grid h-10 w-10 place-items-center rounded-full border border-line bg-[rgba(28,28,28,0.03)] text-ink">
                   <Icon className="h-5 w-5" />
                 </span>
-                <h3 className="mt-5 text-[1.25rem] font-normal leading-[1.25] text-ink">
+                <h3 className="mt-5 text-xl font-normal leading-[1.25] text-ink">
                   {service.title}
                 </h3>
                 <p className="mt-2.5 text-sm font-normal leading-[1.5] text-muted">

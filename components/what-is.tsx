@@ -23,7 +23,7 @@ const INGREDIENTS = [
 export function WhatIs() {
   return (
     <section id="que-es" className="relative">
-      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-16 lg:py-32">
+      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-2 lg:gap-16 lg:py-28">
         <div className="relative order-2 mx-auto w-full max-w-md lg:order-1 lg:max-w-none">
           <div className="overflow-hidden rounded-xl border border-line bg-cream">
             <div className="relative aspect-[4/5] w-full overflow-hidden">
@@ -75,7 +75,7 @@ export function WhatIs() {
                   {item.number}
                 </span>
                 <div>
-                  <h3 className="text-[1.25rem] font-normal leading-[1.25] text-ink">
+                  <h3 className="text-base font-medium leading-snug text-ink">
                     {item.name}
                   </h3>
                   <p className="mt-1 text-sm font-normal leading-[1.5] text-muted">
@@ -86,7 +86,7 @@ export function WhatIs() {
             ))}
           </ul>
 
-          <div className="mt-8 flex gap-4 rounded-xl border border-line bg-[rgba(28,28,28,0.03)] p-5">
+          <div className="mt-8 flex gap-4 rounded-xl border border-line bg-[rgba(28,28,28,0.03)] p-6">
             <QuoteIcon className="mt-0.5 h-5 w-5 shrink-0 text-muted" />
             <p className="text-pretty text-sm font-normal leading-[1.5] text-[rgba(28,28,28,0.82)]">
               <span className="font-semibold text-ink">

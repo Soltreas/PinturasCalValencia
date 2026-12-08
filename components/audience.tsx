@@ -35,7 +35,7 @@ const PROFILES = [
 export function Audience() {
   return (
     <section id="para-quien" className="relative">
-      <div className="mx-auto w-full max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
+      <div className="mx-auto w-full max-w-[1200px] px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
         <SectionHeading
           align="center"
           eyebrow="¿Para quién es?"
@@ -49,7 +49,7 @@ export function Audience() {
             return (
               <article
                 key={profile.key}
-                className={`flex flex-col justify-between rounded-2xl border p-7 sm:p-9 ${
+                className={`flex flex-col rounded-xl border p-6 sm:p-8 ${
                   profile.feature
                     ? "border-[rgba(28,28,28,0.4)] bg-[rgba(28,28,28,0.03)]"
                     : "border-line bg-cream"
@@ -65,7 +65,7 @@ export function Audience() {
                     </span>
                   </div>
 
-                  <h3 className="mt-6 text-balance text-2xl font-semibold leading-[1.12] tracking-[-0.02em] text-ink sm:text-3xl">
+                  <h3 className="mt-6 text-balance text-2xl font-semibold leading-[1.12] tracking-[-0.02em] text-ink">
                     {profile.title}
                   </h3>
                   <p className="mt-4 max-w-lg text-pretty text-base font-normal leading-[1.5] text-muted">
@@ -93,7 +93,7 @@ export function Audience() {
           })}
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 rounded-xl border border-line bg-[rgba(28,28,28,0.03)] px-6 py-6 text-center sm:flex-row sm:text-left">
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 rounded-xl border border-line bg-[rgba(28,28,28,0.03)] p-6 text-center sm:flex-row sm:text-left">
           <a href="#cotizar" className="btn-primary group">
             Cotizar mi proyecto
             <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

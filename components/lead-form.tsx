@@ -7,6 +7,7 @@ import { submitLead } from "@/lib/actions";
 import { initialLeadState } from "@/lib/lead";
 import { SITE } from "@/constants";
 import { WhatsAppLink } from "@/components/whatsapp-link";
+import { SectionHeading } from "@/components/section-heading";
 import {
   CheckIcon,
   ClockIcon,
@@ -69,19 +70,13 @@ export function LeadForm() {
 
   return (
     <section id="cotizar" className="relative bg-cream">
-      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:py-32">
+      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:py-28">
         <div>
-          <p className="inline-flex items-center rounded-full border border-line bg-cream px-3 py-1 text-xs font-normal text-muted">
-            Contacto y cotización
-          </p>
-          <h2 className="mt-5 text-balance text-3xl font-semibold leading-[1.06] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[3rem]">
-            Hablemos de tu fachada.
-          </h2>
-          <p className="mt-5 max-w-lg text-pretty text-base font-normal leading-[1.38] text-muted sm:text-lg">
-            Déjanos lo básico en el formulario o escríbenos directo por
-            WhatsApp. Coordinamos la visita técnica en Valencia y te damos una
-            cotización por m², clara y sin compromiso.
-          </p>
+          <SectionHeading
+            eyebrow="Contacto y cotización"
+            title="Hablemos de tu fachada."
+            description="Déjanos lo básico en el formulario o escríbenos directo por WhatsApp. Coordinamos la visita técnica en Valencia y te damos una cotización por m², clara y sin compromiso."
+          />
 
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
             <WhatsAppLink
@@ -89,7 +84,7 @@ export function LeadForm() {
               sourceLabel="sección de contacto"
               className="group flex flex-col gap-3 rounded-xl border border-line bg-cream p-5 transition hover:border-[rgba(28,28,28,0.3)]"
             >
-              <span className="flex items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-muted">
+              <span className="flex items-center gap-2 text-xs font-normal text-muted">
                 <WhatsAppIcon className="h-4 w-4 text-ink" />
                 WhatsApp
               </span>
@@ -105,7 +100,7 @@ export function LeadForm() {
               href={`mailto:${SITE.email}`}
               className="group flex flex-col gap-3 rounded-xl border border-line bg-cream p-5 transition hover:border-[rgba(28,28,28,0.3)]"
             >
-              <span className="flex items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-muted">
+              <span className="flex items-center gap-2 text-xs font-normal text-muted">
                 <MailIcon className="h-4 w-4 text-ink" />
                 Correo
               </span>
@@ -118,7 +113,7 @@ export function LeadForm() {
             </a>
 
             <div className="flex flex-col gap-3 rounded-xl border border-line bg-cream p-5">
-              <span className="flex items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-muted">
+              <span className="flex items-center gap-2 text-xs font-normal text-muted">
                 <MapPinIcon className="h-4 w-4 text-ink" />
                 Zona
               </span>
@@ -131,7 +126,7 @@ export function LeadForm() {
             </div>
 
             <div className="flex flex-col gap-3 rounded-xl border border-line bg-cream p-5">
-              <span className="flex items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-muted">
+              <span className="flex items-center gap-2 text-xs font-normal text-muted">
                 <ClockIcon className="h-4 w-4 text-ink" />
                 Visita
               </span>
@@ -152,7 +147,7 @@ export function LeadForm() {
         </div>
 
         <div>
-          <div className="rounded-2xl border border-line bg-cream p-6 sm:p-8">
+          <div className="rounded-xl border border-line bg-cream p-6 sm:p-8">
             {state.status === "success" ? (
               <div role="status" aria-live="polite" className="py-4 text-center">
                 <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-line bg-[rgba(28,28,28,0.03)] text-ink">
