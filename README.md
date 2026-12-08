@@ -33,13 +33,17 @@ pinturascal/
 │   ├── audience.tsx       # ¿para quién es?
 │   ├── before-after.tsx   # comparador interactivo (client)
 │   ├── benefits.tsx
+│   ├── comparison.tsx     # cal vs. acrílico
 │   ├── faq.tsx
 │   ├── gallery.tsx
 │   ├── hero.tsx
 │   ├── icons.tsx
+│   ├── inspiration.tsx    # referencias visuales (Pexels)
 │   ├── lead-form.tsx      # formulario (client, useActionState + tracking)
 │   ├── mobile-nav.tsx     # menú móvil (client)
 │   ├── process.tsx
+│   ├── services.tsx
+│   ├── zones.tsx
 │   ├── section-heading.tsx
 │   ├── site-footer.tsx
 │   ├── site-header.tsx
@@ -223,6 +227,10 @@ marcadas como “imagen de muestra”. Reemplázalas manteniendo los nombres:
 | `public/images/antes-entrada.jpg` | 1200×900 | Galería |
 | `public/images/despues-entrada.jpg` | 1200×900 | Galería |
 | `public/images/og-image.jpg` | 1200×630 | Open Graph / Twitter |
+
+Además, la sección «Inspiración» usa cuatro fotos de referencia de Pexels
+(`inspiracion-*.jpg`), que **no son proyectos propios**. Ver
+`docs/CREDITOS-IMAGENES.md` para las fuentes y la licencia.
 
 Si usas otros nombres, actualiza `GALLERY` en `constants.ts` y las rutas del
 hero y de “¿Qué es?”. Para regenerar las maquetas:

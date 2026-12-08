@@ -68,6 +68,99 @@ export const BENEFITS: Benefit[] = [
   },
 ];
 
+export type Service = {
+  key: "fachadas" | "muros" | "patios" | "detalles" | "flipping" | "mantenimiento";
+  title: string;
+  description: string;
+};
+
+export const SERVICES: Service[] = [
+  {
+    key: "fachadas",
+    title: "Fachadas de casas",
+    description:
+      "La cara de tu hogar: muros principales, frontis y paredes que reciben el sol y la lluvia todos los días.",
+  },
+  {
+    key: "muros",
+    title: "Muros y cercas",
+    description:
+      "Muros perimetrales, cercas y paredes de lindero que también merecen un acabado cuidado y parejo.",
+  },
+  {
+    key: "patios",
+    title: "Patios y jardines",
+    description:
+      "Paredes de patios, terrazas y jardines interiores que piden un blanco cálido y un aire natural.",
+  },
+  {
+    key: "detalles",
+    title: "Detalles arquitectónicos",
+    description:
+      "Arcos, columnas, cornisas y molduras donde la textura artesanal de la cal se luce de verdad.",
+  },
+  {
+    key: "flipping",
+    title: "Antes de vender o alquilar",
+    description:
+      "Reacondicionamos la fachada para que la propiedad se vea lista, cuidada y atractiva en fotos y visitas.",
+  },
+  {
+    key: "mantenimiento",
+    title: "Retoques y mantenimiento",
+    description:
+      "Repasos puntuales y recomendaciones sencillas para conservar el acabado con el paso del tiempo.",
+  },
+];
+
+export const ZONES = [
+  { name: "Valencia", note: "Centro y urbanizaciones" },
+  { name: "Naguanagua", note: "Área metropolitana" },
+  { name: "San Diego", note: "Área metropolitana" },
+  { name: "Guacara", note: "Área metropolitana" },
+  { name: "Los Guayos", note: "Área metropolitana" },
+  { name: "San Joaquín", note: "Área metropolitana" },
+] as const;
+
+export type ComparisonRow = {
+  aspect: string;
+  cal: string;
+  acrilico: string;
+};
+
+export const COMPARISON_ROWS: ComparisonRow[] = [
+  {
+    aspect: "Acabado",
+    cal: "Mate sedoso, con variaciones hechas a mano",
+    acrilico: "Uniforme y liso, de fábrica",
+  },
+  {
+    aspect: "Transpirabilidad",
+    cal: "Deja respirar el muro",
+    acrilico: "Forma una película más cerrada",
+  },
+  {
+    aspect: "Textura",
+    cal: "Artesanal, con un relieve suave",
+    acrilico: "Lisa y pareja",
+  },
+  {
+    aspect: "Estilo",
+    cal: "Villa, colonial y mediterráneo",
+    acrilico: "Moderno y neutro",
+  },
+  {
+    aspect: "Mantenimiento",
+    cal: "Retoques localizados y cuidados simples",
+    acrilico: "Lavado y repintado por zonas",
+  },
+  {
+    aspect: "Cuándo elegirla",
+    cal: "Si buscas un acabado con carácter y textura",
+    acrilico: "Si buscas rapidez y un color uniforme",
+  },
+];
+
 export type ProcessStep = {
   number: string;
   title: string;

@@ -1,0 +1,61 @@
+import { SectionHeading } from "@/components/section-heading";
+import { COMPARISON_ROWS } from "@/constants";
+
+export function Comparison() {
+  return (
+    <section id="comparativa" className="relative">
+      <div className="mx-auto w-full max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
+        <SectionHeading
+          eyebrow="Cal o acrílico"
+          title="Dos formas de pintar. Una se siente distinta."
+          description="No se trata de cuál es mejor en abstracto, sino de qué acabado le sienta a tu casa. Esta comparación te ayuda a decidir con calma."
+        />
+
+        <div className="mt-10 overflow-x-auto rounded-xl border border-line bg-cream">
+          <table className="w-full min-w-[640px] border-collapse text-left">
+            <thead>
+              <tr className="border-b border-line">
+                <th scope="col" className="px-5 py-4 text-sm font-normal text-muted sm:px-6">
+                  Aspecto
+                </th>
+                <th scope="col" className="px-5 py-4 text-sm font-semibold text-ink sm:px-6">
+                  Pintura a la cal
+                </th>
+                <th scope="col" className="px-5 py-4 text-sm font-normal text-muted sm:px-6">
+                  Acrílica convencional
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARISON_ROWS.map((row, index) => (
+                <tr
+                  key={row.aspect}
+                  className={index < COMPARISON_ROWS.length - 1 ? "border-b border-line" : ""}
+                >
+                  <th
+                    scope="row"
+                    className="px-5 py-4 align-top text-sm font-normal text-ink sm:px-6"
+                  >
+                    {row.aspect}
+                  </th>
+                  <td className="px-5 py-4 align-top text-sm font-normal leading-[1.5] text-[rgba(28,28,28,0.82)] sm:px-6">
+                    {row.cal}
+                  </td>
+                  <td className="px-5 py-4 align-top text-sm font-normal leading-[1.5] text-muted sm:px-6">
+                    {row.acrilico}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p className="mt-5 max-w-2xl text-sm font-normal leading-[1.5] text-muted">
+          Cada acabado tiene su lugar. En la visita revisamos el estado de tu
+          muro, el clima de la zona y tu presupuesto antes de recomendarte una
+          opción.
+        </p>
+      </div>
+    </section>
+  );
+}

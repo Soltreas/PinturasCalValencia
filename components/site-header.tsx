@@ -3,9 +3,9 @@ import { MobileNav } from "@/components/mobile-nav";
 import { SITE } from "@/constants";
 
 const NAV_ITEMS = [
-  { href: "/#que-es", label: "La pintura" },
-  { href: "/#beneficios", label: "Beneficios" },
+  { href: "/#servicios", label: "Servicios" },
   { href: "/#galeria", label: "Antes y después" },
+  { href: "/#inspiracion", label: "Inspiración" },
   { href: "/#proceso", label: "Cómo trabajamos" },
   { href: "/#faq", label: "Preguntas" },
 ];

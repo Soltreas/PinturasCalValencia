@@ -1,9 +1,13 @@
 import { Hero } from "@/components/hero";
 import { WhatIs } from "@/components/what-is";
 import { Benefits } from "@/components/benefits";
+import { Services } from "@/components/services";
+import { Comparison } from "@/components/comparison";
 import { Gallery } from "@/components/gallery";
+import { Inspiration } from "@/components/inspiration";
 import { Audience } from "@/components/audience";
 import { Process } from "@/components/process";
+import { Zones } from "@/components/zones";
 import { LeadForm } from "@/components/lead-form";
 import { Faq } from "@/components/faq";
 import { FAQS } from "@/constants";
@@ -27,9 +31,13 @@ export default function Home() {
       <Hero />
       <WhatIs />
       <Benefits />
+      <Services />
+      <Comparison />
       <Gallery />
+      <Inspiration />
       <Audience />
       <Process />
+      <Zones />
       <LeadForm />
       <Faq />
       <script

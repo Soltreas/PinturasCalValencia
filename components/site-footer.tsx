@@ -6,9 +6,13 @@ import { WhatsAppLink } from "@/components/whatsapp-link";
 const LINKS = [
   { href: "/#que-es", label: "La pintura" },
   { href: "/#beneficios", label: "Beneficios" },
+  { href: "/#servicios", label: "Servicios" },
+  { href: "/#comparativa", label: "Cal o acrílico" },
   { href: "/#galeria", label: "Antes y después" },
+  { href: "/#inspiracion", label: "Inspiración" },
   { href: "/#para-quien", label: "Para quién es" },
   { href: "/#proceso", label: "Cómo trabajamos" },
+  { href: "/#zonas", label: "Zonas" },
   { href: "/#faq", label: "Preguntas frecuentes" },
 ];
 
