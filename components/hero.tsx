@@ -28,8 +28,8 @@ export function Hero() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-cream/85 lg:bg-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-cream via-cream/95 to-cream/25" />
+        <div className="absolute inset-0 bg-cream/70 lg:bg-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-cream via-cream/80 to-cream/10" />
         <div className="absolute inset-0 bg-gradient-to-t from-cream via-transparent to-transparent" />
       </div>
 
