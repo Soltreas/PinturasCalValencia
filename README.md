@@ -213,22 +213,22 @@ Todo lo editable está centralizado en `constants.ts`:
 
 ## 7. Imágenes de muestra (placeholders)
 
-Las imágenes actuales **no son fotos reales**: son maquetas generadas y
-marcadas como “imagen de muestra”. Reemplázalas manteniendo los nombres:
+Las imágenes del hero, «¿Qué es?» y Open Graph **no son fotos reales**: son
+maquetas generadas y marcadas como “imagen de muestra”. Reemplázalas manteniendo
+los nombres:
 
 | Archivo | Tamaño recomendado | Uso |
 | --- | --- | --- |
 | `public/images/hero-villa.jpg` | 1200×1500 (4:5) | Hero |
 | `public/images/about-texture.jpg` | 1000×1250 | Sección “¿Qué es?” |
-| `public/images/antes-fachada.jpg` | 1200×900 | Galería |
-| `public/images/despues-fachada.jpg` | 1200×900 | Galería |
-| `public/images/antes-lateral.jpg` | 1200×900 | Galería |
-| `public/images/despues-lateral.jpg` | 1200×900 | Galería |
-| `public/images/antes-entrada.jpg` | 1200×900 | Galería |
-| `public/images/despues-entrada.jpg` | 1200×900 | Galería |
 | `public/images/og-image.jpg` | 1200×630 | Open Graph / Twitter |
 
-Además, la sección «Inspiración» usa cuatro fotos de referencia de Pexels
+La galería «Antes y después» usa **simulaciones de color** sobre fotos de
+referencia de Pexels: `simulacion-antes-*.jpg` y `simulacion-despues-*.jpg`
+(`1200×900`). El «después» es la misma foto con un tinte digital de blanco
+cremoso; **no son proyectos propios**. Ver `docs/CREDITOS-IMAGENES.md`.
+
+Además, la sección «Inspiración» usa fotos de referencia de Pexels
 (`inspiracion-*.jpg`), que **no son proyectos propios**. Ver
 `docs/CREDITOS-IMAGENES.md` para las fuentes y la licencia.
 

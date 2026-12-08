@@ -243,28 +243,34 @@ export const GALLERY = [
     id: "fachada",
     title: "Fachada principal",
     caption: "Blanco cremoso y textura sedosa",
-    before: "/images/antes-fachada.jpg",
-    after: "/images/despues-fachada.jpg",
-    beforeAlt: "Placeholder de fachada antes de pintar, con muro desgastado",
-    afterAlt: "Placeholder de fachada después de pintar, con acabado cremoso",
+    before: "/images/simulacion-antes-fachada.jpg",
+    after: "/images/simulacion-despues-fachada.jpg",
+    beforeAlt:
+      "Simulación de fachada antes de pintar, foto de referencia en tono apagado",
+    afterAlt:
+      "Simulación de fachada después de pintar, foto de referencia con tinte blanco cremoso",
   },
   {
     id: "lateral",
     title: "Muro lateral",
     caption: "Aspecto artesanal en cada paño",
-    before: "/images/antes-lateral.jpg",
-    after: "/images/despues-lateral.jpg",
-    beforeAlt: "Placeholder de muro lateral antes de pintar",
-    afterAlt: "Placeholder de muro lateral después de pintar",
+    before: "/images/simulacion-antes-lateral.jpg",
+    after: "/images/simulacion-despues-lateral.jpg",
+    beforeAlt:
+      "Simulación de muro lateral antes de pintar, foto de referencia en tono apagado",
+    afterAlt:
+      "Simulación de muro lateral después de pintar, foto de referencia con tinte blanco cremoso",
   },
   {
     id: "entrada",
     title: "Entrada",
     caption: "El detalle que recibe a tus visitas",
-    before: "/images/antes-entrada.jpg",
-    after: "/images/despues-entrada.jpg",
-    beforeAlt: "Placeholder de entrada antes de pintar",
-    afterAlt: "Placeholder de entrada después de pintar",
+    before: "/images/simulacion-antes-entrada.jpg",
+    after: "/images/simulacion-despues-entrada.jpg",
+    beforeAlt:
+      "Simulación de entrada antes de pintar, foto de referencia en tono apagado",
+    afterAlt:
+      "Simulación de entrada después de pintar, foto de referencia con tinte blanco cremoso",
   },
 ] as const;
 

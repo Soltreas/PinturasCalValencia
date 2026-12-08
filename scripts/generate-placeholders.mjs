@@ -28,21 +28,6 @@ const AFTER = {
   stain: "rgba(120,80,40,0.10)",
 };
 
-const BEFORE = {
-  bg1: "#ddd6c8",
-  bg2: "#b9b1a1",
-  wall1: "#cbc3b1",
-  wall2: "#b0a795",
-  wall3: "#9b9281",
-  floor: "#b0a591",
-  arch: "#6b6254",
-  arch2: "#837a6c",
-  glass: "#4b4740",
-  glass2: "#635e55",
-  sun: "#cfc4ac",
-  ink: "#332a20",
-  stain: "rgba(80,85,65,0.20)",
-};
 
 function archPath(x, width, top, bottom) {
   const r = width / 2;
@@ -111,80 +96,6 @@ function palmShadows(palette, width, height) {
 
 function textureNoise(width, height) {
   return `<rect width="${width}" height="${height}" filter="url(#grain)" opacity="0.075"/>`;
-}
-
-function palmPositions(seed) {
-  let s = seed;
-  const rand = () => {
-    s = (s * 1103515245 + 12345) % 2147483648;
-    return s / 2147483648;
-  };
-  return Array.from({ length: 7 }, () => ({
-    x: rand(),
-    y: rand(),
-    rx: 60 + rand() * 150,
-    ry: 18 + rand() * 50,
-  }));
-}
-
-function facadeScene({ width, height, palette, mode, arches, floorY, seed = 7, sun = true }) {
-  const stains =
-    mode === "before"
-      ? palmPositions(seed)
-          .map(
-            (p) =>
-              `<ellipse cx="${p.x * width}" cy="${p.y * height * 0.7}" rx="${p.rx}" ry="${p.ry}" fill="${palette.stain}" filter="url(#soft)"/>`,
-          )
-          .join("")
-      : "";
-
-  const cracks =
-    mode === "before"
-      ? `
-      <g fill="none" stroke="rgba(70,65,55,0.35)" stroke-width="1.6" stroke-linecap="round">
-        <path d="M ${width * 0.18} ${height * 0.2} l 18 40 l -8 26 l 24 34"/>
-        <path d="M ${width * 0.62} ${height * 0.14} l -12 36 l 10 28 l -6 30"/>
-        <path d="M ${width * 0.78} ${height * 0.3} l 14 26 l -6 30"/>
-      </g>
-      <g fill="rgba(225,220,205,0.35)">
-        <path d="M ${width * 0.1} ${height * 0.55} q 30 -18 58 4 q -26 30 -58 12 z"/>
-        <path d="M ${width * 0.7} ${height * 0.5} q 40 -14 70 8 q -30 34 -70 10 z"/>
-      </g>`
-      : "";
-
-  const archEls = arches
-    .map((a) => {
-      const { x, w, top, bottom } = a;
-      const inset = Math.max(10, w * 0.085);
-      return `
-      <g>
-        <path d="${archPath(x + 12, w, top + 12, bottom)}" fill="${palette.arch}" opacity="0.18" filter="url(#blur6)"/>
-        <path d="${archPath(x, w, top, bottom)}" fill="url(#arch)"/>
-        <path d="${archPath(x + inset, w - inset * 2, top + inset, bottom)}" fill="url(#glass)"/>
-        <path d="M ${x + w / 2} ${top + w / 2} L ${x + w / 2} ${bottom}" stroke="rgba(245,235,215,0.25)" stroke-width="3"/>
-        <path d="M ${x} ${top + w * 0.55} H ${x + w}" stroke="rgba(245,235,215,0.16)" stroke-width="3"/>
-      </g>`;
-    })
-    .join("");
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
-    ${defs(palette, width, height)}
-    <rect width="${width}" height="${height}" fill="url(#bg)"/>
-    ${sun ? `<circle cx="${width * 0.78}" cy="${height * 0.16}" r="${Math.min(width, height) * 0.22}" fill="url(#sun)"/>` : ""}
-    <rect x="0" y="${height * 0.1}" width="${width}" height="${height * 0.82}" fill="url(#wall)"/>
-    <rect x="0" y="${floorY}" width="${width}" height="${height - floorY}" fill="${palette.floor}"/>
-    <rect x="0" y="${floorY}" width="${width}" height="10" fill="rgba(90,60,30,0.12)" filter="url(#blur6)"/>
-    ${palmShadows(palette, width, height)}
-    ${stains}
-    ${cracks}
-    ${archEls}
-    <rect width="${width}" height="${height}" fill="url(#shade)"/>
-    ${textureNoise(width, height)}
-    <g>
-      <rect x="${width - 272}" y="${height - 52}" width="252" height="32" rx="16" fill="rgba(40,32,24,0.55)"/>
-      <text x="${width - 146}" y="${height - 31}" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-size="12" letter-spacing="2.2" fill="rgba(250,246,238,0.9)">IMAGEN DE MUESTRA</text>
-    </g>
-  </svg>`;
 }
 
 async function render(svg, name, width, height) {
@@ -257,47 +168,9 @@ const texture = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="12
 await render(texture, "about-texture.jpg", 1000, 1250);
 
 /* ---------------- Galería ---------------- */
-const GALLERY_SCENES = [
-  {
-    name: "fachada",
-    seed: 11,
-    arches: [
-      { x: 150, w: 190, top: 260, bottom: 760 },
-      { x: 505, w: 200, top: 220, bottom: 760 },
-      { x: 865, w: 190, top: 260, bottom: 760 },
-    ],
-  },
-  {
-    name: "lateral",
-    seed: 29,
-    arches: [
-      { x: 300, w: 230, top: 250, bottom: 760 },
-      { x: 690, w: 150, top: 320, bottom: 760 },
-    ],
-  },
-  {
-    name: "entrada",
-    seed: 43,
-    arches: [{ x: 470, w: 260, top: 210, bottom: 760 }],
-  },
-];
-
-for (const scene of GALLERY_SCENES) {
-  for (const mode of ["antes", "despues"]) {
-    const palette = mode === "despues" ? AFTER : BEFORE;
-    const svg = facadeScene({
-      width: 1200,
-      height: 900,
-      palette,
-      mode: mode === "antes" ? "before" : "after",
-      arches: scene.arches,
-      floorY: 760,
-      seed: scene.seed,
-      sun: mode === "despues",
-    });
-    await render(svg, `${mode}-${scene.name}.jpg`, 1200, 900);
-  }
-}
+// Las imágenes `simulacion-antes-*.jpg` y `simulacion-despues-*.jpg` ya no son
+// placeholders: son simulaciones de color sobre fotos de referencia (ver
+// docs/CREDITOS-IMAGENES.md). Este script no las genera para no sobrescribirlas.
 
 /* ---------------- Open Graph ---------------- */
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">

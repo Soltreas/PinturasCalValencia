@@ -12,10 +12,10 @@ export function Gallery() {
           <SectionHeading
             eyebrow="Antes y después"
             title="El cambio empieza en la fachada."
-            description="Desliza para comparar. Así se siente pasar de un muro apagado a una casa con carácter."
+            description="Desliza para comparar. Una simulación de color sobre fotos de referencia para mostrar cómo cambia un muro apagado con el blanco cremoso."
           />
           <span className="inline-flex w-fit items-center rounded-full border border-line bg-cream px-3 py-1 text-xs font-normal text-muted">
-            Placeholder · fotos reales próximamente
+            Simulación de color · fotos de referencia
           </span>
         </div>
 
@@ -61,9 +61,10 @@ export function Gallery() {
         </div>
 
         <p className="mt-6 max-w-2xl text-sm font-normal leading-[1.5] text-muted">
-          Las imágenes de esta galería son maquetas de muestra, marcadas como
-          placeholder. Pronto publicaremos fotos de proyectos reales, con el
-          antes y el después de cada fachada.
+          Las imágenes son simulaciones digitales sobre fotografías de
+          referencia (Pexels): el «después» aplica un tinte de blanco cremoso
+          sobre el muro. No son proyectos de Pinturas Bar. Pronto publicaremos
+          fotos reales de nuestras propias fachadas.
         </p>
       </div>
     </section>

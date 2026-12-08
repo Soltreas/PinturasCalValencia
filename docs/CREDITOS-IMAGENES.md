@@ -29,8 +29,21 @@ comercial sin atribución obligatoria. Aun así, dejamos la fuente registrada.
 Al reemplazarlas por fotos reales, actualiza esta tabla y quita la etiqueta de
 «Fotos de referencia» en `components/inspiration.tsx`.
 
+## Simulaciones de color (galería «Antes y después»)
+
+El «antes» es una foto de referencia atenuada y el «después» es la misma foto
+con un tinte digital de blanco cremoso aplicado sobre el muro. **Son
+simulaciones, no proyectos de Pinturas Bar.** Fotos originales de Pexels bajo
+la [Pexels License](https://www.pexels.com/license/).
+
+| Archivo | Foto original |
+| --- | --- |
+| `public/images/simulacion-antes-fachada.jpg` y `simulacion-despues-fachada.jpg` | https://www.pexels.com/photo/30869758/ |
+| `public/images/simulacion-antes-lateral.jpg` y `simulacion-despues-lateral.jpg` | https://www.pexels.com/photo/1687016/ |
+| `public/images/simulacion-antes-entrada.jpg` y `simulacion-despues-entrada.jpg` | https://www.pexels.com/photo/33643741/ |
+
 ## Placeholders
 
-Las imágenes de `hero-villa.jpg`, `about-texture.jpg`, `antes-*.jpg`,
-`despues-*.jpg` y `og-image.jpg` son maquetas generadas con
-`scripts/generate-placeholders.mjs`. No son fotografías reales.
+Las imágenes de `hero-villa.jpg`, `about-texture.jpg` y `og-image.jpg` son
+maquetas generadas con `scripts/generate-placeholders.mjs`. No son fotografías
+reales.

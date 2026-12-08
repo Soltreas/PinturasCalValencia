@@ -32,14 +32,12 @@ Documento de seguimiento basado en el brief del proyecto (*Brief de proyecto: la
 ## 2. Material visual y evidencia de durabilidad
 
 ### 2.1 Reemplazar imágenes placeholder
-Las 9 imágenes actuales en `public/images/` son maquetas generadas (`scripts/generate-placeholders.mjs`). Deben sustituirse por fotos reales de la casa piloto:
+Las imágenes de hero, «¿Qué es?» y Open Graph siguen siendo maquetas generadas (`scripts/generate-placeholders.mjs`). Deben sustituirse por fotos reales de la casa piloto:
 - `public/images/hero-villa.jpg` (`1200×1500`)
 - `public/images/about-texture.jpg` (`1000×1250`)
-- `public/images/antes-fachada.jpg` y `despues-fachada.jpg` (`1200×900`)
-- `public/images/antes-lateral.jpg` y `despues-lateral.jpg` (`1200×900`)
-- `public/images/antes-entrada.jpg` y `despues-entrada.jpg` (`1200×900`)
 - `public/images/og-image.jpg` (`1200×630`)
-- Quitar las etiquetas de *«Imagen de muestra»* y *«Placeholder · fotos reales próximamente»* en `hero.tsx`, `what-is.tsx`, `gallery.tsx` y `site-footer.tsx` cuando las fotos sean reales.
+- La galería «Antes y después» ya no usa placeholders: usa simulaciones de color sobre fotos de referencia (`simulacion-antes-*.jpg` y `simulacion-despues-*.jpg`, `1200×900`). Reemplazarlas por fotos reales de la misma casa, mismo encuadre y luz.
+- Quitar las etiquetas de *«Imagen de muestra»* en `hero.tsx`, `what-is.tsx` y `site-footer.tsx` cuando las fotos sean reales.
 - Si se conserva el mismo nombre de archivo, usar nombres versionados (ej. `hero-villa-real.jpg`) o purgar caché de imágenes en Vercel al desplegar.
 - Prompts fotorrealistas para generar estas imágenes con Gemini: `docs/PROMPTS-IMAGENES-GEMINI.md`.
 
