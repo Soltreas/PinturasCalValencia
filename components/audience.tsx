@@ -35,102 +35,68 @@ const PROFILES = [
 export function Audience() {
   return (
     <section id="para-quien" className="relative">
-      <div className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
+      <div className="mx-auto w-full max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
         <SectionHeading
           align="center"
           eyebrow="¿Para quién es?"
-          title={
-            <>
-              Hecho para quienes quieren
-              <span className="italic text-clay"> vivir mejor</span> su casa.
-            </>
-          }
+          title="Hecho para quienes quieren vivir mejor su casa."
           description="Trabajamos con propietarios que renuevan su hogar y con inversionistas que preparan una propiedad para su siguiente etapa."
         />
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {PROFILES.map((profile) => {
             const Icon = profile.icon;
             return (
               <article
                 key={profile.key}
-                className={`relative overflow-hidden rounded-[1.8rem] border p-7 sm:p-9 ${
+                className={`flex flex-col justify-between rounded-2xl border p-7 sm:p-9 ${
                   profile.feature
-                    ? "border-clay-dark/50 bg-clay-dark text-cream shadow-soft"
+                    ? "border-[rgba(28,28,28,0.4)] bg-[rgba(28,28,28,0.03)]"
                     : "border-line bg-cream"
                 }`}
               >
-                {profile.feature ? (
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full border border-cream/20"
-                  />
-                ) : null}
+                <div>
+                  <div className="flex items-center gap-3">
+                    <span className="grid h-10 w-10 place-items-center rounded-full border border-line bg-cream text-ink">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="text-sm font-normal text-muted">
+                      {profile.kicker}
+                    </span>
+                  </div>
 
-                <div className="flex items-center gap-3">
-                  <span
-                    className={`grid h-11 w-11 place-items-center rounded-full border ${
-                      profile.feature
-                        ? "border-cream/30 bg-cream/10 text-cream"
-                        : "border-clay/25 bg-clay/[0.06] text-clay"
-                    }`}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span
-                    className={`text-[0.68rem] font-semibold uppercase tracking-[0.24em] ${
-                      profile.feature ? "text-cream/90" : "text-clay"
-                    }`}
-                  >
-                    {profile.kicker}
-                  </span>
+                  <h3 className="mt-6 text-balance text-2xl font-semibold leading-[1.12] tracking-[-0.02em] text-ink sm:text-3xl">
+                    {profile.title}
+                  </h3>
+                  <p className="mt-4 max-w-lg text-pretty text-base font-normal leading-[1.5] text-muted">
+                    {profile.description}
+                  </p>
+
+                  <ul className="mt-6 space-y-2.5">
+                    {profile.bullets.map((bullet) => (
+                      <li
+                        key={bullet}
+                        className="flex items-start gap-3 text-sm font-normal text-[rgba(28,28,28,0.82)]"
+                      >
+                        <span
+                          aria-hidden
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[rgba(28,28,28,0.4)]"
+                        />
+                        {bullet}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <h3
-                  className={`mt-7 text-balance text-3xl leading-tight ${
-                    profile.feature ? "text-cream" : "text-ink"
-                  }`}
-                >
-                  {profile.title}
-                </h3>
-                <p
-                  className={`mt-4 max-w-lg text-pretty text-sm leading-relaxed sm:text-base ${
-                    profile.feature ? "text-cream/90" : "text-ink-soft"
-                  }`}
-                >
-                  {profile.description}
-                </p>
-
-                <ul className="mt-7 space-y-2.5">
-                  {profile.bullets.map((bullet) => (
-                    <li
-                      key={bullet}
-                      className={`flex items-start gap-3 text-sm ${
-                        profile.feature ? "text-cream/90" : "text-ink-soft"
-                      }`}
-                    >
-                      <span
-                        aria-hidden
-                        className={`mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full ${
-                          profile.feature ? "bg-cream/70" : "bg-clay/70"
-                        }`}
-                      />
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
-
-                <a
-                  href="#cotizar"
-                  className={`group mt-8 inline-flex items-center gap-2 text-sm font-semibold tracking-wide transition ${
-                    profile.feature
-                      ? "text-cream hover:text-cream/90"
-                      : "text-clay hover:text-clay-dark"
-                  }`}
-                >
-                  Quiero cotizar
-                  <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </a>
+                <div className="mt-8">
+                  <a
+                    href="#cotizar"
+                    className={`${profile.feature ? "btn-primary" : "btn-ghost"} group`}
+                  >
+                    Quiero cotizar
+                    <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </a>
+                </div>
               </article>
             );
           })}

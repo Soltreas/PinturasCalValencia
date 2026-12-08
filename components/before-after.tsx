@@ -9,6 +9,7 @@ type BeforeAfterProps = {
   beforeAlt: string;
   afterAlt: string;
   title: string;
+  embedded?: boolean;
 };
 
 export function BeforeAfter({
@@ -17,11 +18,16 @@ export function BeforeAfter({
   beforeAlt,
   afterAlt,
   title,
+  embedded = false,
 }: BeforeAfterProps) {
   const [position, setPosition] = useState(50);
 
   return (
-    <div className="group relative aspect-[4/3] select-none overflow-hidden rounded-[1.8rem] border border-line bg-sand shadow-soft">
+    <div
+      className={`group relative aspect-[4/3] select-none overflow-hidden bg-cream ${
+        embedded ? "" : "rounded-xl border border-line"
+      }`}
+    >
       <Image
         src={after}
         alt={afterAlt}
@@ -48,8 +54,8 @@ export function BeforeAfter({
         className="pointer-events-none absolute inset-y-0 z-10"
         style={{ left: `${position}%` }}
       >
-        <div className="absolute inset-y-0 -ml-px w-0.5 bg-cream/95 shadow-[0_0_12px_rgba(0,0,0,0.35)]" />
-        <div className="absolute top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-cream/70 bg-cream text-ink shadow-lift transition group-focus-within:ring-4 group-focus-within:ring-clay/40">
+        <div className="absolute inset-y-0 -ml-px w-0.5 bg-offwhite shadow-[0_0_10px_rgba(0,0,0,0.25)]" />
+        <div className="absolute top-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-line bg-cream text-ink shadow-inset transition group-focus-within:shadow-focus">
           <svg
             viewBox="0 0 24 24"
             className="h-5 w-5"
@@ -65,10 +71,10 @@ export function BeforeAfter({
         </div>
       </div>
 
-      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-ink/70 px-3 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-cream backdrop-blur">
+      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-ink/85 px-3 py-1 text-xs font-normal text-offwhite backdrop-blur-sm">
         Antes
       </span>
-      <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-cream/85 px-3 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-ink backdrop-blur">
+      <span className="pointer-events-none absolute right-3 top-3 rounded-full border border-line bg-cream/90 px-3 py-1 text-xs font-normal text-ink backdrop-blur-sm">
         Después
       </span>
       <input

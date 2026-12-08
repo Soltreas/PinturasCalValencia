@@ -12,22 +12,22 @@ export const metadata: Metadata = {
 
 export default function PrivacidadPage() {
   return (
-    <section className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
-      <p className="text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-clay">
-        Aviso informativo
-      </p>
-      <h1 className="mt-4 text-balance text-4xl leading-[1.08] text-ink sm:text-5xl">
+    <section className="mx-auto w-full max-w-3xl px-5 py-20 sm:px-8 sm:py-28">
+      <p className="text-sm font-normal text-muted">Aviso informativo</p>
+      <h1 className="mt-3 text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.025em] text-ink sm:text-5xl">
         Política de privacidad
       </h1>
-      <p className="mt-4 text-sm text-ink-soft">
+      <p className="mt-4 text-sm text-muted">
         Última actualización: diciembre de 2026 · Marca provisional:{" "}
-        <strong className="font-semibold text-ink">{SITE.name}</strong>
+        <span className="font-semibold text-ink">{SITE.name}</span>
       </p>
 
-      <div className="mt-10 space-y-8 text-pretty text-sm leading-relaxed text-ink-soft sm:text-base">
-        <div>
-          <h2 className="text-2xl text-ink">1. Datos que recopilamos</h2>
-          <p className="mt-2">
+      <div className="mt-10 space-y-8 text-pretty text-base leading-relaxed text-[rgba(28,28,28,0.82)]">
+        <div className="card-lovable p-6">
+          <h2 className="text-xl font-semibold tracking-normal text-ink">
+            1. Datos que recopilamos
+          </h2>
+          <p className="mt-2 text-muted">
             En nuestro formulario de cotización solicitamos únicamente tu
             nombre, teléfono o WhatsApp, ubicación aproximada y, de forma
             opcional, los metros cuadrados estimados y un mensaje sobre tu
@@ -35,9 +35,11 @@ export default function PrivacidadPage() {
           </p>
         </div>
 
-        <div>
-          <h2 className="text-2xl text-ink">2. Para qué usamos tu información</h2>
-          <p className="mt-2">
+        <div className="card-lovable p-6">
+          <h2 className="text-xl font-semibold tracking-normal text-ink">
+            2. Para qué usamos tu información
+          </h2>
+          <p className="mt-2 text-muted">
             Utilizamos estos datos exclusivamente para contactarte por WhatsApp o
             teléfono, coordinar la visita técnica en {SITE.city} y su área
             metropolitana, y enviarte una cotización por m². No vendemos ni
@@ -45,22 +47,26 @@ export default function PrivacidadPage() {
           </p>
         </div>
 
-        <div>
-          <h2 className="text-2xl text-ink">3. Almacenamiento y medición</h2>
-          <p className="mt-2">
+        <div className="card-lovable p-6">
+          <h2 className="text-xl font-semibold tracking-normal text-ink">
+            3. Almacenamiento y medición
+          </h2>
+          <p className="mt-2 text-muted">
             Las solicitudes se almacenan en nuestra base de datos segura y las
             visitas del sitio se miden con Vercel Web Analytics sin almacenar
             datos personales en las métricas de navegación.
           </p>
         </div>
 
-        <div>
-          <h2 className="text-2xl text-ink">4. Eliminación o actualización</h2>
-          <p className="mt-2">
+        <div className="card-lovable p-6">
+          <h2 className="text-xl font-semibold tracking-normal text-ink">
+            4. Eliminación o actualización
+          </h2>
+          <p className="mt-2 text-muted">
             Si deseas actualizar o eliminar tus datos de contacto, escríbenos a{" "}
             <a
               href={`mailto:${SITE.email}`}
-              className="font-semibold text-clay underline decoration-clay/40 underline-offset-2"
+              className="text-ink underline underline-offset-4 transition hover:opacity-75"
             >
               {SITE.email}
             </a>{" "}
@@ -70,10 +76,7 @@ export default function PrivacidadPage() {
       </div>
 
       <div className="mt-12 border-t border-line pt-8">
-        <Link
-          href="/#cotizar"
-          className="inline-flex items-center justify-center rounded-full bg-clay px-6 py-3 text-sm font-semibold text-cream transition hover:bg-clay-dark"
-        >
+        <Link href="/#cotizar" className="btn-primary px-5 py-2.5">
           Volver a cotizar
         </Link>
       </div>

@@ -12,15 +12,15 @@ const NAV_ITEMS = [
 
 function BrandMark() {
   return (
-    <span className="grid h-10 w-10 place-items-center rounded-full border border-clay/30 bg-clay/[0.06] text-clay">
-      <svg viewBox="0 0 40 48" className="h-6 w-5" fill="none" aria-hidden>
+    <span className="grid h-8 w-8 place-items-center rounded-[6px] border border-line bg-cream text-ink">
+      <svg viewBox="0 0 40 48" className="h-5 w-4" fill="none" aria-hidden>
         <path
           d="M7 44V22a13 13 0 0 1 26 0v22"
           stroke="currentColor"
-          strokeWidth="1.8"
+          strokeWidth="2"
         />
-        <path d="M3 44h34" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        <circle cx="20" cy="23" r="4.4" fill="currentColor" opacity="0.85" />
+        <path d="M3 44h34" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="20" cy="23" r="4" fill="currentColor" />
       </svg>
     </span>
   );
@@ -28,31 +28,26 @@ function BrandMark() {
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-cream/85 backdrop-blur-md">
-      <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+    <header className="sticky top-0 z-50 border-b border-line bg-cream/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
         <Link
           href="/#inicio"
-          className="group flex shrink-0 items-center gap-3"
+          className="flex shrink-0 items-center gap-2.5 text-ink transition hover:opacity-80"
           aria-label={`${SITE.name} — inicio`}
         >
           <BrandMark />
-          <span className="flex flex-col">
-            <span className="font-display text-[1.35rem] leading-none tracking-tight text-ink">
-              {SITE.name}
-            </span>
-            <span className="mt-1 text-[0.55rem] font-semibold uppercase tracking-[0.3em] text-ink-soft">
-              Pintura a la cal
-            </span>
+          <span className="text-lg font-semibold tracking-[-0.02em] text-ink">
+            {SITE.name}
           </span>
         </Link>
 
         <nav aria-label="Navegación principal" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
+          <ul className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-[0.82rem] font-medium tracking-wide text-ink-soft transition hover:text-clay"
+                  className="rounded-[6px] px-3 py-1.5 text-sm font-normal text-ink transition hover:bg-[rgba(28,28,28,0.04)] active:opacity-80"
                 >
                   {item.label}
                 </Link>
@@ -61,11 +56,8 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
-          <Link
-            href="/#cotizar"
-            className="hidden items-center justify-center rounded-full bg-clay px-5 py-2.5 text-[0.82rem] font-semibold tracking-wide text-cream shadow-sm transition hover:bg-clay-dark sm:inline-flex"
-          >
+        <div className="flex items-center gap-2.5">
+          <Link href="/#cotizar" className="btn-primary hidden text-sm sm:inline-flex">
             Cotizar ahora
           </Link>
           <MobileNav items={NAV_ITEMS} />

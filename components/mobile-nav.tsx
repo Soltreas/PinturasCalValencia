@@ -85,7 +85,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
         aria-expanded={open}
         aria-controls="menu-movil"
         aria-label={open ? "Cerrar menú" : "Abrir menú"}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line/80 bg-cream/70 text-ink transition hover:border-clay hover:text-clay"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border border-[rgba(28,28,28,0.4)] bg-cream text-ink transition hover:bg-[rgba(28,28,28,0.04)] active:opacity-80"
       >
         {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
       </button>
@@ -98,7 +98,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
               role="dialog"
               aria-modal="true"
               aria-label="Menú de navegación"
-              className="fixed inset-0 top-20 z-[65] overflow-y-auto border-b border-line bg-cream px-5 pb-8 pt-4 shadow-soft"
+              className="fixed inset-0 top-16 z-[65] overflow-y-auto border-b border-line bg-cream px-5 pb-8 pt-4"
             >
               <nav aria-label="Menú principal" className="flex flex-col">
                 {items.map((item) => (
@@ -106,7 +106,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="rounded-md border-b border-line/70 py-4 font-display text-2xl text-ink transition hover:text-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                    className="rounded-[6px] border-b border-line py-4 text-lg font-normal text-ink transition hover:bg-[rgba(28,28,28,0.04)]"
                   >
                     {item.label}
                   </Link>
@@ -114,11 +114,11 @@ export function MobileNav({ items }: { items: NavItem[] }) {
                 <Link
                   href="/#cotizar"
                   onClick={() => setOpen(false)}
-                  className="mt-6 inline-flex items-center justify-center rounded-full bg-clay px-6 py-3.5 text-sm font-semibold tracking-wide text-cream transition hover:bg-clay-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/40 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                  className="btn-primary mt-6 w-full py-2.5"
                 >
                   Cotizar ahora
                 </Link>
-                <p className="mt-5 text-center text-xs uppercase tracking-[0.22em] text-ink-soft">
+                <p className="mt-5 text-center text-sm font-normal text-muted">
                   Valencia, Venezuela
                 </p>
               </nav>

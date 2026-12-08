@@ -10,7 +10,7 @@ export const SITE = {
   description:
     "Pintura a la cal artesanal para exteriores en Valencia, Venezuela. Renueva la fachada de tu casa con un acabado natural, transpirable y de estilo villa.",
   // Dominio provisional. Cámbialo también en NEXT_PUBLIC_SITE_URL al desplegar.
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://calyfachada.vercel.app").replace(
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://pinturascalvalencia.vercel.app").replace(
     /\/$/,
     "",
   ),

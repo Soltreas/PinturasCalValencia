@@ -14,13 +14,10 @@ import {
   WhatsAppIcon,
 } from "@/components/icons";
 
-const fieldClass =
-  "w-full rounded-xl border border-line bg-cream px-4 py-3 text-sm text-ink shadow-sm outline-none transition placeholder:text-ink-soft/55 focus:border-clay focus:ring-2 focus:ring-clay/20";
-
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="mt-1.5 text-xs font-medium text-[#a2402c]">
+    <p id={id} className="mt-1.5 text-xs font-normal text-[#a2402c]">
       {message}
     </p>
   );
@@ -38,13 +35,11 @@ function Label({
   return (
     <label
       htmlFor={htmlFor}
-      className="mb-2 flex items-baseline justify-between gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-ink-soft"
+      className="mb-1.5 flex items-baseline justify-between gap-2 text-sm font-normal text-ink"
     >
       <span>{children}</span>
       {optional ? (
-        <span className="text-[0.58rem] font-medium normal-case tracking-normal text-ink-soft/70">
-          opcional
-        </span>
+        <span className="text-xs font-normal text-muted">opcional</span>
       ) : null}
     </label>
   );
@@ -71,29 +66,22 @@ export function LeadForm() {
   }, [state.status, state.submittedAt]);
 
   return (
-    <section id="cotizar" className="relative overflow-hidden bg-cream">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(201,154,91,0.16),transparent_66%)]"
-      />
-
-      <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:py-28">
+    <section id="cotizar" className="relative bg-cream">
+      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:py-32">
         <div>
-          <p className="flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-clay">
-            <span className="h-px w-8 bg-clay/50" aria-hidden />
+          <p className="inline-flex items-center rounded-full border border-line bg-cream px-3 py-1 text-xs font-normal text-muted">
             Cotiza tu fachada
           </p>
-          <h2 className="mt-5 text-balance text-3xl leading-[1.08] text-ink sm:text-4xl lg:text-[2.9rem]">
-            Cuéntanos de tu casa
-            <span className="italic text-clay"> y te escribimos.</span>
+          <h2 className="mt-5 text-balance text-3xl font-semibold leading-[1.06] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[3rem]">
+            Cuéntanos de tu casa y te escribimos.
           </h2>
-          <p className="mt-5 max-w-lg text-pretty text-base leading-relaxed text-ink-soft">
+          <p className="mt-5 max-w-lg text-pretty text-base font-normal leading-[1.38] text-muted sm:text-lg">
             Déjanos lo básico y te contactamos por WhatsApp para coordinar la
             visita técnica. Sin compromiso y sin precios sorpresa: primero
             medimos, luego cotizamos por m².
           </p>
 
-          <ul className="mt-8 space-y-3.5">
+          <ul className="mt-8 space-y-3">
             {[
               "Te respondemos por WhatsApp",
               "Coordinamos la visita técnica en Valencia",
@@ -101,9 +89,9 @@ export function LeadForm() {
             ].map((item) => (
               <li
                 key={item}
-                className="flex items-center gap-3 text-sm font-medium text-ink"
+                className="flex items-center gap-3 text-sm font-normal text-[rgba(28,28,28,0.82)]"
               >
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-olive/10 text-olive">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line bg-cream text-ink">
                   <CheckIcon className="h-3.5 w-3.5" />
                 </span>
                 {item}
@@ -111,37 +99,36 @@ export function LeadForm() {
             ))}
           </ul>
 
-          <div className="mt-9 rounded-2xl border border-line bg-cream-deep/60 p-5">
-            <p className="flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-clay">
-              <WhatsAppIcon className="h-4 w-4" />
+          <div className="mt-8 rounded-xl border border-line bg-[rgba(28,28,28,0.03)] p-5">
+            <p className="flex items-center gap-2 text-sm font-normal text-muted">
+              <WhatsAppIcon className="h-4 w-4 text-ink" />
               ¿Prefieres hablar ya?
             </p>
             <WhatsAppLink
               ubicacion="seccion_cotizacion"
               sourceLabel="sección de cotización"
-              className="mt-2 inline-flex items-center gap-2 font-display text-xl text-ink transition hover:text-clay"
+              className="mt-2 inline-flex items-center gap-2 text-xl font-normal text-ink underline underline-offset-4 transition hover:opacity-75"
             >
               {SITE.whatsappDisplay}
             </WhatsAppLink>
-            <p className="mt-3 flex items-center gap-2 text-xs text-ink-soft">
-              <MapPinIcon className="h-4 w-4 text-clay" />
+            <p className="mt-3 flex items-center gap-2 text-sm font-normal text-muted">
+              <MapPinIcon className="h-4 w-4 text-ink" />
               {SITE.city} y área metropolitana, {SITE.region}
             </p>
           </div>
         </div>
 
-        <div className="relative">
-          <div className="absolute -inset-2 -z-10 rounded-[2rem] border border-clay/15" aria-hidden />
-          <div className="rounded-[1.8rem] border border-line bg-cream p-6 shadow-soft sm:p-8">
+        <div>
+          <div className="rounded-2xl border border-line bg-cream p-6 sm:p-8">
             {state.status === "success" ? (
-              <div role="status" aria-live="polite" className="py-2 text-center">
-                <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-olive/12 text-olive">
-                  <CheckIcon className="h-8 w-8" />
+              <div role="status" aria-live="polite" className="py-4 text-center">
+                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-line bg-[rgba(28,28,28,0.03)] text-ink">
+                  <CheckIcon className="h-7 w-7" />
                 </span>
-                <h3 className="mt-6 text-3xl leading-tight text-ink">
+                <h3 className="mt-6 text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink">
                   Solicitud recibida
                 </h3>
-                <p className="mx-auto mt-3 max-w-sm text-pretty text-sm leading-relaxed text-ink-soft">
+                <p className="mx-auto mt-3 max-w-sm text-pretty text-sm font-normal leading-[1.5] text-muted">
                   {state.message}
                 </p>
                 <div className="mt-7 flex flex-col gap-3">
@@ -149,30 +136,27 @@ export function LeadForm() {
                     ubicacion="exito_formulario"
                     sourceLabel="formulario enviado"
                     message="Hola, acabo de enviar mi solicitud de cotización y quiero compartir fotos de mi fachada."
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3.5 text-sm font-semibold text-cream transition hover:bg-whatsapp-dark"
+                    className="btn-primary w-full py-2.5"
                   >
-                    <WhatsAppIcon className="h-5 w-5" />
+                    <WhatsAppIcon className="h-4 w-4" />
                     Enviar fotos por WhatsApp
                   </WhatsAppLink>
-                  <a
-                    href="#inicio"
-                    className="inline-flex items-center justify-center rounded-full border border-line px-6 py-3.5 text-sm font-semibold text-ink transition hover:border-clay hover:text-clay"
-                  >
+                  <a href="#inicio" className="btn-ghost w-full py-2.5">
                     Volver al inicio
                   </a>
                 </div>
-                <p className="mt-5 flex items-center justify-center gap-2 text-xs text-ink-soft">
-                  <SparkleIcon className="h-4 w-4 text-clay" />
+                <p className="mt-5 flex items-center justify-center gap-2 text-sm font-normal text-muted">
+                  <SparkleIcon className="h-4 w-4 text-ink" />
                   Gracias por confiar en lo hecho a mano.
                 </p>
               </div>
             ) : (
               <form action={formAction} className="space-y-5">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-clay">
+                  <p className="text-sm font-normal text-ink">
                     Solicitud de cotización
                   </p>
-                  <span className="rounded-full bg-olive/10 px-2.5 py-1 text-[0.55rem] font-semibold uppercase tracking-[0.14em] text-olive">
+                  <span className="rounded-full border border-line bg-cream px-2.5 py-0.5 text-xs font-normal text-muted">
                     Sin compromiso
                   </span>
                 </div>
@@ -180,7 +164,7 @@ export function LeadForm() {
                 {state.status === "error" && state.message ? (
                   <div
                     role="alert"
-                    className="rounded-xl border border-[#a2402c]/25 bg-[#a2402c]/[0.06] px-4 py-3 text-sm text-[#8c3524]"
+                    className="rounded-[6px] border border-[#a2402c]/30 bg-[#a2402c]/[0.06] px-4 py-3 text-sm text-[#8c3524]"
                   >
                     {state.message}
                   </div>
@@ -198,7 +182,7 @@ export function LeadForm() {
                       maxLength={80}
                       defaultValue={values?.nombre ?? ""}
                       placeholder="Tu nombre"
-                      className={fieldClass}
+                      className="input-lovable"
                       aria-invalid={Boolean(errors?.nombre)}
                       aria-describedby={errors?.nombre ? "error-nombre" : undefined}
                     />
@@ -216,7 +200,7 @@ export function LeadForm() {
                       maxLength={25}
                       defaultValue={values?.telefono ?? ""}
                       placeholder="+58 412 000 0000"
-                      className={fieldClass}
+                      className="input-lovable"
                       aria-invalid={Boolean(errors?.telefono)}
                       aria-describedby={
                         errors?.telefono ? "error-telefono" : undefined
@@ -238,7 +222,7 @@ export function LeadForm() {
                       maxLength={120}
                       defaultValue={values?.ubicacion ?? ""}
                       placeholder="Ciudad o zona"
-                      className={fieldClass}
+                      className="input-lovable"
                       aria-invalid={Boolean(errors?.ubicacion)}
                       aria-describedby={
                         errors?.ubicacion ? "error-ubicacion" : undefined
@@ -259,7 +243,7 @@ export function LeadForm() {
                         maxLength={12}
                         defaultValue={values?.metros_cuadrados ?? ""}
                         placeholder="120"
-                        className={`${fieldClass} pr-11`}
+                        className="input-lovable pr-11"
                         aria-invalid={Boolean(errors?.metros_cuadrados)}
                         aria-describedby={
                           errors?.metros_cuadrados
@@ -267,11 +251,11 @@ export function LeadForm() {
                             : "ayuda-metros"
                         }
                       />
-                      <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-ink-soft">
+                      <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-normal text-muted">
                         m²
                       </span>
                     </div>
-                    <p id="ayuda-metros" className="mt-1.5 text-xs text-ink-soft/80">
+                    <p id="ayuda-metros" className="mt-1.5 text-xs font-normal text-muted">
                       Si no estás seguro, lo medimos en la visita.
                     </p>
                     <FieldError
@@ -292,12 +276,12 @@ export function LeadForm() {
                     maxLength={1500}
                     defaultValue={values?.mensaje ?? ""}
                     placeholder="Cuéntanos del estado de tu fachada, el color que imaginas o si tienes fotos para compartir."
-                    className={`${fieldClass} resize-y`}
+                    className="input-lovable resize-y"
                     aria-invalid={Boolean(errors?.mensaje)}
                     aria-describedby={errors?.mensaje ? "error-mensaje" : undefined}
                   />
                   <FieldError id="error-mensaje" message={errors?.mensaje} />
-                  <p className="mt-2 text-xs leading-relaxed text-ink-soft/80">
+                  <p className="mt-2 text-xs font-normal leading-[1.5] text-muted">
                     ¿Tienes fotos? Después de enviar, puedes compartirlas por
                     WhatsApp y las revisamos con gusto.
                   </p>
@@ -311,7 +295,7 @@ export function LeadForm() {
                 <button
                   type="submit"
                   disabled={pending}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-clay px-6 py-4 text-sm font-semibold tracking-wide text-cream shadow-soft transition hover:bg-clay-dark disabled:cursor-not-allowed disabled:opacity-70"
+                  className="btn-primary w-full py-2.5 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {pending ? (
                     <>
@@ -343,12 +327,12 @@ export function LeadForm() {
                   )}
                 </button>
 
-                <p className="text-center text-[0.68rem] leading-relaxed text-ink-soft/80">
+                <p className="text-center text-xs font-normal leading-[1.5] text-muted">
                   Usamos tus datos solo para contactarte sobre tu cotización. Al
                   enviar aceptas nuestra{" "}
                   <Link
                     href="/privacidad"
-                    className="underline decoration-clay/40 underline-offset-2 transition hover:text-clay"
+                    className="text-ink underline underline-offset-4 transition hover:opacity-75"
                   >
                     política de privacidad
                   </Link>{" "}

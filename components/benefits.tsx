@@ -12,45 +12,39 @@ const ICONS = {
 export function Benefits() {
   return (
     <section id="beneficios" className="relative">
-      <div className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
+      <div className="mx-auto w-full max-w-[1200px] px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             eyebrow="Por qué elegirla"
-            title={
-              <>
-                Cuatro razones para
-                <span className="italic text-clay"> enamorarte</span> de tu
-                fachada otra vez.
-              </>
-            }
+            title="Cuatro razones para enamorarte de tu fachada otra vez."
             description="No es solo pintura. Es la primera impresión de tu casa y una forma distinta de encarar la remodelación de exteriores."
           />
-          <p className="hidden max-w-[15rem] border-l border-line pl-5 text-sm leading-relaxed text-ink-soft md:block">
+          <p className="hidden max-w-[16rem] border-l border-line pl-5 text-sm font-normal leading-[1.5] text-muted md:block">
             Un acabado pensado para el clima venezolano y para quienes valoran
             lo hecho a mano.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {BENEFITS.map((benefit, index) => {
             const Icon = ICONS[benefit.key];
             return (
               <article
                 key={benefit.key}
-                className="group relative flex flex-col rounded-3xl border border-line/80 bg-cream p-6 transition duration-300 hover:-translate-y-1 hover:border-clay/40 hover:shadow-soft sm:p-7"
+                className="card-lovable flex flex-col p-6 transition hover:border-[rgba(28,28,28,0.4)]"
               >
                 <div className="flex items-center justify-between">
-                  <span className="grid h-12 w-12 place-items-center rounded-full border border-clay/20 bg-clay/[0.07] text-clay transition group-hover:bg-clay group-hover:text-cream">
-                    <Icon className="h-6 w-6" />
+                  <span className="grid h-10 w-10 place-items-center rounded-full border border-line bg-[rgba(28,28,28,0.03)] text-ink">
+                    <Icon className="h-5 w-5" />
                   </span>
-                  <span className="font-display text-sm text-ink-soft/50">
+                  <span className="text-sm font-normal text-muted">
                     0{index + 1}
                   </span>
                 </div>
-                <h3 className="mt-7 text-2xl leading-tight text-ink">
+                <h3 className="mt-6 text-[1.25rem] font-normal leading-[1.25] text-ink">
                   {benefit.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                <p className="mt-2.5 text-sm font-normal leading-[1.5] text-muted">
                   {benefit.description}
                 </p>
               </article>
