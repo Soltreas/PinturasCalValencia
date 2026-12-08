@@ -32,7 +32,8 @@ export function BeforeAfter({
         src={after}
         alt={afterAlt}
         fill
-        sizes="(min-width: 1024px) 60vw, 92vw"
+        sizes="(min-width: 1200px) 1136px, 92vw"
+        quality={85}
         className="object-cover"
         draggable={false}
       />
@@ -44,7 +45,8 @@ export function BeforeAfter({
           src={before}
           alt={beforeAlt}
           fill
-          sizes="(min-width: 1024px) 60vw, 92vw"
+          sizes="(min-width: 1200px) 1136px, 92vw"
+          quality={85}
           className="object-cover"
           draggable={false}
         />

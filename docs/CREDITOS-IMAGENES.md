@@ -38,9 +38,9 @@ la [Pexels License](https://www.pexels.com/license/).
 
 | Archivo | Foto original |
 | --- | --- |
-| `public/images/simulacion-antes-fachada.jpg` y `simulacion-despues-fachada.jpg` | https://www.pexels.com/photo/30869758/ |
-| `public/images/simulacion-antes-lateral.jpg` y `simulacion-despues-lateral.jpg` | https://www.pexels.com/photo/1687016/ |
-| `public/images/simulacion-antes-entrada.jpg` y `simulacion-despues-entrada.jpg` | https://www.pexels.com/photo/33643741/ |
+| `public/images/simulacion-antes-fachada-2x.jpg` y `simulacion-despues-fachada-2x.jpg` | https://www.pexels.com/photo/30869758/ |
+| `public/images/simulacion-antes-lateral-2x.jpg` y `simulacion-despues-lateral-2x.jpg` | https://www.pexels.com/photo/1687016/ |
+| `public/images/simulacion-antes-entrada-2x.jpg` y `simulacion-despues-entrada-2x.jpg` | https://www.pexels.com/photo/33643741/ |
 
 ## Placeholders
 

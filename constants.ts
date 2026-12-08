@@ -243,8 +243,8 @@ export const GALLERY = [
     id: "fachada",
     title: "Fachada principal",
     caption: "Blanco cremoso y textura sedosa",
-    before: "/images/simulacion-antes-fachada.jpg",
-    after: "/images/simulacion-despues-fachada.jpg",
+    before: "/images/simulacion-antes-fachada-2x.jpg",
+    after: "/images/simulacion-despues-fachada-2x.jpg",
     beforeAlt:
       "Simulación de fachada antes de pintar, foto de referencia en tono apagado",
     afterAlt:
@@ -254,8 +254,8 @@ export const GALLERY = [
     id: "lateral",
     title: "Muro lateral",
     caption: "Aspecto artesanal en cada paño",
-    before: "/images/simulacion-antes-lateral.jpg",
-    after: "/images/simulacion-despues-lateral.jpg",
+    before: "/images/simulacion-antes-lateral-2x.jpg",
+    after: "/images/simulacion-despues-lateral-2x.jpg",
     beforeAlt:
       "Simulación de muro lateral antes de pintar, foto de referencia en tono apagado",
     afterAlt:
@@ -265,8 +265,8 @@ export const GALLERY = [
     id: "entrada",
     title: "Entrada",
     caption: "El detalle que recibe a tus visitas",
-    before: "/images/simulacion-antes-entrada.jpg",
-    after: "/images/simulacion-despues-entrada.jpg",
+    before: "/images/simulacion-antes-entrada-2x.jpg",
+    after: "/images/simulacion-despues-entrada-2x.jpg",
     beforeAlt:
       "Simulación de entrada antes de pintar, foto de referencia en tono apagado",
     afterAlt:
