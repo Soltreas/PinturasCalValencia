@@ -47,7 +47,7 @@ export function Audience() {
             return (
               <article
                 key={profile.key}
-                className="flex flex-col rounded-xl border border-line bg-cream p-6 sm:p-8"
+                className="flex flex-col rounded-xl border border-[rgba(28,28,28,0.4)] bg-[rgba(28,28,28,0.03)] p-6 sm:p-8"
               >
                 <div>
                   <div className="flex items-center gap-3">
