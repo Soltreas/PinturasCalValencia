@@ -9,6 +9,8 @@ import { SITE } from "@/constants";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import {
   CheckIcon,
+  ClockIcon,
+  MailIcon,
   MapPinIcon,
   SparkleIcon,
   WhatsAppIcon,
@@ -70,52 +72,83 @@ export function LeadForm() {
       <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:py-32">
         <div>
           <p className="inline-flex items-center rounded-full border border-line bg-cream px-3 py-1 text-xs font-normal text-muted">
-            Cotiza tu fachada
+            Contacto y cotización
           </p>
           <h2 className="mt-5 text-balance text-3xl font-semibold leading-[1.06] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[3rem]">
-            Cuéntanos de tu casa y te escribimos.
+            Hablemos de tu fachada.
           </h2>
           <p className="mt-5 max-w-lg text-pretty text-base font-normal leading-[1.38] text-muted sm:text-lg">
-            Déjanos lo básico y te contactamos por WhatsApp para coordinar la
-            visita técnica. Sin compromiso y sin precios sorpresa: primero
-            medimos, luego cotizamos por m².
+            Déjanos lo básico en el formulario o escríbenos directo por
+            WhatsApp. Coordinamos la visita técnica en Valencia y te damos una
+            cotización por m², clara y sin compromiso.
           </p>
 
-          <ul className="mt-8 space-y-3">
-            {[
-              "Te respondemos por WhatsApp",
-              "Coordinamos la visita técnica en Valencia",
-              "Recibes tu cotización por m², clara y conversada",
-            ].map((item) => (
-              <li
-                key={item}
-                className="flex items-center gap-3 text-sm font-normal text-[rgba(28,28,28,0.82)]"
-              >
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line bg-cream text-ink">
-                  <CheckIcon className="h-3.5 w-3.5" />
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-8 rounded-xl border border-line bg-[rgba(28,28,28,0.03)] p-5">
-            <p className="flex items-center gap-2 text-sm font-normal text-muted">
-              <WhatsAppIcon className="h-4 w-4 text-ink" />
-              ¿Prefieres hablar ya?
-            </p>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
             <WhatsAppLink
-              ubicacion="seccion_cotizacion"
-              sourceLabel="sección de cotización"
-              className="mt-2 inline-flex items-center gap-2 text-xl font-normal text-ink underline underline-offset-4 transition hover:opacity-75"
+              ubicacion="seccion_contacto"
+              sourceLabel="sección de contacto"
+              className="group flex flex-col gap-3 rounded-xl border border-line bg-cream p-5 transition hover:border-[rgba(28,28,28,0.3)]"
             >
-              {SITE.whatsappDisplay}
+              <span className="flex items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-muted">
+                <WhatsAppIcon className="h-4 w-4 text-ink" />
+                WhatsApp
+              </span>
+              <span className="text-lg font-normal leading-tight text-ink">
+                {SITE.whatsappDisplay}
+              </span>
+              <span className="text-xs font-normal text-muted">
+                Respuesta más rápida
+              </span>
             </WhatsAppLink>
-            <p className="mt-3 flex items-center gap-2 text-sm font-normal text-muted">
-              <MapPinIcon className="h-4 w-4 text-ink" />
-              {SITE.city} y área metropolitana, {SITE.region}
-            </p>
+
+            <a
+              href={`mailto:${SITE.email}`}
+              className="group flex flex-col gap-3 rounded-xl border border-line bg-cream p-5 transition hover:border-[rgba(28,28,28,0.3)]"
+            >
+              <span className="flex items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-muted">
+                <MailIcon className="h-4 w-4 text-ink" />
+                Correo
+              </span>
+              <span className="break-all text-lg font-normal leading-tight text-ink">
+                {SITE.email}
+              </span>
+              <span className="text-xs font-normal text-muted">
+                Consultas y presupuestos
+              </span>
+            </a>
+
+            <div className="flex flex-col gap-3 rounded-xl border border-line bg-cream p-5">
+              <span className="flex items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-muted">
+                <MapPinIcon className="h-4 w-4 text-ink" />
+                Zona
+              </span>
+              <span className="text-lg font-normal leading-tight text-ink">
+                {SITE.city} y área metropolitana
+              </span>
+              <span className="text-xs font-normal text-muted">
+                {SITE.region}
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-3 rounded-xl border border-line bg-cream p-5">
+              <span className="flex items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-muted">
+                <ClockIcon className="h-4 w-4 text-ink" />
+                Visita
+              </span>
+              <span className="text-lg font-normal leading-tight text-ink">
+                A tu conveniencia
+              </span>
+              <span className="text-xs font-normal text-muted">
+                Coordinamos día y hora
+              </span>
+            </div>
           </div>
+
+          <p className="mt-5 flex items-start gap-2 text-sm font-normal leading-[1.5] text-muted">
+            <SparkleIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
+            ¿Tienes fotos? Envíalas por WhatsApp y las revisamos antes de la
+            visita.
+          </p>
         </div>
 
         <div>

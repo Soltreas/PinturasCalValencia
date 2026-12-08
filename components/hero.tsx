@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDownIcon, ArrowRightIcon, CheckIcon, SparkleIcon } from "@/components/icons";
+import { ArrowDownIcon, ArrowRightIcon, CheckIcon } from "@/components/icons";
 
 const STATS = [
   {
@@ -18,12 +18,24 @@ const STATS = [
 
 export function Hero() {
   return (
-    <section id="inicio" className="relative overflow-hidden">
-      <div aria-hidden className="hero-wash pointer-events-none absolute inset-0" />
+    <section id="inicio" className="relative isolate overflow-hidden">
+      <div aria-hidden className="absolute inset-0 -z-10">
+        <Image
+          src="/images/inspiracion-arcos-patio.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-cream/85 lg:bg-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-cream via-cream/95 to-cream/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-cream via-transparent to-transparent" />
+      </div>
 
-      <div className="relative mx-auto w-full max-w-[1200px] px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:pb-28 lg:pt-28">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="animation-rise inline-flex items-center rounded-full border border-line bg-cream px-3.5 py-1 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted">
+      <div className="relative mx-auto w-full max-w-[1200px] px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24 lg:pb-24 lg:pt-28">
+        <div className="max-w-2xl">
+          <p className="animation-rise inline-flex items-center rounded-full border border-line bg-cream/90 px-3.5 py-1 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted backdrop-blur-sm">
             Pintura a la cal · Valencia, Venezuela
           </p>
 
@@ -32,13 +44,13 @@ export function Hero() {
             <em className="text-clay">alma de villa</em>.
           </h1>
 
-          <p className="animation-rise-2 mx-auto mt-6 max-w-2xl text-pretty text-lg font-normal leading-[1.38] text-muted">
+          <p className="animation-rise-2 mt-6 max-w-xl text-pretty text-lg font-normal leading-[1.38] text-muted">
             Renueva la fachada de tu casa con una pintura artesanal de cal,
             arena cernida y polvo de mármol. Un blanco cremoso, de textura
             sedosa, que deja respirar el muro y le devuelve su encanto natural.
           </p>
 
-          <div className="animation-rise-3 mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
+          <div className="animation-rise-3 mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a href="#cotizar" className="btn-primary group px-5 py-2.5">
               Cotizar ahora
               <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -49,7 +61,7 @@ export function Hero() {
             </a>
           </div>
 
-          <ul className="animation-rise-3 mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-normal text-muted">
+          <ul className="animation-rise-3 mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-normal text-muted">
             <li className="flex items-center gap-2">
               <CheckIcon className="h-4 w-4 text-ink" />
               Cotización por m²
@@ -65,35 +77,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className="animation-fade mx-auto mt-14 max-w-5xl">
-          <div className="overflow-hidden rounded-xl border border-line bg-cream">
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-cream">
-              <Image
-                src="/images/hero-villa.jpg"
-                alt="Fachada de casa con pintura a la cal en blanco cremoso — imagen de muestra"
-                fill
-                priority
-                sizes="(min-width: 1024px) 1024px, 94vw"
-                className="object-cover"
-              />
-              <span className="absolute right-4 top-4 rounded-full border border-line bg-cream/90 px-3 py-1 text-xs font-normal text-muted backdrop-blur-sm">
-                Imagen de muestra
-              </span>
-            </div>
-
-            <div className="flex flex-col gap-2 border-t border-line bg-cream px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-              <div className="flex items-center gap-2 text-sm font-normal text-muted">
-                <SparkleIcon className="h-4 w-4 text-ink" />
-                <span>Resultado en casa piloto</span>
-              </div>
-              <p className="text-sm font-normal text-ink">
-                Blanco cremoso, textura sedosa — el acabado que buscamos para cada fachada.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <dl className="mt-16 grid gap-8 border-t border-line pt-12 sm:grid-cols-3 lg:mt-20">
+        <dl className="animation-fade mt-14 grid gap-6 rounded-xl border border-line bg-cream/90 p-6 backdrop-blur-sm sm:grid-cols-3 sm:p-8">
           {STATS.map((stat) => (
             <div key={stat.value}>
               <dt className="font-display text-4xl font-semibold leading-none tracking-[-0.02em] text-ink sm:text-[3rem]">
@@ -105,6 +89,10 @@ export function Hero() {
             </div>
           ))}
         </dl>
+
+        <span className="absolute right-4 top-4 hidden rounded-full border border-line bg-cream/85 px-3 py-1 text-xs font-normal text-muted backdrop-blur-sm sm:inline-flex lg:right-8 lg:top-8">
+          Imagen de referencia · villa mediterránea
+        </span>
       </div>
     </section>
   );

@@ -88,18 +88,20 @@ export function Audience() {
                   </ul>
                 </div>
 
-                <div className="mt-8">
-                  <a
-                    href="#cotizar"
-                    className={`${profile.feature ? "btn-primary" : "btn-ghost"} group`}
-                  >
-                    Quiero cotizar
-                    <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </a>
-                </div>
               </article>
             );
           })}
+        </div>
+
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 rounded-xl border border-line bg-[rgba(28,28,28,0.03)] px-6 py-6 text-center sm:flex-row sm:text-left">
+          <a href="#cotizar" className="btn-primary group">
+            Cotizar mi proyecto
+            <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </a>
+          <p className="max-w-sm text-sm font-normal leading-[1.5] text-muted">
+            Sirve igual para tu casa o para una propiedad que quieras vender o
+            alquilar. Cuéntanos tu caso y lo revisamos juntos.
+          </p>
         </div>
       </div>
     </section>
