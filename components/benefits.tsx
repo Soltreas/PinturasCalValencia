@@ -25,13 +25,13 @@ export function Benefits() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="reveal mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {BENEFITS.map((benefit, index) => {
             const Icon = ICONS[benefit.key];
             return (
               <article
                 key={benefit.key}
-                className="card-lovable flex flex-col p-6 transition hover:border-[rgba(28,28,28,0.4)]"
+                className="card-lovable lift flex flex-col p-6 hover:border-[rgba(28,28,28,0.4)]"
               >
                 <div className="flex items-center justify-between">
                   <span className="grid h-10 w-10 place-items-center rounded-full border border-line bg-[rgba(28,28,28,0.03)] text-ink">

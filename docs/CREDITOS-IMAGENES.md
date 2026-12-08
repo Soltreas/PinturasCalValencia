@@ -13,6 +13,18 @@ comercial sin atribución obligatoria. Aun así, dejamos la fuente registrada.
 | `public/images/inspiracion-fachada-cremosa.jpg` | https://www.pexels.com/photo/12895193/ |
 | `public/images/inspiracion-muro-buganvilla.jpg` | https://www.pexels.com/photo/14475293/ |
 | `public/images/inspiracion-arcos-patio.jpg` | https://www.pexels.com/photo/18887138/ |
+| `public/images/inspiracion-arcos-encalados.jpg` | https://www.pexels.com/photo/33308565/ |
+| `public/images/inspiracion-tejado-crema.jpg` | https://www.pexels.com/photo/33301798/ |
+| `public/images/inspiracion-villa-crema.jpg` | https://www.pexels.com/photo/33230036/ |
+| `public/images/inspiracion-porton-buganvilla.jpg` | https://www.pexels.com/photo/16637513/ |
+| `public/images/inspiracion-patios-arcos.jpg` | https://www.pexels.com/photo/35372560/ |
+| `public/images/inspiracion-escalera-patio.jpg` | https://www.pexels.com/photo/11014062/ |
+| `public/images/inspiracion-casa-encalada.jpg` | https://www.pexels.com/photo/32208081/ |
+| `public/images/inspiracion-ventanas-verdes.jpg` | https://www.pexels.com/photo/29046932/ |
+| `public/images/inspiracion-muro-textura.jpg` | https://www.pexels.com/photo/12494571/ |
+| `public/images/inspiracion-fachada-malaga.jpg` | https://www.pexels.com/photo/33305403/ |
+| `public/images/inspiracion-villas-palmeras.jpg` | https://www.pexels.com/photo/28833248/ |
+| `public/images/inspiracion-casa-palmera.jpg` | https://www.pexels.com/photo/35129056/ |
 
 Al reemplazarlas por fotos reales, actualiza esta tabla y quita la etiqueta de
 «Fotos de referencia» en `components/inspiration.tsx`.

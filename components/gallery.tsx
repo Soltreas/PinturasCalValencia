@@ -19,7 +19,7 @@ export function Gallery() {
           </span>
         </div>
 
-        <div className="mt-12 overflow-hidden rounded-xl border border-line bg-cream transition hover:border-[rgba(28,28,28,0.4)]">
+        <div className="reveal mt-12 overflow-hidden rounded-xl border border-line bg-cream transition hover:border-[rgba(28,28,28,0.4)]">
           <BeforeAfter
             before={main.before}
             after={main.after}
@@ -36,7 +36,7 @@ export function Gallery() {
           </div>
         </div>
 
-        <div className="mt-5 grid gap-5 sm:grid-cols-2">
+        <div className="reveal mt-5 grid gap-5 sm:grid-cols-2">
           {rest.map((item) => (
             <div
               key={item.id}

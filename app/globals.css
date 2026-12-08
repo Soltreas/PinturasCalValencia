@@ -225,6 +225,46 @@
   .animation-fade {
     animation: fade 1s ease 0.15s both;
   }
+
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+  }
+
+  .marquee-col {
+    animation-name: marquee-down;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+
+  .group:hover .marquee-col {
+    animation-play-state: paused;
+  }
+
+  .lift {
+    transition:
+      transform 220ms ease,
+      box-shadow 220ms ease,
+      border-color 150ms ease;
+  }
+
+  .lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(28, 28, 28, 0.07);
+  }
 }
 
 @keyframes rise {
@@ -247,6 +287,36 @@
   }
 }
 
+@keyframes marquee-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -258,5 +328,14 @@
   .animation-rise-3,
   .animation-fade {
     animation: none;
+  }
+
+  .marquee-col {
+    animation: none;
+  }
+
+  .lift:hover {
+    transform: none;
+    box-shadow: none;
   }
 }
