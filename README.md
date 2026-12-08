@@ -157,8 +157,8 @@ secreta: solo debe estar en `.env.local` y en las variables de Vercel.
    git push -u origin main
    ```
 2. En [vercel.com/new](https://vercel.com/new), importa el repositorio.
-3. Framework preset: **Next.js** (se detecta solo). Si el repo es un monorepo,
-   define **Root Directory** como `pinturascal`.
+3. Framework preset: **Next.js** (se detecta solo). Este repo ya tiene la app
+   en la raíz, así que deja **Root Directory** vacío (`.`).
 4. En **Environment Variables** agrega:
    - `DATABASE_URL` → cadena pooled de Neon.
    - `NEXT_PUBLIC_SITE_URL` → `https://tu-dominio.vercel.app` (o tu dominio final).

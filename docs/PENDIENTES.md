@@ -84,7 +84,9 @@ Las 9 imágenes actuales en `public/images/` son maquetas generadas (`scripts/ge
 
 ### 4.4 Configuración de Vercel si se conecta con GitHub
 - Este repositorio tiene la aplicación Next.js en la **raíz del repo**.
-- Actualmente el proyecto en Vercel (`pinturascalvalencia`) tiene `Root Directory: pinturascal` porque inicialmente se desplegó desde la carpeta padre local. Si conectas este repositorio de GitHub a Vercel para deploys automáticos por `git push`, deja **Root Directory vacío** (raíz `.`) en los ajustes del proyecto en Vercel.
+- El proyecto en Vercel (`pinturascalvalencia`) ya tiene **`Root Directory` vacío** (raíz `.`), que es lo correcto para este repo.
+- Deploys manuales: ejecutar `vercel --prod` desde `pinturascal/` (no desde la carpeta padre, que no tiene Next.js).
+- Deploys automáticos: falta conectar GitHub como *Login Connection* en la cuenta de Vercel (Settings → Login Connections). Después se puede ejecutar `vercel git connect https://github.com/Soltreas/PinturasCalValencia.git` o importar el repo desde el panel.
 
 ### 4.5 Revisión legal de la política de privacidad
 - Se incluyó una página base en `/privacidad` (`app/privacidad/page.tsx`) para facilitar campañas de Google Ads / Meta Ads. Revisarla y ajustarla con la razón social y correo definitivo cuando se lance comercialmente.
