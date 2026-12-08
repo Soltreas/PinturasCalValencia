@@ -23,12 +23,13 @@ export function Hero() {
 
       <div className="relative mx-auto w-full max-w-[1200px] px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:pb-28 lg:pt-28">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="animation-rise inline-flex items-center rounded-full border border-line bg-cream px-3.5 py-1 text-sm font-normal text-muted">
+          <p className="animation-rise inline-flex items-center rounded-full border border-line bg-cream px-3.5 py-1 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted">
             Pintura a la cal · Valencia, Venezuela
           </p>
 
-          <h1 className="animation-rise-1 mt-6 text-balance text-4xl font-semibold leading-[1.06] tracking-[-0.025em] text-ink sm:text-5xl lg:text-[3.75rem]">
-            Pintura de fachadas en Valencia con alma de villa.
+          <h1 className="animation-rise-1 mt-6 text-balance text-4xl font-semibold leading-[1.04] tracking-[-0.02em] text-ink sm:text-5xl lg:text-[4rem]">
+            Pintura de fachadas en Valencia con{" "}
+            <em className="text-clay">alma de villa</em>.
           </h1>
 
           <p className="animation-rise-2 mx-auto mt-6 max-w-2xl text-pretty text-lg font-normal leading-[1.38] text-muted">
@@ -95,7 +96,7 @@ export function Hero() {
         <dl className="mt-16 grid gap-8 border-t border-line pt-12 sm:grid-cols-3 lg:mt-20">
           {STATS.map((stat) => (
             <div key={stat.value}>
-              <dt className="text-4xl font-semibold leading-none tracking-[-0.025em] text-ink sm:text-[3rem]">
+              <dt className="font-display text-4xl font-semibold leading-none tracking-[-0.02em] text-ink sm:text-[3rem]">
                 {stat.value}
               </dt>
               <dd className="mt-3 text-base font-normal leading-[1.5] text-muted">

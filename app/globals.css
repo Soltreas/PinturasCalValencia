@@ -6,6 +6,7 @@
   --color-ink: #1c1c1c;
   --color-muted: #5f5f5d;
   --color-line: #eceae4;
+  --color-clay: #b6753f;
 
   --shadow-inset: 0px 0.5px 0px 0px rgba(255, 255, 255, 0.2) inset,
     0px 0px 0px 0.5px rgba(0, 0, 0, 0.2) inset,
@@ -14,8 +15,8 @@
 }
 
 @theme inline {
-  --font-sans: "Camera Plain Variable", var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Camera Plain Variable", var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "General Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
 }
 
 @layer base {
@@ -50,11 +51,18 @@
     font-family: var(--font-display);
     color: var(--color-ink);
     font-weight: 600;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
+    font-optical-sizing: auto;
+  }
+
+  h1 em,
+  h2 em {
+    font-style: italic;
+    font-weight: 500;
   }
 
   h3 {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     color: var(--color-ink);
   }
 }

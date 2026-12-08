@@ -36,7 +36,7 @@ export function SiteFooter() {
               Valencia, Venezuela.
             </p>
             <p className="mt-5 inline-flex items-center rounded-full border border-line bg-cream px-3 py-1 text-xs font-normal text-muted">
-              {SITE.name} es un nombre provisional
+              Pintura a la cal · Valencia, Venezuela
             </p>
           </div>
 

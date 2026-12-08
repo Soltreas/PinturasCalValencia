@@ -4,8 +4,7 @@
  */
 
 export const SITE = {
-  // Nombre provisional. Reemplazar cuando se defina la marca final.
-  name: "Cal & Fachada",
+  name: "Pinturas Bar",
   tagline: "Pintura a la cal para fachadas",
   description:
     "Pintura a la cal artesanal para exteriores en Valencia, Venezuela. Renueva la fachada de tu casa con un acabado natural, transpirable y de estilo villa.",
@@ -17,7 +16,7 @@ export const SITE = {
   // Placeholder: reemplaza por el número real (formato internacional, sin + ni espacios).
   whatsappNumber: "584120000000",
   whatsappDisplay: "+58 412 000 0000",
-  email: "hola@calyfachada.com",
+  email: "hola@pinturasbar.com",
   instagram: "https://www.instagram.com/",
   city: "Valencia",
   region: "Carabobo",

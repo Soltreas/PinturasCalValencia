@@ -314,7 +314,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <g>
     <rect x="72" y="70" width="292" height="40" rx="20" fill="rgba(250,246,238,0.75)"/>
     <text x="218" y="96" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-size="14" letter-spacing="3.4" fill="#8c552c">PINTURA A LA CAL · VALENCIA</text>
-    <text x="70" y="270" font-family="Liberation Serif, serif" font-size="104" fill="#332a20">Cal &amp; Fachada</text>
+    <text x="70" y="270" font-family="Liberation Serif, serif" font-size="104" fill="#332a20">Pinturas Bar</text>
     <text x="74" y="344" font-family="Liberation Serif, serif" font-size="42" font-style="italic" fill="#b6753f">Pintura de fachadas con alma de villa.</text>
     <text x="74" y="410" font-family="Liberation Sans, sans-serif" font-size="24" fill="rgba(51,42,32,0.78)">Acabado artesanal, transpirable y resistente a la intemperie.</text>
     <text x="74" y="446" font-family="Liberation Sans, sans-serif" font-size="24" fill="rgba(51,42,32,0.78)">Cotización por m² · Valencia, Venezuela</text>

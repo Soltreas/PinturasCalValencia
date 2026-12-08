@@ -1,4 +1,4 @@
-# Cal & Fachada — landing de pintura a la cal
+# Pinturas Bar — landing de pintura a la cal
 
 Landing page lista para producción para un servicio de pintura a la cal en
 exteriores, empezando en **Valencia, Venezuela**. El objetivo de la página es
@@ -6,7 +6,7 @@ captar leads (propietarios e inversionistas de flipping) y guardarlos en
 **Neon Postgres**. No muestra precios: el modelo es cotización por m² después de
 una visita técnica.
 
-> **Cal & Fachada es un nombre provisional.** Cámbialo en `constants.ts`.
+> **Marca: Pinturas Bar.** Puedes cambiarla en `constants.ts`.
 
 ## Stack
 
@@ -147,7 +147,7 @@ secreta: solo debe estar en `.env.local` y en las variables de Vercel.
    ```bash
    git init
    git add .
-   git commit -m "Landing Cal & Fachada"
+   git commit -m "Landing Pinturas Bar"
    git branch -M main
    git remote add origin https://github.com/TU-USUARIO/TU-REPO.git
    git push -u origin main
@@ -191,7 +191,7 @@ No se envían datos personales a Analytics.
 
 Todo lo editable está centralizado en `constants.ts`:
 
-- `SITE.name`: nombre provisional de la marca.
+- `SITE.name`: nombre de la marca (`Pinturas Bar`).
 - `SITE.whatsappNumber`: número en formato internacional, solo dígitos
   (ej. `584121234567`). **Reemplaza el placeholder `584120000000`.**
 - `SITE.whatsappDisplay`: cómo se muestra el número en pantalla.
@@ -205,7 +205,7 @@ Todo lo editable está centralizado en `constants.ts`:
 ### Colores y tipografía
 
 - Tokens de color, sombras y grano: `app/globals.css` (`@theme`).
-- Fuentes: `app/layout.tsx` — Cormorant Garamond (display) y Manrope (texto).
+- Fuentes: `app/layout.tsx` — Fraunces (display) y General Sans (texto, vía Fontshare).
 
 ## 7. Imágenes de muestra (placeholders)
 
@@ -286,4 +286,4 @@ Keywords trabajadas en titulares y textos:
   campañas pagas. El aviso actual es un resumen, no un documento legal.
 - **Notificaciones:** no hay email automático al recibir un lead. Puedes
   consultar la tabla en Neon o agregar un webhook/Resend.
-- **Marca:** `Cal & Fachada`, el correo y el número son placeholders.
+- **Marca:** `Pinturas Bar`; el correo y el número siguen siendo placeholders.
