@@ -6,27 +6,27 @@ const PROFILES = [
     key: "propietarios",
     icon: HomeIcon,
     kicker: "Propietarios",
-    title: "Para tu casa, no solo para una foto.",
+    title: "Recupera el carácter de tu fachada, sin meterte en una obra mayor.",
     description:
-      "Quieres renovar el exterior sin meterte en una obra enorme. Que la casa se vea cuidada, cálida y con ese aire de villa que siempre imaginaste.",
+      "Vives ahí o es la casa de la familia. Buscamos que el exterior se vea cuidado, cálido y con ese aire de villa que se nota desde la calle, sin reformar toda la casa.",
     bullets: [
-      "Renovación del exterior de tu vivienda",
+      "Renovación de fachada sin obra integral",
       "Visita técnica y cotización por m²",
-      "Blanco cremoso o tonos tierra, a tu gusto",
+      "Color elegido contigo: blanco cremoso o tonos tierra",
     ],
     feature: false,
   },
   {
     key: "inversionistas",
     icon: TrendUpIcon,
-    kicker: "Inversionistas",
-    title: "Pintura para flipping de casas.",
+    kicker: "Inversionistas y corredores",
+    title: "Deja la propiedad lista para la primera foto y la primera visita.",
     description:
-      "Una fachada bien resuelta cambia la primera impresión. Ayuda a que una propiedad se vea lista, cuidada y atractiva para vender o alquilar.",
+      "Preparas una propiedad para vender, alquilar o hacer flipping. Una fachada pareja y bien resuelta cambia la primera impresión en fotos, anuncios y visitas.",
     bullets: [
-      "Reacondicionamiento de fachadas",
-      "Medición y cierre por proyecto",
-      "Imagen cuidada para fotos y visitas",
+      "Fachadas para venta, alquiler o flipping",
+      "Medición y presupuesto por proyecto",
+      "Acabado parejo para fotos y anuncios",
     ],
     feature: true,
   },
@@ -38,9 +38,9 @@ export function Audience() {
       <div className="mx-auto w-full max-w-[1200px] px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
         <SectionHeading
           align="center"
-          eyebrow="¿Para quién es?"
-          title="Hecho para quienes quieren vivir mejor su casa."
-          description="Trabajamos con propietarios que renuevan su hogar y con inversionistas que preparan una propiedad para su siguiente etapa."
+          eyebrow="Dos formas de renovar"
+          title="Tu casa para vivirla. Tu propiedad para venderla mejor."
+          description="El mismo oficio y el mismo cuidado, con dos objetivos distintos: recuperar el carácter de tu hogar o dejar una propiedad lista para su siguiente etapa."
         />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
@@ -99,8 +99,8 @@ export function Audience() {
             <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </a>
           <p className="max-w-sm text-sm font-normal leading-[1.5] text-muted">
-            Sirve igual para tu casa o para una propiedad que quieras vender o
-            alquilar. Cuéntanos tu caso y lo revisamos juntos.
+            Mismo oficio, mismo cuidado. Cuéntanos si es para vivirla o para
+            venderla y coordinamos la visita.
           </p>
         </div>
       </div>
