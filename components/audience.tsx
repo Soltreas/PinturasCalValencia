@@ -14,7 +14,6 @@ const PROFILES = [
       "Visita técnica y cotización por m²",
       "Color elegido contigo: blanco cremoso o tonos tierra",
     ],
-    feature: false,
   },
   {
     key: "inversionistas",
@@ -28,7 +27,6 @@ const PROFILES = [
       "Medición y presupuesto por proyecto",
       "Acabado parejo para fotos y anuncios",
     ],
-    feature: true,
   },
 ];
 
@@ -49,11 +47,7 @@ export function Audience() {
             return (
               <article
                 key={profile.key}
-                className={`flex flex-col rounded-xl border p-6 sm:p-8 ${
-                  profile.feature
-                    ? "border-[rgba(28,28,28,0.4)] bg-[rgba(28,28,28,0.03)]"
-                    : "border-line bg-cream"
-                }`}
+                className="flex flex-col rounded-xl border border-line bg-cream p-6 sm:p-8"
               >
                 <div>
                   <div className="flex items-center gap-3">
