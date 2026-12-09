@@ -6,6 +6,7 @@ import { SITE, SEARCH_KEYWORDS } from "@/constants";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { ButtonRipple } from "@/components/button-ripple";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -146,6 +147,7 @@ export default function RootLayout({
         </main>
         <SiteFooter />
         <WhatsAppButton />
+        <ButtonRipple />
         <Analytics />
         <script
           type="application/ld+json"

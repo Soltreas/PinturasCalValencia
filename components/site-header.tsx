@@ -28,7 +28,7 @@ function BrandMark() {
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-cream/90 backdrop-blur-md">
+    <header className="site-header sticky top-0 z-50 border-b border-line bg-cream/80 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-cream/70">
       <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
         <Link
           href="/#inicio"
