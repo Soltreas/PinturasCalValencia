@@ -4,7 +4,7 @@ import { PROCESS_STEPS } from "@/constants";
 
 export function Process() {
   return (
-    <section id="proceso" className="relative">
+    <section id="proceso" className="relative bg-sand">
       <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:py-28">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <SectionHeading
@@ -13,7 +13,7 @@ export function Process() {
             description="Un proceso simple y conversado. Tú sabes qué vamos a hacer, cuánto mide tu fachada y qué esperar en cada paso."
           />
 
-          <div className="mt-8 rounded-xl border border-line bg-[rgba(28,28,28,0.03)] p-6">
+          <div className="mt-8 rounded-xl border border-line bg-surface p-6">
             <p className="flex items-center gap-2 text-sm font-normal text-ink">
               <RulerIcon className="h-4 w-4 text-ink" />
               Cotización por m²
@@ -39,7 +39,7 @@ export function Process() {
                   className="absolute left-5 top-10 h-[calc(100%-2.5rem)] w-px bg-line"
                 />
               ) : null}
-              <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line bg-cream text-sm font-normal text-ink">
+              <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line bg-surface text-sm font-normal text-ink">
                 {step.number}
               </span>
               <div className="pt-1.5">

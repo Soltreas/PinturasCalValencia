@@ -24,7 +24,7 @@ export function BeforeAfter({
 
   return (
     <div
-      className={`group relative aspect-[4/3] select-none overflow-hidden bg-cream ${
+      className={`group relative aspect-[4/3] select-none overflow-hidden bg-sand ${
         embedded ? "" : "rounded-xl border border-line"
       }`}
     >
@@ -34,7 +34,7 @@ export function BeforeAfter({
         fill
         sizes="(min-width: 1200px) 1136px, 92vw"
         quality={85}
-        className="object-cover"
+        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transform-none motion-reduce:group-hover:scale-100"
         draggable={false}
       />
       <div
@@ -47,7 +47,7 @@ export function BeforeAfter({
           fill
           sizes="(min-width: 1200px) 1136px, 92vw"
           quality={85}
-          className="object-cover"
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transform-none motion-reduce:group-hover:scale-100"
           draggable={false}
         />
       </div>

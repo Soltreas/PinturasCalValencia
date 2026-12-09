@@ -169,7 +169,7 @@ export function FacadePreview() {
           </span>
         </div>
 
-        <div className="reveal mt-12 rounded-xl border border-line bg-cream p-5 sm:p-6">
+        <div className="reveal mt-12 rounded-xl border border-line bg-surface p-5 sm:p-6">
           {!original ? (
             <label
               onDragOver={(event) => {

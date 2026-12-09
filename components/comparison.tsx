@@ -3,7 +3,7 @@ import { COMPARISON_ROWS } from "@/constants";
 
 export function Comparison() {
   return (
-    <section id="comparativa" className="relative">
+    <section id="comparativa" className="relative bg-sand">
       <div className="mx-auto w-full max-w-[1200px] px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
         <SectionHeading
           eyebrow="Cal o acrílico"
@@ -11,7 +11,7 @@ export function Comparison() {
           description="No se trata de cuál es mejor en abstracto, sino de qué acabado le sienta a tu casa. Esta comparación te ayuda a decidir con calma."
         />
 
-        <div className="mt-12 overflow-x-auto rounded-xl border border-line bg-cream">
+        <div className="mt-12 overflow-x-auto rounded-xl border border-line bg-surface">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
               <tr className="border-b border-line">

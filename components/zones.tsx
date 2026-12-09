@@ -26,7 +26,7 @@ export function Zones() {
           </WhatsAppLink>
         </div>
 
-        <div className="rounded-xl border border-line bg-[rgba(28,28,28,0.03)] p-6 sm:p-8">
+        <div className="rounded-xl border border-line bg-sand/70 p-6 sm:p-8">
           <p className="flex items-center gap-2 text-sm font-normal text-ink">
             <MapPinIcon className="h-4 w-4 text-ink" />
             Zonas de referencia
@@ -35,7 +35,7 @@ export function Zones() {
             {ZONES.map((zone) => (
               <li
                 key={zone.name}
-                className="rounded-lg border border-line bg-cream px-4 py-3"
+                className="rounded-lg border border-line bg-surface px-4 py-3"
               >
                 <span className="block text-sm font-medium text-ink">
                   {zone.name}

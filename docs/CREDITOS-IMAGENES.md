@@ -31,16 +31,17 @@ Al reemplazarlas por fotos reales, actualiza esta tabla y quita la etiqueta de
 
 ## Simulaciones de color (galería «Antes y después»)
 
-El «antes» es una foto de referencia atenuada y el «después» es la misma foto
-con un tinte digital de blanco cremoso aplicado sobre el muro. **Son
-simulaciones, no proyectos de Pinturas Bar.** Fotos originales de Pexels bajo
-la [Pexels License](https://www.pexels.com/license/).
+Cada imagen muestra un escenario «antes» (muro con humedad, grietas o pintura
+desgastada) y un «después» en blanco cremoso, generados con IA (Nano Banana)
+a partir de fotos de referencia. **Son simulaciones, no proyectos de Pinturas
+Bar.** Fotos originales de Pexels bajo la
+[Pexels License](https://www.pexels.com/license/).
 
 | Archivo | Foto original |
 | --- | --- |
-| `public/images/simulacion-antes-fachada-2x.jpg` y `simulacion-despues-fachada-2x.jpg` | https://www.pexels.com/photo/30869758/ |
-| `public/images/simulacion-antes-lateral-2x.jpg` y `simulacion-despues-lateral-2x.jpg` | https://www.pexels.com/photo/1687016/ |
-| `public/images/simulacion-antes-entrada-2x.jpg` y `simulacion-despues-entrada-2x.jpg` | https://www.pexels.com/photo/33643741/ |
+| `public/images/antes-despues-fachada.jpg` | https://www.pexels.com/photo/30869758/ |
+| `public/images/antes-despues-lateral.jpg` | https://www.pexels.com/photo/1687016/ |
+| `public/images/antes-despues-entrada.jpg` | https://www.pexels.com/photo/33643741/ |
 
 ## Placeholders
 

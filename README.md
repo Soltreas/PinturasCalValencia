@@ -226,10 +226,10 @@ los nombres:
 | `public/images/about-texture.jpg` | 1000×1250 | Sección “¿Qué es?” |
 | `public/images/og-image.jpg` | 1200×630 | Open Graph / Twitter |
 
-La galería «Antes y después» usa **simulaciones de color** sobre fotos de
-referencia de Pexels: `simulacion-antes-*.jpg` y `simulacion-despues-*.jpg`
-(`1200×900`). El «después» es la misma foto con un tinte digital de blanco
-cremoso; **no son proyectos propios**. Ver `docs/CREDITOS-IMAGENES.md`.
+La galería «Antes y después» usa **comparativas editadas con IA** (Nano
+Banana) sobre fotos de referencia de Pexels: `antes-despues-*.jpg`
+(`1200×896`). Cada imagen muestra los dos escenarios; **no son proyectos
+propios**. Ver `docs/CREDITOS-IMAGENES.md`.
 
 Además, la sección «Inspiración» usa fotos de referencia de Pexels
 (`inspiracion-*.jpg`), que **no son proyectos propios**. Ver

@@ -37,12 +37,12 @@ Y este bloque negativo:
 
 ## 3. Galería antes/después (misma cámara y encuadre en cada par)
 
-> Nota: la galería actual usa simulaciones de color sobre fotos de referencia
-> (`simulacion-antes-*.jpg` / `simulacion-despues-*.jpg`). Estos prompts quedan
-> como guía para cuando se generen o fotografíen pares reales de una misma casa.
+> Nota: la galería actual usa comparativas de dos escenarios generadas con IA
+> (`antes-despues-*.jpg`). Estos prompts quedan como guía para cuando se
+> fotografíen pares reales de una misma casa.
 
 Genera cada par con la **misma composición**; solo cambia el estado del muro.
-Así el comparador deslizante se siente real.
+Así la comparación se siente real.
 
 ### 3.1 `antes-fachada.jpg` / `despues-fachada.jpg` — 1200×900
 

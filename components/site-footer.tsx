@@ -18,7 +18,7 @@ const LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="bg-cream px-5 pb-10 pt-6 sm:px-8">
+    <footer className="bg-sand px-5 pb-10 pt-6 sm:px-8">
       <div className="footer-wash mx-auto w-full max-w-[1200px] overflow-hidden rounded-xl border border-line p-8 sm:p-12">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
@@ -27,7 +27,7 @@ export function SiteFooter() {
               className="inline-flex items-center gap-2.5 text-ink transition hover:opacity-80"
               aria-label={`${SITE.name} — inicio`}
             >
-              <span className="grid h-8 w-8 place-items-center rounded-[6px] border border-line bg-cream text-ink">
+              <span className="grid h-8 w-8 place-items-center rounded-[6px] border border-line bg-surface text-ink">
                 <ArchIcon className="h-5 w-5" />
               </span>
               <span className="text-lg font-semibold tracking-[-0.02em] text-ink">
@@ -39,7 +39,7 @@ export function SiteFooter() {
               natural, transpirable y de estilo villa para renovar tu casa en
               Valencia, Venezuela.
             </p>
-            <p className="mt-5 inline-flex items-center rounded-full border border-line bg-cream px-3 py-1 text-xs font-normal text-muted">
+            <p className="mt-5 inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs font-normal text-muted">
               Pintura a la cal · Valencia, Venezuela
             </p>
           </div>

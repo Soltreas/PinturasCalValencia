@@ -36,7 +36,7 @@ Las imágenes de hero, «¿Qué es?» y Open Graph siguen siendo maquetas genera
 - `public/images/hero-villa.jpg` (`1200×1500`)
 - `public/images/about-texture.jpg` (`1000×1250`)
 - `public/images/og-image.jpg` (`1200×630`)
-- La galería «Antes y después» ya no usa placeholders: usa simulaciones de color sobre fotos de referencia (`simulacion-antes-*.jpg` y `simulacion-despues-*.jpg`, `1200×900`). Reemplazarlas por fotos reales de la misma casa, mismo encuadre y luz.
+- La galería «Antes y después» usa comparativas editadas con IA (Nano Banana) sobre fotos de referencia (`antes-despues-*.jpg`, `1200×896`). Reemplazarlas por fotos reales de la misma casa, mismo encuadre y luz.
 - Quitar las etiquetas de *«Imagen de muestra»* en `hero.tsx`, `what-is.tsx` y `site-footer.tsx` cuando las fotos sean reales.
 - Si se conserva el mismo nombre de archivo, usar nombres versionados (ej. `hero-villa-real.jpg`) o purgar caché de imágenes en Vercel al desplegar.
 - Prompts fotorrealistas para generar estas imágenes con Gemini: `docs/PROMPTS-IMAGENES-GEMINI.md`.

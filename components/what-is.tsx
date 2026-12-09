@@ -25,7 +25,7 @@ export function WhatIs() {
     <section id="que-es" className="relative">
       <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-2 lg:gap-16 lg:py-28">
         <div className="relative order-2 mx-auto w-full max-w-md lg:order-1 lg:max-w-none">
-          <div className="overflow-hidden rounded-xl border border-line bg-cream">
+          <div className="overflow-hidden rounded-xl border border-line bg-surface">
             <div className="relative aspect-[4/5] w-full overflow-hidden">
               <Image
                 src="/images/about-texture.jpg"
@@ -34,11 +34,11 @@ export function WhatIs() {
                 sizes="(min-width: 1024px) 44vw, 92vw"
                 className="object-cover"
               />
-              <span className="absolute left-4 top-4 rounded-full border border-line bg-cream/90 px-3 py-1 text-xs font-normal text-muted backdrop-blur-sm">
+              <span className="absolute left-4 top-4 rounded-full border border-line bg-surface/90 px-3 py-1 text-xs font-normal text-muted backdrop-blur-sm">
                 Imagen de muestra
               </span>
             </div>
-            <div className="flex items-center justify-between border-t border-line bg-cream px-5 py-3.5">
+            <div className="flex items-center justify-between border-t border-line bg-surface px-5 py-3.5">
               <span className="flex items-center gap-2 text-sm font-normal text-muted">
                 <LeafIcon className="h-4 w-4 text-ink" />
                 Fórmula propia
@@ -86,7 +86,7 @@ export function WhatIs() {
             ))}
           </ul>
 
-          <div className="mt-8 flex gap-4 rounded-xl border border-line bg-[rgba(28,28,28,0.03)] p-6">
+          <div className="mt-8 flex gap-4 rounded-xl border border-line bg-sand/70 p-6">
             <QuoteIcon className="mt-0.5 h-5 w-5 shrink-0 text-muted" />
             <p className="text-pretty text-sm font-normal leading-[1.5] text-[rgba(28,28,28,0.82)]">
               <span className="font-semibold text-ink">

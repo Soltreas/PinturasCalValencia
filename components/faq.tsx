@@ -29,7 +29,7 @@ export function Faq() {
                 <h3 className="max-w-xl text-lg font-normal leading-[1.35] text-ink sm:text-xl">
                   {faq.question}
                 </h3>
-                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line bg-cream text-ink transition group-open:rotate-45 group-open:bg-ink group-open:text-offwhite">
+                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line bg-surface text-ink transition group-open:rotate-45 group-open:bg-ink group-open:text-offwhite">
                   <PlusIcon className="h-4 w-4" />
                 </span>
               </summary>

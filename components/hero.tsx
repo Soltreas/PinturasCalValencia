@@ -35,7 +35,7 @@ export function Hero() {
 
       <div className="relative mx-auto w-full max-w-[1200px] px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24 lg:pb-24 lg:pt-28">
         <div className="max-w-2xl">
-          <p className="animation-rise inline-flex items-center rounded-full border border-line bg-cream/90 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-muted backdrop-blur-sm">
+          <p className="animation-rise inline-flex items-center rounded-full border border-line bg-surface/90 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-muted backdrop-blur-sm">
             Pintura a la cal · Valencia, Venezuela
           </p>
 
@@ -77,7 +77,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <dl className="animation-fade mt-14 grid gap-6 rounded-xl border border-line bg-cream/90 p-6 backdrop-blur-sm sm:grid-cols-3 sm:p-8">
+        <dl className="animation-fade mt-14 grid gap-6 rounded-xl border border-line bg-surface/85 p-6 shadow-[0_1px_2px_rgba(28,28,28,0.04)] backdrop-blur-sm sm:grid-cols-3 sm:p-8">
           {STATS.map((stat) => (
             <div key={stat.value}>
               <dt className="font-display text-4xl font-semibold leading-none tracking-[-0.02em] text-ink sm:text-[3rem]">
@@ -90,7 +90,7 @@ export function Hero() {
           ))}
         </dl>
 
-        <span className="absolute right-4 top-4 hidden rounded-full border border-line bg-cream/85 px-3 py-1 text-xs font-normal text-muted backdrop-blur-sm sm:inline-flex lg:right-8 lg:top-8">
+        <span className="absolute right-4 top-4 hidden rounded-full border border-line bg-surface/90 px-3 py-1 text-xs font-normal text-muted backdrop-blur-sm sm:inline-flex lg:right-8 lg:top-8">
           Imagen de referencia · villa mediterránea
         </span>
       </div>

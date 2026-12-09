@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SITE, SEARCH_KEYWORDS } from "@/constants";
@@ -7,13 +6,6 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { ButtonRipple } from "@/components/button-ripple";
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
 
 const title = `Pintura de fachadas en Valencia | ${SITE.name}`;
 const description =
@@ -126,7 +118,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-VE" className={`${fraunces.variable} h-full`}>
+    <html lang="es-VE" className="h-full">
       <head>
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
         <link

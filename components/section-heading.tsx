@@ -20,7 +20,7 @@ export function SectionHeading({
       className={`reveal ${align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"} ${className}`}
     >
       <p
-        className={`inline-flex items-center rounded-full border border-line bg-cream px-3 py-1 text-xs font-normal text-muted ${
+        className={`inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs font-normal text-muted ${
           align === "center" ? "justify-center" : ""
         }`}
       >

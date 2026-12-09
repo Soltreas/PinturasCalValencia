@@ -243,34 +243,25 @@ export const GALLERY = [
     id: "fachada",
     title: "Fachada principal",
     caption: "Blanco cremoso y textura sedosa",
-    before: "/images/simulacion-antes-fachada-2x.jpg",
-    after: "/images/simulacion-despues-fachada-2x.jpg",
-    beforeAlt:
-      "Simulación de fachada antes de pintar, foto de referencia en tono apagado",
-    afterAlt:
-      "Simulación de fachada después de pintar, foto de referencia con tinte blanco cremoso",
+    image: "/images/antes-despues-fachada.jpg",
+    imageAlt:
+      "Comparación antes y después de una fachada con humedad y grietas frente al mismo muro en blanco cremoso",
   },
   {
     id: "lateral",
     title: "Muro lateral",
     caption: "Aspecto artesanal en cada paño",
-    before: "/images/simulacion-antes-lateral-2x.jpg",
-    after: "/images/simulacion-despues-lateral-2x.jpg",
-    beforeAlt:
-      "Simulación de muro lateral antes de pintar, foto de referencia en tono apagado",
-    afterAlt:
-      "Simulación de muro lateral después de pintar, foto de referencia con tinte blanco cremoso",
+    image: "/images/antes-despues-lateral.jpg",
+    imageAlt:
+      "Comparación antes y después de un muro lateral agrietado frente al mismo muro en blanco cremoso",
   },
   {
     id: "entrada",
     title: "Entrada",
     caption: "El detalle que recibe a tus visitas",
-    before: "/images/simulacion-antes-entrada-2x.jpg",
-    after: "/images/simulacion-despues-entrada-2x.jpg",
-    beforeAlt:
-      "Simulación de entrada antes de pintar, foto de referencia en tono apagado",
-    afterAlt:
-      "Simulación de entrada después de pintar, foto de referencia con tinte blanco cremoso",
+    image: "/images/antes-despues-entrada.jpg",
+    imageAlt:
+      "Comparación antes y después de la entrada de una casa con ladrillo desgastado frente a la misma fachada en blanco cremoso",
   },
 ] as const;
 

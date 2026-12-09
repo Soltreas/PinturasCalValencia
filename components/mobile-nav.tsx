@@ -98,7 +98,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
               role="dialog"
               aria-modal="true"
               aria-label="Menú de navegación"
-              className="fixed inset-0 top-16 z-[65] overflow-y-auto border-b border-line bg-cream px-5 pb-8 pt-4"
+              className="menu-panel fixed inset-0 top-16 z-[65] overflow-y-auto border-b border-line bg-cream px-5 pb-8 pt-4"
             >
               <nav aria-label="Menú principal" className="flex flex-col">
                 {items.map((item) => (
