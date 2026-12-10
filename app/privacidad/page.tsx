@@ -22,7 +22,7 @@ export default function PrivacidadPage() {
         <span className="font-semibold text-ink">{SITE.name}</span>
       </p>
 
-      <div className="mt-10 space-y-8 text-pretty text-base leading-relaxed text-[rgba(28,28,28,0.82)]">
+      <div className="mt-10 space-y-8 text-pretty text-base leading-relaxed text-ink/85">
         <div className="card-lovable p-6">
           <h2 className="text-xl font-semibold tracking-normal text-ink">
             1. Datos que recopilamos

@@ -180,11 +180,11 @@ export function Inspiration() {
                             className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
                           />
                           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
-                          <figcaption className="absolute inset-x-0 bottom-0 p-4 text-offwhite">
+                          <figcaption className="absolute inset-x-0 bottom-0 p-4 text-on-deep">
                             <span className="block text-xs font-medium sm:text-sm">
                               {reference.caption}
                             </span>
-                            <span className="mt-0.5 hidden text-[11px] text-offwhite/80 sm:block">
+                            <span className="mt-0.5 hidden text-[11px] text-on-deep/80 sm:block">
                               {reference.detail}
                             </span>
                           </figcaption>

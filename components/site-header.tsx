@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { MobileNav } from "@/components/mobile-nav";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { ArrowRightIcon } from "@/components/icons";
 import { SITE } from "@/constants";
 
 const NAV_ITEMS = [
@@ -15,7 +17,7 @@ const NAV_ITEMS = [
 
 function BrandMark() {
   return (
-    <span className="grid h-8 w-8 place-items-center rounded-[6px] border border-line bg-surface text-ink">
+    <span className="grid h-8 w-8 place-items-center rounded-[6px] border border-line bg-surface text-ink transition-colors duration-300 group-hover:border-clay/40 group-hover:bg-clay/[0.06] group-hover:text-clay">
       <svg viewBox="0 0 40 48" className="h-5 w-4" fill="none" aria-hidden>
         <path
           d="M7 44V22a13 13 0 0 1 26 0v22"
@@ -31,30 +33,45 @@ function BrandMark() {
 
 export function SiteHeader() {
   const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [active, setActive] = useState("");
   const lastY = useRef(0);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     let frame = 0;
 
     const onScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        if (!window.matchMedia("(min-width: 1024px)").matches) {
+        const y = window.scrollY;
+        const max =
+          document.documentElement.scrollHeight - window.innerHeight;
+
+        setScrolled(y > 8);
+        setProgress(max > 0 ? Math.min(y / max, 1) : 0);
+
+        if (reduceMotion) {
           setHidden(false);
+          lastY.current = y;
           return;
         }
 
-        const y = window.scrollY;
+        if (!window.matchMedia("(min-width: 1024px)").matches) {
+          setHidden(false);
+          lastY.current = y;
+          return;
+        }
+
         setHidden(y > 96 && y > lastY.current);
         lastY.current = y;
       });
     };
 
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
@@ -92,18 +109,22 @@ export function SiteHeader() {
   return (
     <header
       onFocus={() => setHidden(false)}
-      className={`site-header sticky top-0 z-50 border-b border-line bg-cream/80 backdrop-blur-xl backdrop-saturate-150 transition-transform duration-300 ease-out supports-[backdrop-filter]:bg-cream/70 ${
-        hidden ? "-translate-y-full" : "translate-y-0"
-      }`}
+      className={`site-header sticky top-0 z-50 border-b bg-cream/80 backdrop-blur-xl backdrop-saturate-150 transition-transform duration-300 ease-out supports-[backdrop-filter]:bg-cream/70 ${
+        scrolled ? "border-line shadow-[0_10px_30px_-24px_rgba(22,20,15,0.45)]" : "border-transparent"
+      } ${hidden ? "-translate-y-full" : "translate-y-0"}`}
     >
-      <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
+      <div
+        className={`mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 px-5 transition-[height] duration-300 ease-out sm:px-8 ${
+          scrolled ? "h-16 lg:h-14" : "h-16"
+        }`}
+      >
         <Link
           href="/#inicio"
-          className="flex shrink-0 items-center gap-2.5 text-ink transition hover:opacity-80"
+          className="group flex shrink-0 items-center gap-2.5 text-ink transition hover:opacity-90"
           aria-label={`${SITE.name} — inicio`}
         >
           <BrandMark />
-          <span className="text-lg font-semibold tracking-[-0.02em] text-ink">
+          <span className="font-display text-xl font-semibold tracking-[-0.02em] text-ink">
             {SITE.name}
           </span>
         </Link>
@@ -119,17 +140,13 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={isActive ? "location" : undefined}
-                    className={`relative rounded-[6px] px-3 py-1.5 text-sm font-normal transition-colors duration-200 hover:bg-[rgba(28,28,28,0.04)] active:opacity-80 ${
-                      isActive ? "text-ink" : "text-muted hover:text-ink"
+                    className={`group relative rounded-lg px-3 py-2 text-[13px] font-medium transition-[color,background-color,box-shadow] duration-200 active:opacity-80 ${
+                      isActive
+                        ? "bg-surface text-ink shadow-[inset_0_0_0_1px_var(--color-line)]"
+                        : "text-muted hover:bg-ink/[0.045] hover:text-ink"
                     }`}
                   >
                     {item.label}
-                    <span
-                      aria-hidden
-                      className={`absolute inset-x-3 -bottom-0.5 h-px origin-left bg-clay transition-transform duration-300 ease-out ${
-                        isActive ? "scale-x-100" : "scale-x-0"
-                      }`}
-                    />
                   </Link>
                 </li>
               );
@@ -138,12 +155,22 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <Link href="/#cotizar" className="btn-primary hidden text-sm sm:inline-flex">
+          <ThemeToggle />
+          <Link
+            href="/#cotizar"
+            className="btn-primary group hidden sm:inline-flex"
+          >
             Cotizar ahora
+            <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5" />
           </Link>
           <MobileNav items={NAV_ITEMS} />
         </div>
       </div>
+      <span
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-px origin-left bg-clay"
+        style={{ transform: `scaleX(${progress})` }}
+      />
     </header>
   );
 }

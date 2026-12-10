@@ -31,20 +31,21 @@ Al reemplazarlas por fotos reales, actualiza esta tabla y quita la etiqueta de
 
 ## Simulaciones de color (galería «Antes y después»)
 
-Cada imagen muestra un escenario «antes» (muro con humedad, grietas o pintura
-desgastada) y un «después» en blanco cremoso, generados con IA (Nano Banana)
-a partir de fotos de referencia. **Son simulaciones, no proyectos de Pinturas
+Cada comparativa usa **la misma fotografía** en dos escenarios alineados: un
+«antes» con humedad, grietas o pintura desgastada y un «después» limpio en
+blanco cremoso. **Son reconstrucciones visuales, no proyectos de Pinturas
 Bar.** Fotos originales de Pexels bajo la
 [Pexels License](https://www.pexels.com/license/).
 
 | Archivo | Foto original |
 | --- | --- |
-| `public/images/antes-despues-fachada.jpg` | https://www.pexels.com/photo/30869758/ |
-| `public/images/antes-despues-lateral.jpg` | https://www.pexels.com/photo/1687016/ |
-| `public/images/antes-despues-entrada.jpg` | https://www.pexels.com/photo/33643741/ |
+| `public/images/antes-fachada.jpg` / `despues-fachada.jpg` | https://www.pexels.com/photo/30869758/ |
+| `public/images/antes-lateral.jpg` / `despues-lateral.jpg` | https://www.pexels.com/photo/1687016/ |
+| `public/images/antes-entrada.jpg` / `despues-entrada.jpg` | https://www.pexels.com/photo/33643741/ |
 
 ## Placeholders
 
-Las imágenes de `hero-villa.jpg`, `about-texture.jpg` y `og-image.jpg` son
-maquetas generadas con `scripts/generate-placeholders.mjs`. No son fotografías
-reales.
+`og-image.jpg` y `about-texture.jpg` son maquetas generadas con
+`scripts/generate-placeholders.mjs`. No son fotografías reales. El hero y la
+sección «¿Qué es?» usan fotos de referencia de Pexels (ver arriba), marcadas
+como «Imagen de referencia».

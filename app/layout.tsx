@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SITE, SEARCH_KEYWORDS } from "@/constants";
@@ -6,6 +7,30 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { ButtonRipple } from "@/components/button-ripple";
+
+const generalSans = localFont({
+  src: [
+    { path: "./fonts/GeneralSans-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/GeneralSans-Medium.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/GeneralSans-Semibold.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-general-sans",
+  display: "swap",
+});
+
+const fraunces = localFont({
+  src: [
+    { path: "./fonts/Fraunces-Variable.woff2", weight: "300 700", style: "normal" },
+    {
+      path: "./fonts/Fraunces-Variable-Italic.woff2",
+      weight: "300 700",
+      style: "italic",
+    },
+  ],
+  variable: "--font-fraunces",
+  display: "swap",
+  declarations: [{ prop: "font-optical-sizing", value: "auto" }],
+});
 
 const title = `Pintura de fachadas en Valencia | ${SITE.name}`;
 const description =
@@ -66,8 +91,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f4ed",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f1eadf" },
+    { media: "(prefers-color-scheme: dark)", color: "#14120e" },
+  ],
+  colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
 };
@@ -114,22 +142,24 @@ const localBusiness = {
   },
 };
 
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light";}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-VE" className="h-full">
+    <html
+      lang="es-VE"
+      suppressHydrationWarning
+      className={`h-full ${generalSans.variable} ${fraunces.variable}`}
+    >
       <head>
-        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="flex min-h-dvh flex-col bg-cream font-sans text-[rgba(28,28,28,0.82)] antialiased">
+      <body className="flex min-h-dvh flex-col bg-cream font-sans text-ink/85 antialiased">
         <a
           href="#contenido"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[6px] focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-normal focus:text-offwhite focus:shadow-inset"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[6px] focus:bg-deep focus:px-4 focus:py-2 focus:text-sm focus:font-normal focus:text-on-deep focus:shadow-inset"
         >
           Saltar al contenido
         </a>

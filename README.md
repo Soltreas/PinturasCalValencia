@@ -216,20 +216,21 @@ Todo lo editable está centralizado en `constants.ts`:
 
 ## 7. Imágenes de muestra (placeholders)
 
-Las imágenes del hero, «¿Qué es?» y Open Graph **no son fotos reales**: son
-maquetas generadas y marcadas como “imagen de muestra”. Reemplázalas manteniendo
-los nombres:
+La imagen de Open Graph **no es una foto real**: es una maqueta generada.
+Reemplázala manteniendo el nombre:
 
 | Archivo | Tamaño recomendado | Uso |
 | --- | --- | --- |
-| `public/images/hero-villa.jpg` | 1200×1500 (4:5) | Hero |
-| `public/images/about-texture.jpg` | 1000×1250 | Sección “¿Qué es?” |
 | `public/images/og-image.jpg` | 1200×630 | Open Graph / Twitter |
 
-La galería «Antes y después» usa **comparativas editadas con IA** (Nano
-Banana) sobre fotos de referencia de Pexels: `antes-despues-*.jpg`
-(`1200×896`). Cada imagen muestra los dos escenarios; **no son proyectos
-propios**. Ver `docs/CREDITOS-IMAGENES.md`.
+El hero y la sección «¿Qué es?» usan fotos de referencia de Pexels, marcadas
+como «Imagen de referencia». `about-texture.jpg` queda disponible como textura
+de muestra, pero ya no se usa en la página.
+
+La galería «Antes y después» usa **reconstrucciones visuales sobre la misma
+foto** de referencia de Pexels: `antes-*.jpg` / `despues-*.jpg` (`1200×900`,
+alineadas para el comparador). **No son proyectos propios**. Ver
+`docs/CREDITOS-IMAGENES.md`.
 
 Además, la sección «Inspiración» usa fotos de referencia de Pexels
 (`inspiracion-*.jpg`), que **no son proyectos propios**. Ver

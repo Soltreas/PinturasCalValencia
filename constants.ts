@@ -238,32 +238,51 @@ export const FAQS: Faq[] = [
   },
 ];
 
-export const GALLERY = [
+export type GalleryItem = {
+  id: string;
+  title: string;
+  caption: string;
+  before: string;
+  after: string;
+  beforeAlt: string;
+  afterAlt: string;
+};
+
+export const GALLERY: GalleryItem[] = [
   {
     id: "fachada",
     title: "Fachada principal",
-    caption: "Blanco cremoso y textura sedosa",
-    image: "/images/antes-despues-fachada.jpg",
-    imageAlt:
-      "Comparación antes y después de una fachada con humedad y grietas frente al mismo muro en blanco cremoso",
+    caption: "Grietas, humedad y un blanco cremoso parejo",
+    before: "/images/antes-fachada.jpg",
+    after: "/images/despues-fachada.jpg",
+    beforeAlt:
+      "Fachada de referencia con grietas, humedad y desgaste antes de la pintura a la cal",
+    afterAlt:
+      "La misma fachada de referencia en blanco cremoso, con las buganvillas y las persianas verdes",
   },
   {
     id: "lateral",
     title: "Muro lateral",
-    caption: "Aspecto artesanal en cada paño",
-    image: "/images/antes-despues-lateral.jpg",
-    imageAlt:
-      "Comparación antes y después de un muro lateral agrietado frente al mismo muro en blanco cremoso",
+    caption: "La textura artesanal se nota paño a paño",
+    before: "/images/antes-lateral.jpg",
+    after: "/images/despues-lateral.jpg",
+    beforeAlt:
+      "Muro lateral de referencia con grietas y manchas de humedad antes de la pintura",
+    afterAlt:
+      "El mismo muro lateral de referencia con un acabado liso en blanco cremoso",
   },
   {
     id: "entrada",
     title: "Entrada",
     caption: "El detalle que recibe a tus visitas",
-    image: "/images/antes-despues-entrada.jpg",
-    imageAlt:
-      "Comparación antes y después de la entrada de una casa con ladrillo desgastado frente a la misma fachada en blanco cremoso",
+    before: "/images/antes-entrada.jpg",
+    after: "/images/despues-entrada.jpg",
+    beforeAlt:
+      "Entrada de referencia con ladrillo desgastado y humedad antes de la pintura",
+    afterAlt:
+      "La misma entrada de referencia con el ladrillo y la puerta roja conservados sobre el blanco cremoso",
   },
-] as const;
+];
 
 export const SEARCH_KEYWORDS = [
   "pintura de fachadas en Valencia",

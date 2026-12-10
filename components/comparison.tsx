@@ -38,7 +38,7 @@ export function Comparison() {
                   >
                     {row.aspect}
                   </th>
-                  <td className="px-5 py-4 align-top text-sm font-normal leading-[1.5] text-[rgba(28,28,28,0.82)] sm:px-6">
+                  <td className="px-5 py-4 align-top text-sm font-normal leading-[1.5] text-ink/85 sm:px-6">
                     {row.cal}
                   </td>
                   <td className="px-5 py-4 align-top text-sm font-normal leading-[1.5] text-muted sm:px-6">

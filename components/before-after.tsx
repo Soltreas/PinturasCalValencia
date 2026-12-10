@@ -9,6 +9,7 @@ type BeforeAfterProps = {
   beforeAlt: string;
   afterAlt: string;
   title: string;
+  sizes?: string;
   embedded?: boolean;
 };
 
@@ -18,6 +19,7 @@ export function BeforeAfter({
   beforeAlt,
   afterAlt,
   title,
+  sizes = "(min-width: 1200px) 1136px, 92vw",
   embedded = false,
 }: BeforeAfterProps) {
   const [position, setPosition] = useState(50);
@@ -32,8 +34,8 @@ export function BeforeAfter({
         src={after}
         alt={afterAlt}
         fill
-        sizes="(min-width: 1200px) 1136px, 92vw"
-        quality={85}
+        sizes={sizes}
+        quality={88}
         className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transform-none motion-reduce:group-hover:scale-100"
         draggable={false}
       />
@@ -45,8 +47,8 @@ export function BeforeAfter({
           src={before}
           alt={beforeAlt}
           fill
-          sizes="(min-width: 1200px) 1136px, 92vw"
-          quality={85}
+          sizes={sizes}
+          quality={88}
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transform-none motion-reduce:group-hover:scale-100"
           draggable={false}
         />
@@ -56,8 +58,8 @@ export function BeforeAfter({
         className="pointer-events-none absolute inset-y-0 z-10"
         style={{ left: `${position}%` }}
       >
-        <div className="absolute inset-y-0 -ml-px w-0.5 bg-offwhite shadow-[0_0_10px_rgba(0,0,0,0.25)]" />
-        <div className="absolute top-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-line bg-cream text-ink shadow-inset transition group-focus-within:shadow-focus">
+        <div className="absolute inset-y-0 -ml-px w-0.5 bg-offwhite shadow-[0_0_12px_rgba(0,0,0,0.35)]" />
+        <div className="absolute top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-ink/15 bg-surface/95 text-ink shadow-[0_2px_8px_rgba(27,24,18,0.18)] backdrop-blur-sm transition duration-200 group-hover:scale-105 group-focus-within:shadow-focus">
           <svg
             viewBox="0 0 24 24"
             className="h-5 w-5"
@@ -73,11 +75,14 @@ export function BeforeAfter({
         </div>
       </div>
 
-      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-ink/85 px-3 py-1 text-xs font-normal text-offwhite backdrop-blur-sm">
+      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-deep/85 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-on-deep backdrop-blur-sm">
         Antes
       </span>
-      <span className="pointer-events-none absolute right-3 top-3 rounded-full border border-line bg-cream/90 px-3 py-1 text-xs font-normal text-ink backdrop-blur-sm">
+      <span className="pointer-events-none absolute right-3 top-3 rounded-full border border-white/40 bg-cream/90 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-ink backdrop-blur-sm">
         Después
+      </span>
+      <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-deep/70 px-3 py-1 text-[11px] font-medium text-on-deep/90 opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+        Desliza para comparar
       </span>
       <input
         type="range"

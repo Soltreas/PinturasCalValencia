@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { CloseIcon, MenuIcon } from "@/components/icons";
+import { ArrowRightIcon, CloseIcon, MenuIcon } from "@/components/icons";
 
 type NavItem = { href: string; label: string };
 
@@ -85,7 +85,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
         aria-expanded={open}
         aria-controls="menu-movil"
         aria-label={open ? "Cerrar menú" : "Abrir menú"}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border border-[rgba(28,28,28,0.4)] bg-cream text-ink transition hover:bg-[rgba(28,28,28,0.04)] active:opacity-80"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border border-line bg-cream text-ink transition duration-200 hover:border-clay/40 hover:bg-clay/[0.06] hover:text-clay active:scale-95"
       >
         {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
       </button>
@@ -98,15 +98,16 @@ export function MobileNav({ items }: { items: NavItem[] }) {
               role="dialog"
               aria-modal="true"
               aria-label="Menú de navegación"
-              className="menu-panel fixed inset-0 top-16 z-[65] overflow-y-auto border-b border-line bg-cream px-5 pb-8 pt-4"
+              className="menu-panel fixed inset-0 top-16 z-[65] overflow-y-auto border-b border-line bg-cream px-5 pb-8 pt-4 shadow-[0_30px_60px_-30px_rgba(22,20,15,0.45)]"
             >
               <nav aria-label="Menú principal" className="flex flex-col">
-                {items.map((item) => (
+                {items.map((item, index) => (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="rounded-[6px] border-b border-line py-4 text-lg font-normal text-ink transition hover:bg-[rgba(28,28,28,0.04)]"
+                    className="menu-link rounded-[6px] border-b border-line py-4 text-lg font-normal text-ink transition hover:bg-ink/[0.04]"
+                    style={{ animationDelay: `${Math.min(index * 35, 210)}ms` }}
                   >
                     {item.label}
                   </Link>
@@ -114,9 +115,10 @@ export function MobileNav({ items }: { items: NavItem[] }) {
                 <Link
                   href="/#cotizar"
                   onClick={() => setOpen(false)}
-                  className="btn-primary mt-6 w-full py-2.5"
+                  className="btn-primary group mt-6 w-full py-2.5"
                 >
                   Cotizar ahora
+                  <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1" />
                 </Link>
                 <p className="mt-5 text-center text-sm font-normal text-muted">
                   Valencia, Venezuela

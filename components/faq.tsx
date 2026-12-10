@@ -26,10 +26,10 @@ export function Faq() {
           {FAQS.map((faq) => (
             <details key={faq.question} className="group py-5">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                <h3 className="max-w-xl text-lg font-normal leading-[1.35] text-ink sm:text-xl">
+                <h3 className="max-w-xl text-[1.0625rem] font-medium leading-[1.4] text-ink sm:text-lg">
                   {faq.question}
                 </h3>
-                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line bg-surface text-ink transition group-open:rotate-45 group-open:bg-ink group-open:text-offwhite">
+                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line bg-surface text-ink transition group-open:rotate-45 group-open:bg-deep group-open:text-on-deep">
                   <PlusIcon className="h-4 w-4" />
                 </span>
               </summary>

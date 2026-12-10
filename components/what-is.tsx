@@ -28,14 +28,14 @@ export function WhatIs() {
           <div className="overflow-hidden rounded-xl border border-line bg-surface">
             <div className="relative aspect-[4/5] w-full overflow-hidden">
               <Image
-                src="/images/about-texture.jpg"
-                alt="Textura de pintura a la cal con tonos cremosos y arenas — imagen de muestra"
+                src="/images/inspiracion-muro-textura.jpg"
+                alt="Muro encalado con textura artesanal y buganvilla — imagen de referencia"
                 fill
                 sizes="(min-width: 1024px) 44vw, 92vw"
                 className="object-cover"
               />
               <span className="absolute left-4 top-4 rounded-full border border-line bg-surface/90 px-3 py-1 text-xs font-normal text-muted backdrop-blur-sm">
-                Imagen de muestra
+                Imagen de referencia
               </span>
             </div>
             <div className="flex items-center justify-between border-t border-line bg-surface px-5 py-3.5">
@@ -57,7 +57,7 @@ export function WhatIs() {
             description="Es una pintura que se prepara con cal, arena cernida y polvo de mármol. Nada de acabados fríos: al secar deja un mate sedoso, con pequeñas variaciones que le dan vida al muro."
           />
 
-          <p className="mt-4 max-w-2xl text-pretty text-base font-normal leading-[1.5] text-[rgba(28,28,28,0.82)]">
+          <p className="mt-4 max-w-2xl text-pretty text-base font-normal leading-[1.5] text-ink/85">
             La mezcla se aplica con paciencia, como se hacía antes. Una
             propuesta de pintura a la cal en Venezuela pensada para la pintura
             exterior de casas y para quienes buscan ese aire de villa de Bali y
@@ -69,13 +69,13 @@ export function WhatIs() {
             {INGREDIENTS.map((item) => (
               <li
                 key={item.number}
-                className="card-lovable flex gap-4 p-4 transition hover:border-[rgba(28,28,28,0.4)]"
+                className="card-lovable flex gap-4 p-4 transition hover:border-ink/40"
               >
                 <span className="pt-0.5 text-sm font-normal text-muted">
                   {item.number}
                 </span>
                 <div>
-                  <h3 className="text-base font-medium leading-snug text-ink">
+                  <h3 className="text-base font-semibold leading-snug text-ink">
                     {item.name}
                   </h3>
                   <p className="mt-1 text-sm font-normal leading-[1.5] text-muted">
@@ -88,7 +88,7 @@ export function WhatIs() {
 
           <div className="mt-8 flex gap-4 rounded-xl border border-line bg-sand/70 p-6">
             <QuoteIcon className="mt-0.5 h-5 w-5 shrink-0 text-muted" />
-            <p className="text-pretty text-sm font-normal leading-[1.5] text-[rgba(28,28,28,0.82)]">
+            <p className="text-pretty text-sm font-normal leading-[1.5] text-ink/85">
               <span className="font-semibold text-ink">
                 Lo probamos en una casa real:
               </span>{" "}

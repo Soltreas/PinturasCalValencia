@@ -62,6 +62,14 @@ export function SunIcon(props: IconProps) {
   );
 }
 
+export function MoonIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M20.4 14.3A8.4 8.4 0 0 1 9.7 3.6a8.4 8.4 0 1 0 10.7 10.7Z" />
+    </svg>
+  );
+}
+
 export function ArchIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>

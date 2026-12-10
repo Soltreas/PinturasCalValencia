@@ -47,7 +47,7 @@ export function Audience() {
             return (
               <article
                 key={profile.key}
-                className="flex flex-col rounded-xl border border-[rgba(28,28,28,0.4)] bg-[rgba(28,28,28,0.03)] p-6 sm:p-8"
+                className="flex flex-col rounded-xl border border-ink/40 bg-ink/[0.04] p-6 sm:p-8"
               >
                 <div>
                   <div className="flex items-center gap-3">
@@ -70,11 +70,11 @@ export function Audience() {
                     {profile.bullets.map((bullet) => (
                       <li
                         key={bullet}
-                        className="flex items-start gap-3 text-sm font-normal text-[rgba(28,28,28,0.82)]"
+                        className="flex items-start gap-3 text-sm font-normal text-ink/85"
                       >
                         <span
                           aria-hidden
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[rgba(28,28,28,0.4)]"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink/40"
                         />
                         {bullet}
                       </li>
@@ -87,7 +87,7 @@ export function Audience() {
           })}
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 rounded-xl border border-line bg-[rgba(28,28,28,0.03)] p-6 text-center sm:flex-row sm:text-left">
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 rounded-xl border border-line bg-ink/[0.04] p-6 text-center sm:flex-row sm:text-left">
           <a href="#cotizar" className="btn-primary group">
             Cotizar mi proyecto
             <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

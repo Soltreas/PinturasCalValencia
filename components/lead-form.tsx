@@ -20,7 +20,7 @@ import {
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="mt-1.5 text-xs font-normal text-[#a2402c]">
+    <p id={id} className="mt-1.5 text-xs font-normal text-danger">
       {message}
     </p>
   );
@@ -82,7 +82,7 @@ export function LeadForm() {
             <WhatsAppLink
               ubicacion="seccion_contacto"
               sourceLabel="sección de contacto"
-              className="group flex flex-col gap-3 rounded-xl border border-line bg-cream p-5 transition hover:border-[rgba(28,28,28,0.3)]"
+              className="group flex flex-col gap-3 rounded-xl border border-line bg-cream p-5 transition hover:border-ink/30"
             >
               <span className="flex items-center gap-2 text-xs font-normal text-muted">
                 <WhatsAppIcon className="h-4 w-4 text-ink" />
@@ -98,7 +98,7 @@ export function LeadForm() {
 
             <a
               href={`mailto:${SITE.email}`}
-              className="group flex flex-col gap-3 rounded-xl border border-line bg-cream p-5 transition hover:border-[rgba(28,28,28,0.3)]"
+              className="group flex flex-col gap-3 rounded-xl border border-line bg-cream p-5 transition hover:border-ink/30"
             >
               <span className="flex items-center gap-2 text-xs font-normal text-muted">
                 <MailIcon className="h-4 w-4 text-ink" />
@@ -150,7 +150,7 @@ export function LeadForm() {
           <div className="rounded-xl border border-line bg-cream p-6 sm:p-8">
             {state.status === "success" ? (
               <div role="status" aria-live="polite" className="py-4 text-center">
-                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-line bg-[rgba(28,28,28,0.03)] text-ink">
+                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-line bg-ink/[0.04] text-ink">
                   <CheckIcon className="h-7 w-7" />
                 </span>
                 <h3 className="mt-6 text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink">
@@ -192,7 +192,7 @@ export function LeadForm() {
                 {state.status === "error" && state.message ? (
                   <div
                     role="alert"
-                    className="rounded-[6px] border border-[#a2402c]/30 bg-[#a2402c]/[0.06] px-4 py-3 text-sm text-[#8c3524]"
+                    className="rounded-[6px] border border-danger/30 bg-danger/[0.06] px-4 py-3 text-sm text-danger"
                   >
                     {state.message}
                   </div>

@@ -185,8 +185,8 @@ export function FacadePreview() {
               }}
               className={`flex min-h-[320px] cursor-pointer flex-col items-center justify-center gap-4 rounded-xl border border-dashed px-6 py-14 text-center transition ${
                 dragOver
-                  ? "border-[rgba(28,28,28,0.5)] bg-[rgba(28,28,28,0.03)]"
-                  : "border-line hover:border-[rgba(28,28,28,0.4)]"
+                  ? "border-ink/50 bg-ink/[0.04]"
+                  : "border-line hover:border-ink/40"
               }`}
             >
               <input
@@ -224,7 +224,7 @@ export function FacadePreview() {
                   <div
                     role="img"
                     aria-label="Tu foto"
-                    className="aspect-[4/3] rounded-lg border border-line bg-[rgba(28,28,28,0.03)] bg-cover bg-center"
+                    className="aspect-[4/3] rounded-lg border border-line bg-ink/[0.04] bg-cover bg-center"
                     style={{ backgroundImage: `url("${original}")` }}
                   />
                   <figcaption className="mt-2 text-xs font-normal text-muted">
@@ -241,7 +241,7 @@ export function FacadePreview() {
                       style={{ backgroundImage: `url("${result}")` }}
                     />
                   ) : (
-                    <div className="grid aspect-[4/3] place-items-center rounded-lg border border-dashed border-line bg-[rgba(28,28,28,0.02)] px-6 text-center text-sm font-normal text-muted">
+                    <div className="grid aspect-[4/3] place-items-center rounded-lg border border-dashed border-line bg-ink/[0.03] px-6 text-center text-sm font-normal text-muted">
                       {status === "loading" ? (
                         <span className="flex flex-col items-center gap-3">
                           <svg
@@ -281,7 +281,7 @@ export function FacadePreview() {
               {error ? (
                 <p
                   role="alert"
-                  className="mt-4 rounded-[6px] border border-[#a2402c]/30 bg-[#a2402c]/[0.06] px-4 py-3 text-sm text-[#8c3524]"
+                  className="mt-4 rounded-[6px] border border-danger/30 bg-danger/[0.06] px-4 py-3 text-sm text-danger"
                 >
                   {error}
                 </p>
@@ -334,7 +334,7 @@ export function FacadePreview() {
           {!original && error ? (
             <p
               role="alert"
-              className="mt-4 rounded-[6px] border border-[#a2402c]/30 bg-[#a2402c]/[0.06] px-4 py-3 text-sm text-[#8c3524]"
+              className="mt-4 rounded-[6px] border border-danger/30 bg-danger/[0.06] px-4 py-3 text-sm text-danger"
             >
               {error}
             </p>

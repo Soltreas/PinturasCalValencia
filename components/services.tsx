@@ -40,12 +40,12 @@ export function Services() {
             return (
               <article
                 key={service.key}
-                className="card-lovable lift flex flex-col p-6 hover:border-[rgba(28,28,28,0.4)]"
+                className="card-lovable lift flex flex-col p-6 hover:border-ink/40"
               >
-                <span className="grid h-10 w-10 place-items-center rounded-full border border-line bg-[rgba(28,28,28,0.03)] text-ink">
+                <span className="grid h-10 w-10 place-items-center rounded-full border border-line bg-ink/[0.04] text-ink">
                   <Icon className="h-5 w-5" />
                 </span>
-                <h3 className="mt-5 text-xl font-normal leading-[1.25] text-ink">
+                <h3 className="mt-5 text-lg font-semibold leading-snug text-ink">
                   {service.title}
                 </h3>
                 <p className="mt-2.5 text-sm font-normal leading-[1.5] text-muted">
