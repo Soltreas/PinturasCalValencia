@@ -75,7 +75,7 @@ export function Gallery() {
                   </p>
                 </div>
               </div>
-              <span className="rounded-full border border-line bg-cream px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-muted">
+              <span className="rounded-full border border-line bg-cream px-2.5 py-1 kicker-sm text-muted">
                 Antes · Después
               </span>
             </figcaption>
@@ -125,7 +125,7 @@ export function Gallery() {
 
         <div className="mt-10 flex flex-col justify-between gap-5 rounded-2xl border border-olive/20 bg-olive-soft p-6 sm:flex-row sm:items-center sm:p-7">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-olive">
+            <p className="kicker-sm text-olive">
               Tu casa puede ser la siguiente
             </p>
             <p className="mt-2 text-balance font-display text-2xl font-medium leading-[1.1] tracking-[-0.02em] text-ink sm:text-[1.75rem]">

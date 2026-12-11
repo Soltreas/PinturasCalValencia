@@ -47,7 +47,7 @@ export function Audience() {
             return (
               <article
                 key={profile.key}
-                className="flex flex-col rounded-xl border border-ink/40 bg-ink/[0.04] p-6 sm:p-8"
+                className="flex flex-col rounded-[24px] border border-ink/15 bg-surface p-6 shadow-[var(--shadow-card)] transition hover:border-clay/30 sm:p-8"
               >
                 <div>
                   <div className="flex items-center gap-3">
@@ -87,7 +87,7 @@ export function Audience() {
           })}
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 rounded-xl border border-line bg-ink/[0.04] p-6 text-center sm:flex-row sm:text-left">
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 rounded-[24px] border border-line bg-surface p-6 text-center sm:flex-row sm:text-left">
           <a href="#cotizar" className="btn-primary group">
             Cotizar mi proyecto
             <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

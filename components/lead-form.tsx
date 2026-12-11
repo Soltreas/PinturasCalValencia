@@ -1,10 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useRef, type ReactNode } from "react";
+import {
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { track } from "@vercel/analytics";
 import { submitLead } from "@/lib/actions";
-import { initialLeadState } from "@/lib/lead";
+import { initialLeadState, type LeadFormState } from "@/lib/lead";
 import { SITE } from "@/constants";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { SectionHeading } from "@/components/section-heading";
@@ -56,6 +62,42 @@ export function LeadForm() {
   const errors = state.fieldErrors;
   const values = state.values;
   const lastTracked = useRef<number | null>(null);
+  const [dismissedState, setDismissedState] = useState<LeadFormState | null>(
+    null,
+  );
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const closePopup = () => setDismissedState(state);
+
+  const popup =
+    state.status === "success" && state !== dismissedState
+      ? { kind: "success" as const, message: state.message }
+      : state.status === "error" && state !== dismissedState
+        ? {
+            kind: "error" as const,
+            message:
+              (state.fieldErrors
+                ? Object.values(state.fieldErrors).find(Boolean)
+                : undefined) ?? state.message,
+          }
+        : null;
+  const popupOpen = Boolean(popup);
+
+  useEffect(() => {
+    if (!popupOpen) return;
+
+    closeRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setDismissedState(state);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [popupOpen, state]);
 
   useEffect(() => {
     if (
@@ -371,6 +413,130 @@ export function LeadForm() {
           </div>
         </div>
       </div>
+
+      {popup ? (
+        <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
+          <button
+            type="button"
+            aria-label="Cerrar aviso"
+            className="modal-backdrop absolute inset-0 cursor-default bg-deep/65 backdrop-blur-sm"
+            onClick={closePopup}
+          />
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="form-popup-title"
+            aria-describedby="form-popup-message"
+            className="modal-pop relative w-full max-w-md rounded-[24px] border border-line bg-surface p-6 text-center shadow-[0_40px_90px_-40px_rgba(22,20,15,0.7)] sm:p-8"
+          >
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={closePopup}
+              aria-label="Cerrar"
+              className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full border border-line bg-cream text-muted transition hover:border-ink/30 hover:text-ink"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                aria-hidden
+              >
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
+
+            <span
+              className={`mx-auto grid h-14 w-14 place-items-center rounded-full border ${
+                popup.kind === "success"
+                  ? "border-olive/30 bg-olive-soft text-olive"
+                  : "border-danger/30 bg-danger/[0.08] text-danger"
+              }`}
+            >
+              {popup.kind === "success" ? (
+                <CheckIcon className="h-7 w-7" />
+              ) : (
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-7 w-7"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  aria-hidden
+                >
+                  <path d="M12 8v5" />
+                  <circle cx="12" cy="16.5" r="0.6" fill="currentColor" />
+                  <circle cx="12" cy="12" r="9" />
+                </svg>
+              )}
+            </span>
+
+            <h3
+              id="form-popup-title"
+              className="mt-5 text-balance font-display text-2xl font-medium leading-tight tracking-[-0.02em] text-ink"
+            >
+              {popup.kind === "success"
+                ? "Su solicitud fue enviada correctamente"
+                : "No se pudo enviar su solicitud"}
+            </h3>
+
+            <p
+              id="form-popup-message"
+              className="mx-auto mt-3 max-w-sm text-pretty text-sm font-normal leading-[1.6] text-muted"
+            >
+              {popup.kind === "success"
+                ? "¡Gracias! Se le responderá con brevedad."
+                : popup.message}
+            </p>
+
+            {popup.kind === "success" ? (
+              <p className="mx-auto mt-2 max-w-sm text-xs font-normal leading-[1.6] text-muted/80">
+                {popup.message}
+              </p>
+            ) : null}
+
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+              {popup.kind === "success" ? (
+                <WhatsAppLink
+                  ubicacion="exito_formulario_popup"
+                  sourceLabel="formulario enviado"
+                  message="Hola, acabo de enviar mi solicitud de cotización y quiero compartir fotos de mi fachada."
+                  className="btn-primary w-full py-2.5 sm:w-auto"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  Enviar fotos
+                </WhatsAppLink>
+              ) : (
+                <WhatsAppLink
+                  ubicacion="error_formulario_popup"
+                  sourceLabel="error al enviar"
+                  className="btn-primary w-full py-2.5 sm:w-auto"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  Escribir por WhatsApp
+                </WhatsAppLink>
+              )}
+              <button
+                type="button"
+                onClick={closePopup}
+                className="btn-ghost w-full py-2.5 sm:w-auto"
+              >
+                {popup.kind === "success" ? "Cerrar" : "Intentar de nuevo"}
+              </button>
+            </div>
+
+            <p className="mt-4 text-xs font-normal leading-[1.6] text-muted">
+              {popup.kind === "success"
+                ? "Le escribiremos por WhatsApp para coordinar la visita técnica."
+                : "Revisa los datos o escríbenos directamente; te atendemos de inmediato."}
+            </p>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

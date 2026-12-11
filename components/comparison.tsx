@@ -11,8 +11,37 @@ export function Comparison() {
           description="No se trata de cuál es mejor en abstracto, sino de qué acabado le sienta a tu casa. Esta comparación te ayuda a decidir con calma."
         />
 
-        <div className="mt-12 overflow-x-auto rounded-xl border border-line bg-surface">
-          <table className="w-full min-w-[640px] border-collapse text-left">
+        <div className="mt-12 space-y-3 md:hidden">
+          {COMPARISON_ROWS.map((row) => (
+            <article
+              key={row.aspect}
+              className="rounded-[22px] border border-line bg-surface p-5"
+            >
+              <p className="kicker-sm text-clay">{row.aspect}</p>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink">
+                    Pintura a la cal
+                  </p>
+                  <p className="mt-1.5 text-sm font-normal leading-[1.55] text-ink/85">
+                    {row.cal}
+                  </p>
+                </div>
+                <div className="border-t border-line pt-4 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
+                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                    Acrílica convencional
+                  </p>
+                  <p className="mt-1.5 text-sm font-normal leading-[1.55] text-muted">
+                    {row.acrilico}
+                  </p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-12 hidden overflow-hidden rounded-2xl border border-line bg-surface md:block">
+          <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-line">
                 <th scope="col" className="px-5 py-4 text-sm font-normal text-muted sm:px-6">

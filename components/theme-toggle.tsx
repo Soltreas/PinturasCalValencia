@@ -40,7 +40,7 @@ export function ThemeToggle({
       onClick={toggle}
       aria-label="Cambiar entre modo claro y oscuro"
       title="Cambiar tema"
-      className={`inline-flex h-10 items-center justify-center gap-2 rounded-[6px] border border-clay/30 bg-clay/[0.07] text-ink transition duration-200 hover:border-clay/50 hover:bg-clay/[0.13] hover:text-clay active:scale-95 ${
+      className={`inline-flex h-10 items-center justify-center gap-2 rounded-full border border-clay/30 bg-clay/[0.07] text-ink transition duration-200 hover:border-clay/50 hover:bg-clay/[0.13] hover:text-clay active:scale-95 ${
         showLabel ? "w-auto px-3" : "w-10 px-0 sm:w-auto sm:px-3"
       } ${className}`}
     >

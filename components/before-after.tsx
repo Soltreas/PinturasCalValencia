@@ -153,10 +153,10 @@ export function BeforeAfter({
           />
         </div>
 
-        <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-deep/80 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-on-deep backdrop-blur-sm">
+        <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-deep/80 px-2.5 py-1 kicker-sm text-on-deep backdrop-blur-sm">
           Antes
         </span>
-        <span className="pointer-events-none absolute right-3 top-3 rounded-full border border-white/40 bg-cream/90 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-ink backdrop-blur-sm">
+        <span className="pointer-events-none absolute right-3 top-3 rounded-full border border-white/40 bg-cream/90 px-2.5 py-1 kicker-sm text-ink backdrop-blur-sm">
           Después
         </span>
 

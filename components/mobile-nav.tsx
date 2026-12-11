@@ -86,7 +86,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
         aria-expanded={open}
         aria-controls="menu-movil"
         aria-label={open ? "Cerrar menú" : "Abrir menú"}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border border-line bg-cream text-ink transition duration-200 hover:border-clay/40 hover:bg-clay/[0.06] hover:text-clay active:scale-95"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-cream text-ink transition duration-200 hover:border-clay/40 hover:bg-clay/[0.06] hover:text-clay active:scale-95"
       >
         {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
       </button>
@@ -107,7 +107,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="menu-link rounded-[6px] border-b border-line py-4 text-lg font-normal text-ink transition hover:bg-ink/[0.04]"
+                    className="menu-link rounded-xl border-b border-line py-4 text-lg font-normal text-ink transition hover:bg-ink/[0.04]"
                     style={{ animationDelay: `${Math.min(index * 35, 210)}ms` }}
                   >
                     {item.label}

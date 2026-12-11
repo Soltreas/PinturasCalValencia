@@ -219,7 +219,7 @@ export const FAQS: Faq[] = [
   {
     question: "¿Qué colores tienen disponibles?",
     answer:
-      "Nuestro acabado insignia es el blanco cremoso, ese tono cálido y sedoso de las villas de Bali. También trabajamos tonos tierra, arenas y ocres suaves. Si tienes un color en mente, cuéntanos y lo revisamos juntos.",
+      "Nuestro acabado insignia es el blanco cremoso, ese tono cálido y sedoso de las villas de Bali. También trabajamos combinaciones como blanco cal + ocre, arena + terracota y crema + olivo. Si tienes un color en mente, cuéntanos y lo revisamos juntos en la visita.",
   },
   {
     question: "¿En qué zonas trabajan?",

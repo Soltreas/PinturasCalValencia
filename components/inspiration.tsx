@@ -181,7 +181,7 @@ export function Inspiration() {
               type="button"
               onClick={() => setPaused((value) => !value)}
               aria-pressed={paused}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.06] px-3 py-2 text-sm font-medium text-on-deep/90 transition hover:border-white/25 hover:bg-white/[0.12] active:scale-[0.98]"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-sm font-semibold text-on-deep/90 transition hover:border-white/25 hover:bg-white/[0.12] active:scale-[0.98]"
             >
               {paused ? (
                 <PlayIcon className="h-4 w-4" />
@@ -194,7 +194,7 @@ export function Inspiration() {
 
           <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/10 pt-6">
             <div>
-              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-on-deep/45">
+              <p className="kicker-sm text-on-deep/45">
                 Paleta de la cal
               </p>
               <ul className="mt-3 flex flex-wrap items-center gap-2">
@@ -205,7 +205,7 @@ export function Inspiration() {
                       className="h-3.5 w-3.5 rounded-full border border-white/20"
                       style={{ backgroundColor: tone.hex }}
                     />
-                    <span className="text-[11px] text-on-deep/60">
+                    <span className="kicker-sm text-on-deep/60">
                       {tone.name}
                     </span>
                   </li>
@@ -213,7 +213,7 @@ export function Inspiration() {
               </ul>
             </div>
             <div>
-              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-on-deep/45">
+              <p className="kicker-sm text-on-deep/45">
                 Textura
               </p>
               <p className="mt-2 text-sm font-normal leading-[1.5] text-on-deep/70">
@@ -230,7 +230,7 @@ export function Inspiration() {
         </div>
 
         <div className="relative -mr-5 sm:-mr-8 lg:mr-0">
-          <div className="mb-4 flex items-center justify-between gap-4 text-[11px] font-medium uppercase tracking-[0.14em] text-on-deep/45">
+          <div className="mb-4 flex items-center justify-between gap-4 pr-5 kicker-sm text-on-deep/45 sm:pr-8 lg:pr-0">
             <span className="inline-flex items-center gap-2">
               <span aria-hidden className="h-px w-8 bg-ocre/70" />
               Ambiente mediterráneo
