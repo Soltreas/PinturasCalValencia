@@ -4,7 +4,6 @@ import { Benefits } from "@/components/benefits";
 import { Services } from "@/components/services";
 import { Comparison } from "@/components/comparison";
 import { Gallery } from "@/components/gallery";
-import { FacadePreview } from "@/components/facade-preview";
 import { Inspiration } from "@/components/inspiration";
 import { Audience } from "@/components/audience";
 import { Process } from "@/components/process";
@@ -35,7 +34,6 @@ export default function Home() {
       <Services />
       <Comparison />
       <Gallery />
-      <FacadePreview />
       <Inspiration />
       <Audience />
       <Process />

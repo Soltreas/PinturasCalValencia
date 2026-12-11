@@ -1,4 +1,8 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
+import { ArrowRightIcon, PauseIcon, PlayIcon } from "@/components/icons";
 import { SectionHeading } from "@/components/section-heading";
 
 type Reference = {
@@ -124,86 +128,183 @@ const REFERENCES: Reference[] = [
   },
 ];
 
-const COLUMNS = [
-  { indices: [1, 6, 9, 12, 14, 2], duration: "68s" },
-  { indices: [0, 5, 8, 11, 15], duration: "76s" },
-  { indices: [3, 4, 7, 10, 13], duration: "71s" },
+const COLUMNS: Array<{
+  indices: number[];
+  duration: string;
+  direction: "up" | "down";
+}> = [
+  { indices: [1, 6, 9, 12, 14, 2], duration: "68s", direction: "down" },
+  { indices: [0, 5, 8, 11, 15], duration: "76s", direction: "up" },
+  { indices: [3, 4, 7, 10, 13], duration: "71s", direction: "down" },
+];
+
+const PALETTE = [
+  { name: "Cal", hex: "#f1eadf" },
+  { name: "Arena", hex: "#e6d7bf" },
+  { name: "Ocre", hex: "#b8894d" },
+  { name: "Arcilla", hex: "#a84a22" },
+  { name: "Olivo", hex: "#49563f" },
 ];
 
 export function Inspiration() {
+  const [paused, setPaused] = useState(false);
+
   return (
-    <section id="inspiracion" className="relative overflow-hidden">
-      <div className="mx-auto w-full max-w-[1200px] px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <section
+      id="inspiracion"
+      className="relative overflow-hidden border-y border-white/10 bg-deep text-on-deep"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_8%_0%,rgba(184,137,77,0.12),transparent_70%),radial-gradient(50%_60%_at_100%_80%,rgba(73,86,63,0.28),transparent_70%)]"
+      />
+
+      <div className="relative mx-auto grid w-full max-w-[1200px] gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14 lg:py-28">
+        <div className="lg:sticky lg:top-24 lg:self-start">
           <SectionHeading
-            eyebrow="Paleta y ambiente"
-            title="El blanco cremoso también vive en estas fachadas."
-            description="Un muro de referencias para que imagines cómo se ve la cal en una casa real: tonos cálidos, textura y vegetación."
+            tone="dark"
+            eyebrow="Muro de inspiración"
+            title={
+              <>
+                El blanco <em>cremoso</em> también vive en estas fachadas.
+              </>
+            }
+            description="Un muro de referencias para imaginar cómo se ve la cal en una casa real: tonos cálidos, textura y vegetación. Pausa el movimiento cuando algo te llame la atención."
           />
-          <span className="inline-flex w-fit items-center rounded-full border border-line bg-cream px-3 py-1 text-xs font-normal text-muted">
-            Fotos de referencia · no son proyectos propios
-          </span>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#galeria" className="btn-cream group">
+              Ver antes y después
+              <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1" />
+            </a>
+            <button
+              type="button"
+              onClick={() => setPaused((value) => !value)}
+              aria-pressed={paused}
+              className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.06] px-3 py-2 text-sm font-medium text-on-deep/90 transition hover:border-white/25 hover:bg-white/[0.12] active:scale-[0.98]"
+            >
+              {paused ? (
+                <PlayIcon className="h-4 w-4" />
+              ) : (
+                <PauseIcon className="h-4 w-4" />
+              )}
+              {paused ? "Reanudar" : "Pausar"}
+            </button>
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/10 pt-6">
+            <div>
+              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-on-deep/45">
+                Paleta de la cal
+              </p>
+              <ul className="mt-3 flex flex-wrap items-center gap-2">
+                {PALETTE.map((tone) => (
+                  <li key={tone.name} className="flex items-center gap-1.5">
+                    <span
+                      aria-hidden
+                      className="h-3.5 w-3.5 rounded-full border border-white/20"
+                      style={{ backgroundColor: tone.hex }}
+                    />
+                    <span className="text-[11px] text-on-deep/60">
+                      {tone.name}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-on-deep/45">
+                Textura
+              </p>
+              <p className="mt-2 text-sm font-normal leading-[1.5] text-on-deep/70">
+                Cal, arena cernida y polvo de mármol.
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-6 max-w-md text-xs font-normal leading-[1.6] text-on-deep/45">
+            Fotografías de referencia (Pexels). Las usamos para mostrar el tono
+            y el ambiente que buscamos, no como trabajos realizados por Pinturas
+            Bar. Pronto sumaremos fotos de nuestras propias fachadas.
+          </p>
         </div>
 
-        <div className="marquee-mask relative mt-12 h-[560px] overflow-hidden motion-reduce:h-auto sm:h-[640px] lg:h-[720px]">
-          <div className="grid h-full grid-cols-2 gap-4 motion-reduce:h-auto sm:gap-5 lg:grid-cols-3">
-            {COLUMNS.map((column, columnIndex) => {
-              const items = column.indices.map((index) => REFERENCES[index]);
-              const loop = [...items, ...items];
+        <div className="relative -mr-5 sm:-mr-8 lg:mr-0">
+          <div className="mb-4 flex items-center justify-between gap-4 text-[11px] font-medium uppercase tracking-[0.14em] text-on-deep/45">
+            <span className="inline-flex items-center gap-2">
+              <span aria-hidden className="h-px w-8 bg-ocre/70" />
+              Ambiente mediterráneo
+            </span>
+            <span>{REFERENCES.length} referencias</span>
+          </div>
 
-              return (
-                <div
-                  key={columnIndex}
-                  className={`group relative h-full overflow-hidden motion-reduce:h-auto motion-reduce:overflow-visible ${
-                    columnIndex === 2 ? "hidden lg:block" : ""
-                  }`}
-                >
+          <div className="marquee-mask group relative h-[520px] overflow-hidden motion-reduce:h-auto sm:h-[620px] lg:h-[740px]">
+            <div className="grid h-full grid-cols-2 gap-3 motion-reduce:h-auto sm:gap-4 lg:grid-cols-3">
+              {COLUMNS.map((column, columnIndex) => {
+                const items = column.indices.map((index) => REFERENCES[index]);
+                const loop = [...items, ...items];
+
+                return (
                   <div
-                    className="marquee-col flex flex-col"
-                    style={{ animationDuration: column.duration }}
+                    key={columnIndex}
+                    className={`relative h-full overflow-hidden motion-reduce:h-auto motion-reduce:overflow-visible ${
+                      columnIndex === 2 ? "hidden lg:block" : ""
+                    }`}
                   >
-                    {loop.map((reference, index) => {
-                      const duplicate = index >= items.length;
-                      return (
-                        <figure
-                          key={`${reference.src}-${index}`}
-                          aria-hidden={duplicate}
-                          className={`relative mb-4 overflow-hidden rounded-xl border border-line bg-cream motion-reduce:hidden sm:mb-5 ${reference.ratio} ${
-                            duplicate ? "" : "motion-reduce:block"
-                          }`}
-                        >
-                          <Image
-                            src={reference.src}
-                            alt={reference.alt}
-                            fill
-                            sizes="(min-width: 1024px) 30vw, 46vw"
-                            className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
-                          />
-                          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
-                          <figcaption className="absolute inset-x-0 bottom-0 p-4 text-on-deep">
-                            <span className="block text-xs font-medium sm:text-sm">
-                              {reference.caption}
-                            </span>
-                            <span className="mt-0.5 hidden text-[11px] text-on-deep/80 sm:block">
-                              {reference.detail}
-                            </span>
-                          </figcaption>
-                        </figure>
-                      );
-                    })}
+                    <div
+                      className={`marquee-col flex flex-col ${
+                        column.direction === "up" ? "marquee-up" : ""
+                      }`}
+                      style={{
+                        animationDuration: column.duration,
+                        animationPlayState: paused ? "paused" : undefined,
+                      }}
+                    >
+                      {loop.map((reference, index) => {
+                        const duplicate = index >= items.length;
+
+                        return (
+                          <figure
+                            key={`${reference.src}-${index}`}
+                            aria-hidden={duplicate}
+                            className={`relative mb-3 overflow-hidden rounded-lg border border-white/10 bg-white/[0.03] motion-reduce:hidden sm:mb-4 ${
+                              reference.ratio
+                            } ${duplicate ? "" : "motion-reduce:block"}`}
+                          >
+                            <Image
+                              src={reference.src}
+                              alt={reference.alt}
+                              fill
+                              sizes="(min-width: 1024px) 30vw, 46vw"
+                              className="object-cover transition duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transform-none"
+                            />
+                            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/5 to-transparent" />
+                            <figcaption className="absolute inset-x-0 bottom-0 p-3.5 text-on-deep sm:p-4">
+                              <span className="block text-xs font-medium sm:text-sm">
+                                {reference.caption}
+                              </span>
+                              <span className="mt-0.5 hidden text-[11px] text-on-deep/75 sm:block">
+                                {reference.detail}
+                              </span>
+                            </figcaption>
+                          </figure>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-4 flex items-center justify-between gap-4 text-[11px] font-normal text-on-deep/40">
+            <span className="inline-flex items-center gap-2">
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-clay" />
+              {paused ? "Movimiento en pausa" : "Movimiento lento y continuo"}
+            </span>
+            <span className="hidden sm:inline">Pasa el cursor para pausar</span>
           </div>
         </div>
-
-        <p className="mt-8 max-w-2xl text-sm font-normal leading-[1.5] text-muted">
-          Fotografías de referencia (Pexels). Las usamos para mostrar el tono y
-          el ambiente que buscamos, no como trabajos realizados por Pinturas Bar.
-          Pasa el cursor para detener el movimiento. Pronto sumaremos fotos de
-          nuestras propias fachadas.
-        </p>
       </div>
     </section>
   );

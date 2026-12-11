@@ -39,7 +39,7 @@ Las imágenes de hero, «¿Qué es?» y Open Graph siguen siendo maquetas genera
 - La galería «Antes y después» usa reconstrucciones visuales sobre la misma foto de referencia (`antes-*.jpg` / `despues-*.jpg`, `1200×900`, alineadas para el comparador). Reemplazarlas por fotos reales de la misma casa, mismo encuadre y luz.
 - Quitar las etiquetas de *«Imagen de muestra»* en `hero.tsx`, `what-is.tsx` y `site-footer.tsx` cuando las fotos sean reales.
 - Si se conserva el mismo nombre de archivo, usar nombres versionados (ej. `hero-villa-real.jpg`) o purgar caché de imágenes en Vercel al desplegar.
-- Prompts fotorrealistas para generar estas imágenes con Gemini: `docs/PROMPTS-IMAGENES-GEMINI.md`.
+- Prompts fotorrealistas para generar estas imágenes: `docs/PROMPTS-IMAGENES.md`.
 
 ### 2.2 Seguimiento fotográfico a mediano/largo plazo (Brief — Sección 8)
 - Tomar fotos fechadas de la casa de prueba a **1, 3, 6 y 12 meses**.

@@ -386,6 +386,10 @@
     will-change: transform;
   }
 
+  .marquee-col.marquee-up {
+    animation-name: marquee-up;
+  }
+
   .group:hover .marquee-col {
     animation-play-state: paused;
   }
@@ -429,6 +433,15 @@
   }
   to {
     transform: translateY(0);
+  }
+}
+
+@keyframes marquee-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
   }
 }
 

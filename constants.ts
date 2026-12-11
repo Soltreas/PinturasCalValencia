@@ -250,9 +250,20 @@ export type GalleryItem = {
 
 export const GALLERY: GalleryItem[] = [
   {
-    id: "fachada",
-    title: "Fachada principal",
+    id: "entrada",
+    title: "Entrada principal",
     caption: "Grietas, humedad y un blanco cremoso parejo",
+    before: "/images/antes-entrada.jpg",
+    after: "/images/despues-entrada.jpg",
+    beforeAlt:
+      "Entrada de referencia con ladrillo desgastado y humedad antes de la pintura",
+    afterAlt:
+      "La misma entrada de referencia con el ladrillo y la puerta roja conservados sobre el blanco cremoso",
+  },
+  {
+    id: "fachada",
+    title: "Fachada y detalles",
+    caption: "La textura artesanal se nota paño a paño",
     before: "/images/antes-fachada.jpg",
     after: "/images/despues-fachada.jpg",
     beforeAlt:
@@ -263,24 +274,13 @@ export const GALLERY: GalleryItem[] = [
   {
     id: "lateral",
     title: "Muro lateral",
-    caption: "La textura artesanal se nota paño a paño",
+    caption: "Grietas y manchas de humedad, resueltas con cal",
     before: "/images/antes-lateral.jpg",
     after: "/images/despues-lateral.jpg",
     beforeAlt:
       "Muro lateral de referencia con grietas y manchas de humedad antes de la pintura",
     afterAlt:
       "El mismo muro lateral de referencia con un acabado liso en blanco cremoso",
-  },
-  {
-    id: "entrada",
-    title: "Entrada",
-    caption: "El detalle que recibe a tus visitas",
-    before: "/images/antes-entrada.jpg",
-    after: "/images/despues-entrada.jpg",
-    beforeAlt:
-      "Entrada de referencia con ladrillo desgastado y humedad antes de la pintura",
-    afterAlt:
-      "La misma entrada de referencia con el ladrillo y la puerta roja conservados sobre el blanco cremoso",
   },
 ];
 

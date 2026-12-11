@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRightIcon, CloseIcon, MenuIcon } from "@/components/icons";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 type NavItem = { href: string; label: string };
 
@@ -120,6 +121,15 @@ export function MobileNav({ items }: { items: NavItem[] }) {
                   Cotizar ahora
                   <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1" />
                 </Link>
+                <div className="mt-4 flex items-center justify-between gap-4 rounded-lg border border-line bg-surface px-4 py-3">
+                  <div>
+                    <p className="text-sm font-medium text-ink">Apariencia</p>
+                    <p className="mt-0.5 text-xs font-normal text-muted">
+                      Cambia entre modo claro y oscuro
+                    </p>
+                  </div>
+                  <ThemeToggle showLabel />
+                </div>
                 <p className="mt-5 text-center text-sm font-normal text-muted">
                   Valencia, Venezuela
                 </p>

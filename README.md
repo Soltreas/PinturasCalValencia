@@ -141,12 +141,10 @@ SELECT * FROM leads ORDER BY created_at DESC LIMIT 10;
 | --- | --- | --- |
 | `DATABASE_URL` | Server Action (`lib/db.ts`) | `postgresql://...-pooler.../neondb?sslmode=require` |
 | `NEXT_PUBLIC_SITE_URL` | SEO, Open Graph, sitemap, JSON-LD | `https://tudominio.com` |
-| `GEMINI_API_KEY` | Simulador de fachadas (`app/api/visualizar/route.ts`) | `AIza...` |
-| `GEMINI_IMAGE_MODEL` | Opcional: modelo de imagen de Gemini | `gemini-nano-banana-3` |
 
-`NEXT_PUBLIC_SITE_URL` es pública (se incrusta en el HTML). `DATABASE_URL` y
-`GEMINI_API_KEY` son secretas: solo deben estar en `.env.local` y en las
-variables de Vercel. Nunca uses el prefijo `NEXT_PUBLIC_` con la API key.
+`NEXT_PUBLIC_SITE_URL` es pública (se incrusta en el HTML). `DATABASE_URL` es
+secreta: solo debe estar en `.env.local` y en las variables de Vercel. Nunca
+uses el prefijo `NEXT_PUBLIC_` con la cadena de conexión.
 
 ## 5. Desplegar en Vercel
 
@@ -290,8 +288,8 @@ Keywords trabajadas en titulares y textos:
 - **Spam:** el formulario incluye un honeypot (`empresa`). Para más volumen,
   agrega rate limiting (por ejemplo, Upstash Rate Limit) o Cloudflare Turnstile.
 - **Fotos:** el formulario no sube archivos: invita a enviar fotos por WhatsApp
-  después de guardar el lead. El simulador de fachadas sí envía la foto a la API
-  de Gemini en memoria, pero no la guarda ni la escribe en disco.
+  después de guardar el lead. La galería usa comparativas visuales de referencia
+  y no procesa fotos de visitantes.
 - **Precios:** no se muestran. Cuando se defina la tarifa por m², agrega una
   sección o actualiza el FAQ.
 - **Privacidad:** añade una página de política de privacidad antes de hacer
@@ -300,37 +298,9 @@ Keywords trabajadas en titulares y textos:
   consultar la tabla en Neon o agregar un webhook/Resend.
 - **Marca:** `Pinturas Bar`; el correo y el número siguen siendo placeholders.
 
-## 11. Simulador de fachadas con IA (Nano Banana)
+## 11. Comparativas antes/después
 
-La sección «Simulador con IA» permite subir una foto de una fachada y ver una
-vista previa pintada en blanco cremoso. Usa los modelos de imagen de Gemini
-(Nano Banana) a través de `@google/genai`.
-
-- **UI:** `components/facade-preview.tsx` (client component). Redimensiona la
-  foto en el navegador a 1600 px y la envía como JPEG para no superar el límite
-  de 4 MB de Vercel.
-- **API:** `app/api/visualizar/route.ts` (`POST /api/visualizar`). Valida tipo y
-  tamaño, aplica un límite básico de 5 simulaciones cada 10 minutos por IP y
-  llama al modelo.
-- **Modelo:** por defecto `gemini-nano-banana-3`. Puedes cambiarlo con
-  `GEMINI_IMAGE_MODEL` (por ejemplo `gemini-nano-banana-2.1` o
-  `gemini-2.5-flash-image`).
-- **Privacidad:** la foto se procesa en memoria y no se almacena. Aun así, se
-  envía a Google; el aviso de la sección lo indica.
-
-Para activarlo en local, añade la clave a `.env.local`:
-
-```dotenv
-GEMINI_API_KEY="tu_api_key_de_aistudio"
-```
-
-Y en Vercel: **Settings → Environment Variables → `GEMINI_API_KEY`** (entorno
-Production y Preview) y redeploy. Si falta la clave, la API responde `503` y la
-UI muestra un aviso; el resto del sitio sigue funcionando.
-
-Notas operativas:
-
-- Cada simulación tiene coste en la API de Gemini. El límite de 5 por IP es
-  best-effort (memoria del proceso); para volumen alto usa Upstash Rate Limit.
-- Las imágenes generadas llevan la marca SynthID de Google. La simulación es
-  orientativa y no sustituye la visita técnica.
+La galería principal usa fotografías de referencia alineadas y un comparador
+interactivo: la línea central se puede arrastrar con ratón o dedo, y también se
+controla con las flechas del teclado. Incluye vistas rápidas de «Antes»,
+«Después» y «Comparar», sin enviar imágenes a ningún servicio externo.

@@ -1,7 +1,7 @@
-# Prompts de imágenes para Gemini (reemplazo de placeholders)
+# Prompts de imágenes (reemplazo de placeholders)
 
 Estas imágenes sustituyen las maquetas de `public/images/` por fotografía
-realista generada con Gemini (Imagen / Nano Banana). **Conserva los nombres de
+realista generada con IA (cualquier generador de imágenes). **Conserva los nombres de
 archivo** para no tocar `constants.ts` ni el código. Cuando estén listas, quita
 las etiquetas «Imagen de muestra» en `hero.tsx`, `what-is.tsx`, `gallery.tsx` y
 `site-footer.tsx`.
