@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/constants";
-import { ArchIcon, MapPinIcon, WhatsAppIcon } from "@/components/icons";
+import { MapPinIcon, WhatsAppIcon } from "@/components/icons";
+import { BrandLockup } from "@/components/brand-lockup";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 
 const LINKS = [
@@ -24,28 +25,23 @@ export function SiteFooter() {
           <div>
             <Link
               href="/#inicio"
-              className="inline-flex items-center gap-2.5 text-on-deep transition hover:opacity-80"
+              className="inline-flex items-center text-on-deep transition hover:opacity-90"
               aria-label={`${SITE.name} — inicio`}
             >
-              <span className="grid h-8 w-8 place-items-center rounded-[6px] border border-white/15 bg-white/[0.06] text-on-deep">
-                <ArchIcon className="h-5 w-5" />
-              </span>
-              <span className="font-display text-xl font-semibold tracking-[-0.02em] text-on-deep">
-                {SITE.name}
-              </span>
+              <BrandLockup tone="dark" size="md" />
             </Link>
             <p className="mt-4 max-w-sm text-pretty text-sm font-normal leading-[1.5] text-on-deep/70">
               Pintura a la cal artesanal para fachadas y exteriores. Un acabado
               natural, transpirable y de estilo villa para renovar tu casa en
               Valencia, Venezuela.
             </p>
-            <p className="mt-5 inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-xs font-normal text-on-deep/70">
+            <p className="kicker-sm mt-5 inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-on-deep/60">
               Pintura a la cal · Valencia, Venezuela
             </p>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-on-deep">Explorar</h3>
+            <h3 className="kicker-sm text-on-deep/45">Explorar</h3>
             <ul className="mt-4 space-y-2.5">
               {LINKS.map((link) => (
                 <li key={link.href}>
@@ -61,7 +57,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-on-deep">Hablemos</h3>
+            <h3 className="kicker-sm text-on-deep/45">Hablemos</h3>
             <ul className="mt-4 space-y-3 text-sm font-normal text-on-deep/70">
               <li>
                 <WhatsAppLink

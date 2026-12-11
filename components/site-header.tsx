@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { MobileNav } from "@/components/mobile-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ArrowRightIcon } from "@/components/icons";
+import { BrandLockup } from "@/components/brand-lockup";
 import { SITE } from "@/constants";
 
 const NAV_ITEMS = [
@@ -14,22 +15,6 @@ const NAV_ITEMS = [
   { href: "/#proceso", label: "Cómo trabajamos" },
   { href: "/#faq", label: "Preguntas" },
 ];
-
-function BrandMark() {
-  return (
-    <span className="grid h-8 w-8 place-items-center rounded-[6px] border border-line bg-surface text-ink transition-colors duration-300 group-hover:border-clay/40 group-hover:bg-clay/[0.06] group-hover:text-clay">
-      <svg viewBox="0 0 40 48" className="h-5 w-4" fill="none" aria-hidden>
-        <path
-          d="M7 44V22a13 13 0 0 1 26 0v22"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-        <path d="M3 44h34" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="20" cy="23" r="4" fill="currentColor" />
-      </svg>
-    </span>
-  );
-}
 
 export function SiteHeader() {
   const [hidden, setHidden] = useState(false);
@@ -123,10 +108,7 @@ export function SiteHeader() {
           className="group flex shrink-0 items-center gap-2.5 text-ink transition hover:opacity-90"
           aria-label={`${SITE.name} — inicio`}
         >
-          <BrandMark />
-          <span className="font-display text-xl font-semibold tracking-[-0.02em] text-ink">
-            {SITE.name}
-          </span>
+          <BrandLockup />
         </Link>
 
         <nav aria-label="Navegación principal" className="hidden lg:block">
