@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRightIcon, PauseIcon, PlayIcon } from "@/components/icons";
 import { SectionHeading } from "@/components/section-heading";
 
@@ -148,6 +148,40 @@ const PALETTE = [
 
 export function Inspiration() {
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(true);
+  const [scrolling, setScrolling] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const marqueeRef = useRef<HTMLDivElement>(null);
+  const scrollTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const motionPaused = paused || !inView || scrolling || hovered;
+
+  useEffect(() => {
+    const node = marqueeRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "160px 0px", threshold: 0.01 },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolling(true);
+      if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
+      scrollTimeout.current = setTimeout(() => setScrolling(false), 180);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
+    };
+  }, []);
 
   return (
     <section
@@ -169,27 +203,14 @@ export function Inspiration() {
                 El blanco <em>cremoso</em> también vive en estas fachadas.
               </>
             }
-            description="Un muro de referencias para imaginar cómo se ve la cal en una casa real: tonos cálidos, textura y vegetación. Pausa el movimiento cuando algo te llame la atención."
+            description="Un muro de referencias para imaginar cómo se ve la cal en una casa real: tonos cálidos, textura y vegetación. El movimiento se pausa al desplazar la página o al pasar el cursor; también puedes detenerlo con el botón de pausa."
           />
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-8">
             <a href="#galeria" className="btn-cream group">
               Ver antes y después
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1" />
             </a>
-            <button
-              type="button"
-              onClick={() => setPaused((value) => !value)}
-              aria-pressed={paused}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-sm font-semibold text-on-deep/90 transition hover:border-white/25 hover:bg-white/[0.12] active:scale-[0.98]"
-            >
-              {paused ? (
-                <PlayIcon className="h-4 w-4" />
-              ) : (
-                <PauseIcon className="h-4 w-4" />
-              )}
-              {paused ? "Reanudar" : "Pausar"}
-            </button>
           </div>
 
           <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/10 pt-6">
@@ -230,15 +251,38 @@ export function Inspiration() {
         </div>
 
         <div className="relative -mr-5 sm:-mr-8 lg:mr-0">
-          <div className="mb-4 flex items-center justify-between gap-4 pr-5 kicker-sm text-on-deep/45 sm:pr-8 lg:pr-0">
-            <span className="inline-flex items-center gap-2">
+          <div className="mb-4 flex items-center justify-between gap-4 pr-5 sm:pr-8 lg:pr-0">
+            <span className="kicker-sm inline-flex items-center gap-2 text-on-deep/45">
               <span aria-hidden className="h-px w-8 bg-ocre/70" />
               Ambiente mediterráneo
             </span>
-            <span>{REFERENCES.length} referencias</span>
+            <div className="flex items-center gap-2.5">
+              <span className="kicker-sm hidden text-on-deep/45 sm:inline">
+                {REFERENCES.length} referencias
+              </span>
+              <button
+                type="button"
+                onClick={() => setPaused((value) => !value)}
+                aria-pressed={paused}
+                aria-label={paused ? "Reanudar movimiento" : "Pausar movimiento"}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1.5 text-[11px] font-medium text-on-deep/80 transition hover:border-white/25 hover:bg-white/[0.12] hover:text-on-deep active:scale-[0.98] sm:px-3 sm:text-xs"
+              >
+                {paused ? (
+                  <PlayIcon className="h-3.5 w-3.5" />
+                ) : (
+                  <PauseIcon className="h-3.5 w-3.5" />
+                )}
+                <span>{paused ? "Reanudar" : "Pausar"}</span>
+              </button>
+            </div>
           </div>
 
-          <div className="marquee-mask group relative h-[520px] overflow-hidden motion-reduce:h-auto sm:h-[620px] lg:h-[740px]">
+          <div
+            ref={marqueeRef}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            className="marquee-mask group relative h-[520px] overflow-hidden motion-reduce:h-auto sm:h-[620px] lg:h-[740px]"
+          >
             <div className="grid h-full grid-cols-2 gap-3 motion-reduce:h-auto sm:gap-4 lg:grid-cols-3">
               {COLUMNS.map((column, columnIndex) => {
                 const items = column.indices.map((index) => REFERENCES[index]);
@@ -257,7 +301,7 @@ export function Inspiration() {
                       }`}
                       style={{
                         animationDuration: column.duration,
-                        animationPlayState: paused ? "paused" : undefined,
+                        animationPlayState: motionPaused ? "paused" : "running",
                       }}
                     >
                       {loop.map((reference, index) => {
@@ -299,10 +343,23 @@ export function Inspiration() {
 
           <div className="mt-4 flex items-center justify-between gap-4 text-[11px] font-normal text-on-deep/40">
             <span className="inline-flex items-center gap-2">
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-clay" />
-              {paused ? "Movimiento en pausa" : "Movimiento lento y continuo"}
+              <span
+                aria-hidden
+                className={`h-1.5 w-1.5 rounded-full ${motionPaused ? "bg-ocre" : "bg-clay"}`}
+              />
+              {paused
+                ? "Movimiento en pausa"
+                : scrolling
+                  ? "En pausa mientras desplazas"
+                  : hovered
+                    ? "En pausa al pasar el cursor"
+                    : !inView
+                      ? "Fuera de pantalla"
+                      : "Movimiento lento y continuo"}
             </span>
-            <span className="hidden sm:inline">Pasa el cursor para pausar</span>
+            <span className="hidden sm:inline">
+              Se pausa al desplazar o al pasar el cursor
+            </span>
           </div>
         </div>
       </div>

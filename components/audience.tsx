@@ -1,5 +1,5 @@
 import { SectionHeading } from "@/components/section-heading";
-import { ArrowRightIcon, HomeIcon, TrendUpIcon } from "@/components/icons";
+import { HomeIcon, TrendUpIcon } from "@/components/icons";
 
 const PROFILES = [
   {
@@ -87,16 +87,6 @@ export function Audience() {
           })}
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 rounded-[24px] border border-line bg-surface p-6 text-center sm:flex-row sm:text-left">
-          <a href="#cotizar" className="btn-primary group">
-            Cotizar mi proyecto
-            <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </a>
-          <p className="max-w-sm text-sm font-normal leading-[1.5] text-muted">
-            Mismo oficio, mismo cuidado. Cuéntanos si es para vivirla o para
-            venderla y coordinamos la visita.
-          </p>
-        </div>
       </div>
     </section>
   );

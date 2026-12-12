@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { MobileNav } from "@/components/mobile-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { ArrowRightIcon } from "@/components/icons";
 import { BrandLockup } from "@/components/brand-lockup";
 import { SITE } from "@/constants";
 
@@ -99,7 +98,7 @@ export function SiteHeader() {
       } ${hidden ? "-translate-y-full" : "translate-y-0"}`}
     >
       <div
-        className={`mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 px-5 transition-[height] duration-300 ease-out sm:px-8 ${
+        className={`mx-auto flex w-full max-w-[1200px] items-center justify-between gap-3 px-5 transition-[height] duration-300 ease-out sm:px-8 ${
           scrolled ? "h-16 lg:h-14" : "h-16"
         }`}
       >
@@ -112,7 +111,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Navegación principal" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-1 xl:gap-1.5">
             {NAV_ITEMS.map((item) => {
               const id = item.href.split("#")[1];
               const isActive = active === id;
@@ -122,11 +121,7 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={isActive ? "location" : undefined}
-                    className={`group relative rounded-lg px-3 py-2 text-[13px] font-medium transition-[color,background-color,box-shadow] duration-200 active:opacity-80 ${
-                      isActive
-                        ? "bg-surface text-ink shadow-[inset_0_0_0_1px_var(--color-line)]"
-                        : "text-muted hover:bg-ink/[0.045] hover:text-ink"
-                    }`}
+                    className="nav-pill"
                   >
                     {item.label}
                   </Link>
@@ -138,13 +133,6 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2.5">
           <ThemeToggle />
-          <Link
-            href="/#cotizar"
-            className="btn-primary group hidden sm:inline-flex"
-          >
-            Cotizar ahora
-            <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5" />
-          </Link>
           <MobileNav items={NAV_ITEMS} />
         </div>
       </div>

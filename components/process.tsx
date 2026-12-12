@@ -1,5 +1,5 @@
 import { SectionHeading } from "@/components/section-heading";
-import { ArrowRightIcon, RulerIcon } from "@/components/icons";
+import { RulerIcon } from "@/components/icons";
 import { PROCESS_STEPS } from "@/constants";
 
 export function Process() {
@@ -24,10 +24,6 @@ export function Process() {
               fachadas por metro cuadrado. Medimos, calculamos y te presentamos
               el presupuesto antes de comenzar.
             </p>
-            <a href="#cotizar" className="btn-primary group mt-5">
-              Agendar mi visita
-              <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </a>
           </div>
         </div>
 

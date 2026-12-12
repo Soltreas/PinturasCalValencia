@@ -47,7 +47,7 @@ export function ThemeToggle({
       <MoonIcon className="h-5 w-5 dark:hidden" />
       <SunIcon className="hidden h-5 w-5 dark:block" />
       <span
-        className={`text-xs font-medium tracking-[0.01em] ${
+        className={`theme-label text-xs font-medium tracking-[0.01em] ${
           showLabel ? "inline" : "hidden sm:inline"
         }`}
       >

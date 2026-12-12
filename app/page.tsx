@@ -8,7 +8,6 @@ import { Inspiration } from "@/components/inspiration";
 import { Audience } from "@/components/audience";
 import { Process } from "@/components/process";
 import { Zones } from "@/components/zones";
-import { CtaWindow } from "@/components/cta-window";
 import { LeadForm } from "@/components/lead-form";
 import { Faq } from "@/components/faq";
 import { FAQS } from "@/constants";
@@ -39,7 +38,6 @@ export default function Home() {
       <Audience />
       <Process />
       <Zones />
-      <CtaWindow />
       <LeadForm />
       <Faq />
       <script
