@@ -30,7 +30,7 @@ export function Gallery() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-line py-3 text-xs font-normal text-muted">
+        <div className="reveal mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-line py-3 text-xs font-normal text-muted">
           {INTERACTION_STEPS.map((step) => (
             <span key={step} className="inline-flex items-center gap-2">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-clay" />

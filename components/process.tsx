@@ -27,7 +27,7 @@ export function Process() {
           </div>
         </div>
 
-        <ol className="relative">
+        <ol className="reveal relative">
           {PROCESS_STEPS.map((step, index) => (
             <li key={step.number} className="relative flex gap-5 pb-8 last:pb-0 sm:gap-6">
               {index < PROCESS_STEPS.length - 1 ? (

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowRightIcon } from "@/components/icons";
 import { SectionHeading } from "@/components/section-heading";
 
@@ -147,40 +147,10 @@ const PALETTE = [
 ];
 
 export function Inspiration() {
-  const [inView, setInView] = useState(true);
-  const [scrolling, setScrolling] = useState(false);
   const [hovered, setHovered] = useState(false);
   const marqueeRef = useRef<HTMLDivElement>(null);
-  const scrollTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const motionPaused = !inView || scrolling || hovered;
-
-  useEffect(() => {
-    const node = marqueeRef.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { rootMargin: "160px 0px", threshold: 0.01 },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolling(true);
-      if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
-      scrollTimeout.current = setTimeout(() => setScrolling(false), 180);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
-    };
-  }, []);
+  const motionPaused = hovered;
 
   return (
     <section
@@ -202,7 +172,7 @@ export function Inspiration() {
                 El blanco <em>cremoso</em> también vive en estas fachadas.
               </>
             }
-            description="Un muro de referencias para imaginar cómo se ve la cal en una casa real: tonos cálidos, textura y vegetación. El movimiento se pausa al desplazar la página o al pasar el cursor."
+            description="Un muro de referencias para imaginar cómo se ve la cal en una casa real: tonos cálidos, textura y vegetación. El movimiento se pausa al pasar el cursor."
           />
 
           <div className="mt-8">
@@ -212,7 +182,7 @@ export function Inspiration() {
             </a>
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/10 pt-6">
+          <div className="reveal d1 mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/10 pt-6">
             <div>
               <p className="kicker-sm text-on-deep/45">
                 Paleta de la cal
@@ -249,7 +219,7 @@ export function Inspiration() {
           </p>
         </div>
 
-        <div className="relative -mr-5 sm:-mr-8 lg:mr-0">
+        <div className="reveal d1 relative -mr-5 sm:-mr-8 lg:mr-0">
           <div className="mb-4 flex items-center justify-between gap-4 pr-5 sm:pr-8 lg:pr-0">
             <span className="kicker-sm inline-flex items-center gap-2 text-on-deep/45">
               <span aria-hidden className="h-px w-8 bg-ocre/70" />
@@ -330,16 +300,12 @@ export function Inspiration() {
                 aria-hidden
                 className={`h-1.5 w-1.5 rounded-full ${motionPaused ? "bg-ocre" : "bg-clay"}`}
               />
-              {scrolling
-                ? "En pausa mientras desplazas"
-                : hovered
-                  ? "En pausa al pasar el cursor"
-                  : !inView
-                    ? "Fuera de pantalla"
-                    : "Movimiento lento y continuo"}
+              {hovered
+                ? "En pausa al pasar el cursor"
+                : "Movimiento lento y continuo"}
             </span>
             <span className="hidden sm:inline">
-              Se pausa al desplazar o al pasar el cursor
+              Se pausa al pasar el cursor
             </span>
           </div>
         </div>

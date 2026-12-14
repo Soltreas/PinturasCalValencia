@@ -11,7 +11,7 @@ export function Comparison() {
           description="No se trata de cuál es mejor en abstracto, sino de qué acabado le sienta a tu casa. Esta comparación te ayuda a decidir con calma."
         />
 
-        <div className="mt-12 space-y-3 md:hidden">
+        <div className="reveal mt-12 space-y-3 md:hidden">
           {COMPARISON_ROWS.map((row) => (
             <article
               key={row.aspect}
@@ -40,7 +40,7 @@ export function Comparison() {
           ))}
         </div>
 
-        <div className="mt-12 hidden overflow-hidden rounded-2xl border border-line bg-surface md:block">
+        <div className="reveal d1 mt-12 hidden overflow-hidden rounded-2xl border border-line bg-surface md:block">
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-line">

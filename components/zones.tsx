@@ -26,7 +26,7 @@ export function Zones() {
           </WhatsAppLink>
         </div>
 
-        <div className="rounded-xl border border-line bg-sand/70 p-6 sm:p-8">
+        <div className="reveal d1 rounded-xl border border-line bg-sand/70 p-6 sm:p-8">
           <p className="flex items-center gap-2 text-sm font-normal text-ink">
             <MapPinIcon className="h-4 w-4 text-ink" />
             Zonas de referencia

@@ -22,7 +22,7 @@ export function Faq() {
           </WhatsAppLink>
         </div>
 
-        <div className="divide-y divide-line border-t border-line">
+        <div className="reveal divide-y divide-line border-t border-line">
           {FAQS.map((faq) => (
             <details key={faq.question} className="group py-5">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">

@@ -120,7 +120,7 @@ export function LeadForm() {
             description="Déjanos lo básico en el formulario o escríbenos directo por WhatsApp. Coordinamos la visita técnica en Valencia y te damos una cotización por m², clara y sin compromiso."
           />
 
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+          <div className="reveal mt-8 grid gap-3 sm:grid-cols-2">
             <WhatsAppLink
               ubicacion="seccion_contacto"
               sourceLabel="sección de contacto"
@@ -188,7 +188,7 @@ export function LeadForm() {
           </p>
         </div>
 
-        <div>
+        <div className="reveal d1">
           <div className="rounded-xl border border-line bg-cream p-6 sm:p-8">
             {state.status === "success" ? (
               <div role="status" aria-live="polite" className="py-4 text-center">

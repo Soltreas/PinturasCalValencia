@@ -41,7 +41,7 @@ export function Audience() {
           description="El mismo oficio y el mismo cuidado, con dos objetivos distintos: recuperar el carácter de tu hogar o dejar una propiedad lista para su siguiente etapa."
         />
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="reveal mt-12 grid gap-6 lg:grid-cols-2">
           {PROFILES.map((profile) => {
             const Icon = profile.icon;
             return (

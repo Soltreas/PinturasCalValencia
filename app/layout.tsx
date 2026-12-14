@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { ButtonRipple } from "@/components/button-ripple";
+import { ScrollReveal } from "@/components/scroll-reveal";
 
 const generalSans = localFont({
   src: [
@@ -142,7 +143,7 @@ const localBusiness = {
   },
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light";}catch(e){}})();`;
+const themeScript = `(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light";}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -170,6 +171,7 @@ export default function RootLayout({
         <SiteFooter />
         <WhatsAppButton />
         <ButtonRipple />
+        <ScrollReveal />
         <Analytics />
         <script
           type="application/ld+json"

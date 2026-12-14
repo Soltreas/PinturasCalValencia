@@ -63,7 +63,7 @@ export function WhatIs() {
           description="Se prepara con cal, arena cernida y polvo de mármol. Al secar deja un mate sedoso, con pequeñas variaciones que le dan vida al muro. Nada de acabados fríos."
         />
 
-        <div className="mt-12 grid items-stretch gap-5 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6">
+        <div className="reveal mt-12 grid items-stretch gap-5 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6">
           <div className="window-frame relative min-h-[420px] lg:min-h-[560px]">
             <Image
               src="/images/inspiracion-muro-textura.jpg"
