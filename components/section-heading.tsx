@@ -5,7 +5,7 @@ type SectionHeadingProps = {
   title: ReactNode;
   description?: ReactNode;
   align?: "left" | "center";
-  tone?: "light" | "dark";
+  tone?: "light" | "band";
   className?: string;
 };
 
@@ -17,7 +17,7 @@ export function SectionHeading({
   tone = "light",
   className = "",
 }: SectionHeadingProps) {
-  const isDark = tone === "dark";
+  const isBand = tone === "band";
 
   return (
     <div
@@ -25,20 +25,20 @@ export function SectionHeading({
     >
       <p
         className={`kicker inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 ${
-          isDark
-            ? "border-white/15 bg-white/[0.06] text-on-deep/75"
+          isBand
+            ? "border-on-band/15 bg-on-band/[0.06] text-on-band/75"
             : "border-line bg-surface text-muted"
         } ${align === "center" ? "justify-center" : ""}`}
       >
         <span
           aria-hidden
-          className={`h-1 w-1 rounded-full ${isDark ? "bg-ocre" : "bg-clay"}`}
+          className={`h-1 w-1 rounded-full ${isBand ? "bg-ocre" : "bg-clay"}`}
         />
         {eyebrow}
       </p>
       <h2
         className={`mt-6 text-balance font-display text-[2.05rem] font-medium leading-[1.04] tracking-[-0.035em] sm:text-[2.65rem] lg:text-[3.05rem] ${
-          isDark ? "text-on-deep" : "text-ink"
+          isBand ? "text-on-band" : "text-ink"
         }`}
       >
         {title}
@@ -47,7 +47,7 @@ export function SectionHeading({
         <p
           className={`mt-5 max-w-xl text-pretty text-[1.0625rem] font-normal leading-[1.65] ${
             align === "center" ? "mx-auto" : ""
-          } ${isDark ? "text-on-deep/70" : "text-muted"}`}
+          } ${isBand ? "text-on-band/70" : "text-muted"}`}
         >
           {description}
         </p>

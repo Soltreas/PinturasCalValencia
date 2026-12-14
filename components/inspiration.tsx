@@ -155,17 +155,17 @@ export function Inspiration() {
   return (
     <section
       id="inspiracion"
-      className="relative overflow-hidden border-y border-white/10 bg-deep text-on-deep"
+      className="relative overflow-hidden border-y border-on-band/10 bg-deep-band text-on-band"
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_8%_0%,rgba(184,137,77,0.12),transparent_70%),radial-gradient(50%_60%_at_100%_80%,rgba(73,86,63,0.28),transparent_70%)]"
+        className="inspiration-wash pointer-events-none absolute inset-0"
       />
 
       <div className="relative mx-auto grid w-full max-w-[1200px] gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14 lg:py-28">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <SectionHeading
-            tone="dark"
+            tone="band"
             eyebrow="Muro de inspiración"
             title={
               <>
@@ -182,9 +182,9 @@ export function Inspiration() {
             </a>
           </div>
 
-          <div className="reveal d1 mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/10 pt-6">
+          <div className="reveal d1 mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-on-band/10 pt-6">
             <div>
-              <p className="kicker-sm text-on-deep/45">
+              <p className="kicker-sm text-on-band/45">
                 Paleta de la cal
               </p>
               <ul className="mt-3 flex flex-wrap items-center gap-2">
@@ -192,10 +192,10 @@ export function Inspiration() {
                   <li key={tone.name} className="flex items-center gap-1.5">
                     <span
                       aria-hidden
-                      className="h-3.5 w-3.5 rounded-full border border-white/20"
+                      className="h-3.5 w-3.5 rounded-full border border-on-band/20"
                       style={{ backgroundColor: tone.hex }}
                     />
-                    <span className="kicker-sm text-on-deep/60">
+                    <span className="kicker-sm text-on-band/60">
                       {tone.name}
                     </span>
                   </li>
@@ -203,16 +203,16 @@ export function Inspiration() {
               </ul>
             </div>
             <div>
-              <p className="kicker-sm text-on-deep/45">
+              <p className="kicker-sm text-on-band/45">
                 Textura
               </p>
-              <p className="mt-2 text-sm font-normal leading-[1.5] text-on-deep/70">
+              <p className="mt-2 text-sm font-normal leading-[1.5] text-on-band/70">
                 Cal, arena cernida y polvo de mármol.
               </p>
             </div>
           </div>
 
-          <p className="mt-6 max-w-md text-xs font-normal leading-[1.6] text-on-deep/45">
+          <p className="mt-6 max-w-md text-xs font-normal leading-[1.6] text-on-band/45">
             Fotografías de referencia (Pexels). Las usamos para mostrar el tono
             y el ambiente que buscamos, no como trabajos realizados por Pinturas
             Bar. Pronto sumaremos fotos de nuestras propias fachadas.
@@ -221,11 +221,11 @@ export function Inspiration() {
 
         <div className="reveal d1 relative -mr-5 sm:-mr-8 lg:mr-0">
           <div className="mb-4 flex items-center justify-between gap-4 pr-5 sm:pr-8 lg:pr-0">
-            <span className="kicker-sm inline-flex items-center gap-2 text-on-deep/45">
+            <span className="kicker-sm inline-flex items-center gap-2 text-on-band/45">
               <span aria-hidden className="h-px w-8 bg-ocre/70" />
               Ambiente mediterráneo
             </span>
-            <span className="kicker-sm text-on-deep/45">
+            <span className="kicker-sm text-on-band/45">
               {REFERENCES.length} referencias
             </span>
           </div>
@@ -264,7 +264,7 @@ export function Inspiration() {
                           <figure
                             key={`${reference.src}-${index}`}
                             aria-hidden={duplicate}
-                            className={`relative mb-3 overflow-hidden rounded-lg border border-white/10 bg-white/[0.03] motion-reduce:hidden sm:mb-4 ${
+                            className={`relative mb-3 overflow-hidden rounded-lg border border-on-band/10 bg-on-band/[0.03] motion-reduce:hidden sm:mb-4 ${
                               reference.ratio
                             } ${duplicate ? "" : "motion-reduce:block"}`}
                           >
@@ -294,7 +294,7 @@ export function Inspiration() {
             </div>
           </div>
 
-          <div className="mt-4 flex items-center justify-between gap-4 text-[11px] font-normal text-on-deep/40">
+          <div className="mt-4 flex items-center justify-between gap-4 text-[11px] font-normal text-on-band/40">
             <span className="inline-flex items-center gap-2">
               <span
                 aria-hidden
