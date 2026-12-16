@@ -1,4 +1,5 @@
 import { Hero } from "@/components/hero";
+import { ScrollStory } from "@/components/scroll-story";
 import { WhatIs } from "@/components/what-is";
 import { Benefits } from "@/components/benefits";
 import { Services } from "@/components/services";
@@ -29,6 +30,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <ScrollStory />
       <WhatIs />
       <Benefits />
       <Services />
