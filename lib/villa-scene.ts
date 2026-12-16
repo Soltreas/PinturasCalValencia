@@ -220,18 +220,18 @@ function makeGroundTextures(renderer: THREE.WebGLRenderer, size: number) {
     renderer,
     size,
     (context, s) => {
-      context.fillStyle = "#7b9957";
+      context.fillStyle = "#6f8358";
       context.fillRect(0, 0, s, s);
       const random = seededRandom(31);
       const greens = [
-        "#6a884b",
-        "#8aa662",
-        "#5e7b43",
-        "#94ad6c",
-        "#7f9d5c",
-        "#738f52",
+        "#5d7248",
+        "#7a8e5f",
+        "#53683f",
+        "#889a6b",
+        "#6e8254",
+        "#64794d",
       ];
-      const earths = ["#8e875f", "#7a7650", "#9c9068"];
+      const earths = ["#8c8465", "#777157", "#9b9072"];
 
       for (let i = 0; i < 170; i += 1) {
         const radius = s * (0.03 + random() * 0.13);
@@ -268,9 +268,9 @@ function makeGroundTextures(renderer: THREE.WebGLRenderer, size: number) {
         context.strokeStyle =
           random() > 0.18
             ? random() > 0.5
-              ? "#9ab573"
-              : "#4f6e3b"
-            : "#a79a6d";
+              ? "#869e6a"
+              : "#48603a"
+            : "#9b916d";
         context.lineWidth = 1 + (random() > 0.7 ? 1 : 0);
         context.beginPath();
         context.moveTo(x, y);
@@ -329,32 +329,90 @@ function makeMountainTextures(renderer: THREE.WebGLRenderer, size: number) {
     renderer,
     size,
     (context, s) => {
-      context.fillStyle = "#d9dcd2";
+      context.fillStyle = "#c9c7b6";
       context.fillRect(0, 0, s, s);
       const random = seededRandom(401);
-      const speckles = ["#b8c0ac", "#eef1e4", "#9fa995", "#cdd3c2", "#c4ccb6"];
-      for (let i = 0; i < 260; i += 1) {
-        const radius = s * (0.025 + random() * 0.1);
-        context.globalAlpha = 0.12 + random() * 0.22;
+      const speckles = [
+        "#a9a790",
+        "#dcd8c4",
+        "#879370",
+        "#b9b39b",
+        "#98a07f",
+        "#c2bba4",
+        "#d1ccb8",
+      ];
+      for (let i = 0; i < 420; i += 1) {
+        const radius = s * (0.02 + random() * 0.1);
+        context.globalAlpha = 0.08 + random() * 0.16;
         context.fillStyle = speckles[Math.floor(random() * speckles.length)];
         context.beginPath();
         context.arc(random() * s, random() * s, radius, 0, Math.PI * 2);
         context.fill();
       }
-      for (let i = 0; i < 1700; i += 1) {
+      for (let i = 0; i < 70; i += 1) {
+        const x = random() * s;
+        const top = random() * s * 0.7;
+        const length = s * (0.15 + random() * 0.45);
+        const width = s * (0.01 + random() * 0.05);
+        const gradient = context.createLinearGradient(x, top, x + width * 2, top + length);
+        gradient.addColorStop(0, "rgba(72, 86, 70, 0)");
+        gradient.addColorStop(0.5, "rgba(72, 86, 70, 0.15)");
+        gradient.addColorStop(1, "rgba(72, 86, 70, 0)");
+        context.fillStyle = gradient;
+        context.fillRect(x, top, width * 2.5, length);
+      }
+      for (let i = 0; i < 2300; i += 1) {
         const x = random() * s;
         const y = random() * s;
-        const r = s * (0.002 + random() * 0.006);
-        const shade = random() > 0.5 ? "#eef3e6" : "#98a48f";
-        context.globalAlpha = 0.2 + random() * 0.35;
-        context.fillStyle = shade;
+        const rx = s * (0.005 + random() * 0.022);
+        const ry = rx * (0.35 + random() * 0.45);
+        const shade = random();
+        context.globalAlpha = 0.1 + random() * 0.22;
+        context.fillStyle =
+          shade < 0.45
+            ? "#b6ad96"
+            : shade < 0.78
+              ? "#7c8a63"
+              : "#d8d0b9";
+        context.beginPath();
+        context.ellipse(
+          x,
+          y,
+          rx,
+          ry,
+          random() * Math.PI,
+          0,
+          Math.PI * 2,
+        );
+        context.fill();
+      }
+      for (let i = 0; i < 120; i += 1) {
+        const x = random() * s;
+        const top = random() * s * 0.55;
+        const length = s * (0.18 + random() * 0.5);
+        const width = s * (0.012 + random() * 0.045);
+        const gradient = context.createLinearGradient(x, top, x + width * 2, top + length);
+        gradient.addColorStop(0, "rgba(118, 102, 82, 0)");
+        gradient.addColorStop(0.5, "rgba(118, 102, 82, 0.2)");
+        gradient.addColorStop(1, "rgba(118, 102, 82, 0)");
+        context.fillStyle = gradient;
+        context.fillRect(x, top, width * 2.5, length);
+      }
+      for (let i = 0; i < 7000; i += 1) {
+        const x = random() * s;
+        const y = random() * s;
+        const r = s * (0.002 + random() * 0.009);
+        const shade = random();
+        context.globalAlpha = 0.12 + random() * 0.26;
+        context.fillStyle =
+          shade < 0.36 ? "#5d6d4e" : shade < 0.72 ? "#e2dcc6" : "#8d9b78";
         context.beginPath();
         context.arc(x, y, r, 0, Math.PI * 2);
         context.fill();
       }
       context.globalAlpha = 1;
     },
-    { srgb: true, repeatX: 14, repeatY: 3 },
+    { srgb: true, repeatX: 12, repeatY: 4 },
   );
 
   const bumpMap = createCanvasTexture(
@@ -364,19 +422,28 @@ function makeMountainTextures(renderer: THREE.WebGLRenderer, size: number) {
       context.fillStyle = "#808080";
       context.fillRect(0, 0, s, s);
       const random = seededRandom(409);
-      for (let i = 0; i < 280; i += 1) {
-        const radius = s * (0.012 + random() * 0.07);
-        const shade = clampByte(88 + random() * 88);
-        context.globalAlpha = 0.18 + random() * 0.24;
+      for (let i = 0; i < 520; i += 1) {
+        const radius = s * (0.01 + random() * 0.06);
+        const shade = clampByte(86 + random() * 94);
+        context.globalAlpha = 0.16 + random() * 0.24;
+        context.fillStyle = `rgb(${shade}, ${shade}, ${shade})`;
+        context.beginPath();
+        context.arc(random() * s, random() * s, radius, 0, Math.PI * 2);
+        context.fill();
+      }
+      for (let i = 0; i < 3000; i += 1) {
+        const radius = s * (0.002 + random() * 0.008);
+        const shade = clampByte(random() > 0.5 ? 192 : 72);
+        context.globalAlpha = 0.14 + random() * 0.22;
         context.fillStyle = `rgb(${shade}, ${shade}, ${shade})`;
         context.beginPath();
         context.arc(random() * s, random() * s, radius, 0, Math.PI * 2);
         context.fill();
       }
       context.globalAlpha = 1;
-      addPixelGrain(context, s, seededRandom(419), 34);
+      addPixelGrain(context, s, seededRandom(419), 12);
     },
-    { srgb: false, repeatX: 14, repeatY: 3 },
+    { srgb: false, repeatX: 12, repeatY: 4 },
   );
 
   return { map, bumpMap };
@@ -388,24 +455,451 @@ function makeSeaTexture(renderer: THREE.WebGLRenderer, size: number) {
     size,
     (context, s) => {
       const gradient = context.createLinearGradient(0, 0, 0, s);
-      gradient.addColorStop(0, "#5aa7bd");
-      gradient.addColorStop(0.55, "#3f8ea9");
-      gradient.addColorStop(1, "#2f7b97");
+      gradient.addColorStop(0, "#4b8fa6");
+      gradient.addColorStop(0.42, "#34788f");
+      gradient.addColorStop(1, "#205a76");
       context.fillStyle = gradient;
       context.fillRect(0, 0, s, s);
       const random = seededRandom(431);
-      for (let i = 0; i < 220; i += 1) {
+      for (let i = 0; i < 120; i += 1) {
+        const y = random() * s;
+        const band = context.createLinearGradient(0, y - s * 0.02, 0, y + s * 0.02);
+        const dark = random() > 0.5;
+        band.addColorStop(0, "rgba(255, 255, 255, 0)");
+        band.addColorStop(
+          0.5,
+          dark ? "rgba(18, 58, 82, 0.14)" : "rgba(192, 226, 233, 0.1)",
+        );
+        band.addColorStop(1, "rgba(255, 255, 255, 0)");
+        context.fillStyle = band;
+        context.fillRect(0, y - s * 0.02, s, s * 0.04);
+      }
+      for (let i = 0; i < 700; i += 1) {
         const y = random() * s;
         const x = random() * s;
-        const width = s * (0.03 + random() * 0.2);
-        context.globalAlpha = 0.06 + random() * 0.22;
-        context.fillStyle = random() > 0.4 ? "#9ed7e2" : "#2a708c";
-        context.fillRect(x, y, width, 1 + random() * 2.2);
+        const width = s * (0.01 + random() * 0.1);
+        const height = s * (0.0015 + random() * 0.0035);
+        context.globalAlpha = 0.05 + random() * 0.13;
+        context.fillStyle = random() > 0.42 ? "#c5e2e7" : "#163f5a";
+        context.beginPath();
+        context.ellipse(x, y, width, height, 0, 0, Math.PI * 2);
+        context.fill();
       }
       context.globalAlpha = 1;
     },
-    { srgb: true, repeatX: 4, repeatY: 2 },
+    { srgb: true, repeatX: 3, repeatY: 2 },
   );
+}
+
+function makeLeafAtlasTexture(renderer: THREE.WebGLRenderer, size: number) {
+  const texture = createCanvasTexture(
+    renderer,
+    size,
+    (context, s) => {
+      context.clearRect(0, 0, s, s);
+      const cell = s / 2;
+      const cells = [
+        [0, 0, 3],
+        [1, 0, 11],
+        [0, 1, 23],
+        [1, 1, 37],
+      ] as const;
+
+      const drawLeaf = (
+        x: number,
+        y: number,
+        length: number,
+        width: number,
+        angle: number,
+        shade: number,
+      ) => {
+        const tipShade = clampByte(shade * 1.06);
+        const baseShade = clampByte(shade * 0.78);
+        context.save();
+        context.translate(x, y);
+        context.rotate(angle);
+        context.fillStyle = "rgba(28, 34, 24, 0.24)";
+        context.beginPath();
+        context.ellipse(
+          length * 0.03 + 1,
+          2.4,
+          length * 0.5,
+          width * 0.46,
+          0,
+          0,
+          Math.PI * 2,
+        );
+        context.fill();
+        const fill = context.createLinearGradient(-length * 0.5, 0, length * 0.5, 0);
+        fill.addColorStop(
+          0,
+          `rgb(${baseShade}, ${baseShade}, ${clampByte(baseShade * 0.9)})`,
+        );
+        fill.addColorStop(
+          0.55,
+          `rgb(${clampByte(shade)}, ${clampByte(shade)}, ${clampByte(shade * 0.9)})`,
+        );
+        fill.addColorStop(
+          1,
+          `rgb(${tipShade}, ${tipShade}, ${clampByte(tipShade * 0.9)})`,
+        );
+        context.fillStyle = fill;
+        context.beginPath();
+        context.moveTo(-length * 0.5, 0);
+        context.quadraticCurveTo(-length * 0.04, -width, length * 0.5, 0);
+        context.quadraticCurveTo(-length * 0.04, width, -length * 0.5, 0);
+        context.closePath();
+        context.fill();
+        context.strokeStyle = "rgba(45, 54, 38, 0.35)";
+        context.lineWidth = Math.max(0.7, length * 0.035);
+        context.beginPath();
+        context.moveTo(-length * 0.46, 0);
+        context.lineTo(length * 0.42, 0);
+        context.stroke();
+        context.restore();
+      };
+
+      for (const [col, row, seed] of cells) {
+        const random = seededRandom(seed * 97 + 13);
+        const originX = col * cell;
+        const originY = row * cell;
+        const centerX = cell * 0.5;
+        const centerY = cell * 0.5;
+        context.save();
+        context.beginPath();
+        context.rect(originX, originY, cell, cell);
+        context.clip();
+        context.translate(originX, originY);
+
+        for (let layer = 0; layer < 3; layer += 1) {
+          const leaves = 42;
+          for (let i = 0; i < leaves; i += 1) {
+            const angle = random() * Math.PI * 2;
+            const radial = Math.pow(random(), 0.56) * cell * 0.37;
+            const x = centerX + Math.cos(angle) * radial;
+            const y = centerY + Math.sin(angle) * radial * 0.94;
+            const length = cell * (0.072 + random() * 0.052);
+            const width = length * (0.42 + random() * 0.16);
+            const light =
+              0.8 +
+              layer * 0.075 -
+              ((y - centerY) / cell) * 0.22 -
+              ((x - centerX) / cell) * 0.12 +
+              (random() - 0.5) * 0.16;
+            const shade = clampByte(248 * Math.min(1, Math.max(0.5, light)));
+            drawLeaf(
+              x,
+              y,
+              length,
+              width,
+              angle + (random() - 0.5) * 1.2,
+              shade,
+            );
+          }
+        }
+        context.restore();
+      }
+    },
+    { srgb: true },
+  );
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  return texture;
+}
+
+function makeFlowerAtlasTexture(renderer: THREE.WebGLRenderer, size: number) {
+  const texture = createCanvasTexture(
+    renderer,
+    size,
+    (context, s) => {
+      context.clearRect(0, 0, s, s);
+      const cell = s / 2;
+      const cells = [
+        [0, 0, 51],
+        [1, 0, 67],
+        [0, 1, 83],
+        [1, 1, 97],
+      ] as const;
+
+      for (const [col, row, seed] of cells) {
+        const random = seededRandom(seed * 53 + 7);
+        context.save();
+        context.beginPath();
+        context.rect(col * cell, row * cell, cell, cell);
+        context.clip();
+        context.translate(col * cell, row * cell);
+        for (let i = 0; i < 9; i += 1) {
+          const angle = random() * Math.PI * 2;
+          const radial = Math.sqrt(random()) * cell * 0.32;
+          const cx = cell * 0.5 + Math.cos(angle) * radial;
+          const cy = cell * 0.5 + Math.sin(angle) * radial * 0.92;
+          const radius = cell * (0.058 + random() * 0.036);
+          const petals = 5;
+          const shade = clampByte(222 + random() * 30);
+          context.fillStyle = "rgba(32, 26, 24, 0.2)";
+          context.beginPath();
+          context.arc(cx + 2, cy + 3, radius * 1.02, 0, Math.PI * 2);
+          context.fill();
+          for (let p = 0; p < petals; p += 1) {
+            const petalAngle = (p / petals) * Math.PI * 2 + random() * 0.3;
+            const px = cx + Math.cos(petalAngle) * radius * 0.56;
+            const py = cy + Math.sin(petalAngle) * radius * 0.56;
+            const petalShade = clampByte(
+              shade - 16 + random() * 24 - (Math.sin(petalAngle) * 8),
+            );
+            context.fillStyle = `rgb(${petalShade}, ${clampByte(petalShade * 0.95)}, ${clampByte(petalShade * 0.92)})`;
+            context.beginPath();
+            context.ellipse(
+              px,
+              py,
+              radius * 0.68,
+              radius * 0.43,
+              petalAngle,
+              0,
+              Math.PI * 2,
+            );
+            context.fill();
+          }
+          context.fillStyle = `rgb(${clampByte(shade * 0.76)}, ${clampByte(shade * 0.66)}, ${clampByte(shade * 0.52)})`;
+          context.beginPath();
+          context.arc(cx, cy, radius * 0.24, 0, Math.PI * 2);
+          context.fill();
+        }
+        context.restore();
+      }
+    },
+    { srgb: true },
+  );
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  return texture;
+}
+
+function makePalmFrondTexture(renderer: THREE.WebGLRenderer, size: number) {
+  const texture = createCanvasTexture(
+    renderer,
+    size,
+    (context, s) => {
+      context.clearRect(0, 0, s, s);
+      const random = seededRandom(613);
+      const midY = s * 0.5;
+      const stations = 44;
+      const centerPoint = (t: number) =>
+        new THREE.Vector2(
+          s * (0.025 + 0.95 * t),
+          midY + Math.sin(t * Math.PI) * s * 0.012 - t * t * s * 0.035,
+        );
+
+      for (const dir of [-1, 1] as const) {
+        for (let i = 0; i < stations; i += 1) {
+          const t = 0.035 + (i / (stations - 1)) * 0.945;
+          const base = centerPoint(t);
+          const envelope = Math.pow(
+            Math.max(0.08, Math.sin(Math.PI * Math.min(1, t * 1.03 + 0.02))),
+            0.42,
+          );
+          const length = s * (0.035 + 0.44 * envelope) * (0.9 + random() * 0.18);
+          const sweep = s * (0.05 + 0.18 * envelope);
+          const tip = new THREE.Vector2(
+            base.x + sweep,
+            base.y + dir * length + s * 0.025 * envelope,
+          );
+          const dx = tip.x - base.x;
+          const dy = tip.y - base.y;
+          const norm = Math.max(0.001, Math.sqrt(dx * dx + dy * dy));
+          const px = -dy / norm;
+          const py = dx / norm;
+          const baseWidth = s * (0.009 + random() * 0.006) * (0.75 + envelope * 0.5);
+          const midX = base.x + dx * 0.46;
+          const midYl = base.y + dy * 0.46;
+          const midW = baseWidth * 0.78;
+          const shade = clampByte(
+            (dir < 0 ? 218 : 188) + random() * 26 - t * 14,
+          );
+
+          context.fillStyle = "rgba(32, 40, 28, 0.24)";
+          context.beginPath();
+          context.moveTo(base.x - px * baseWidth + 2, base.y - py * baseWidth + 3);
+          context.quadraticCurveTo(
+            midX - px * midW + 2,
+            midYl - py * midW + 3,
+            tip.x + 2,
+            tip.y + 3,
+          );
+          context.quadraticCurveTo(
+            midX + px * midW + 2,
+            midYl + py * midW + 3,
+            base.x + px * baseWidth + 2,
+            base.y + py * baseWidth + 3,
+          );
+          context.closePath();
+          context.fill();
+
+          const fill = context.createLinearGradient(
+            base.x,
+            base.y,
+            tip.x,
+            tip.y,
+          );
+          fill.addColorStop(
+            0,
+            `rgb(${clampByte(shade * 0.8)}, ${clampByte(shade * 0.84)}, ${clampByte(shade * 0.74)})`,
+          );
+          fill.addColorStop(
+            0.55,
+            `rgb(${clampByte(shade)}, ${clampByte(shade)}, ${clampByte(shade * 0.9)})`,
+          );
+          fill.addColorStop(
+            1,
+            `rgb(${clampByte(shade * 1.04)}, ${clampByte(shade * 1.04)}, ${clampByte(shade * 0.92)})`,
+          );
+          context.fillStyle = fill;
+          context.beginPath();
+          context.moveTo(base.x - px * baseWidth, base.y - py * baseWidth);
+          context.quadraticCurveTo(
+            midX - px * midW,
+            midYl - py * midW,
+            tip.x,
+            tip.y,
+          );
+          context.quadraticCurveTo(
+            midX + px * midW,
+            midYl + py * midW,
+            base.x + px * baseWidth,
+            base.y + py * baseWidth,
+          );
+          context.closePath();
+          context.fill();
+        }
+      }
+
+      const rachisStart = centerPoint(0.015);
+      const rachisEnd = centerPoint(0.99);
+      const rachisGradient = context.createLinearGradient(
+        rachisStart.x,
+        rachisStart.y,
+        rachisEnd.x,
+        rachisEnd.y,
+      );
+      rachisGradient.addColorStop(0, "rgb(172, 176, 142)");
+      rachisGradient.addColorStop(1, "rgb(116, 128, 96)");
+      context.strokeStyle = rachisGradient;
+      context.lineCap = "round";
+      context.lineWidth = s * 0.024;
+      context.beginPath();
+      context.moveTo(rachisStart.x, rachisStart.y);
+      context.quadraticCurveTo(
+        s * 0.5,
+        midY - s * 0.055,
+        rachisEnd.x,
+        rachisEnd.y,
+      );
+      context.stroke();
+    },
+    { srgb: true },
+  );
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  return texture;
+}
+
+function makeCloudTexture(
+  renderer: THREE.WebGLRenderer,
+  seed: number,
+): THREE.CanvasTexture {
+  const width = 512;
+  const height = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("No se pudo crear la textura de nube");
+  const image = context.createImageData(width, height);
+  const data = image.data;
+  const hash = (x: number, y: number) => {
+    const n =
+      Math.sin(x * 127.1 + y * 311.7 + seed * 74.233 + 19.19) * 43758.5453;
+    return n - Math.floor(n);
+  };
+  const valueNoise = (x: number, y: number) => {
+    const ix = Math.floor(x);
+    const iy = Math.floor(y);
+    const fx = x - ix;
+    const fy = y - iy;
+    const sx = fx * fx * (3 - 2 * fx);
+    const sy = fy * fy * (3 - 2 * fy);
+    const a = hash(ix, iy);
+    const b = hash(ix + 1, iy);
+    const c = hash(ix, iy + 1);
+    const d = hash(ix + 1, iy + 1);
+    return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
+  };
+  const fbm = (x: number, y: number) => {
+    let sum = 0;
+    let amplitude = 0.52;
+    let frequency = 1;
+    let norm = 0;
+    for (let octave = 0; octave < 5; octave += 1) {
+      sum += valueNoise(x * frequency, y * frequency) * amplitude;
+      norm += amplitude;
+      frequency *= 2.03;
+      amplitude *= 0.5;
+    }
+    return sum / norm;
+  };
+  const smooth = (edge0: number, edge1: number, value: number) => {
+    const t = clamp01((value - edge0) / (edge1 - edge0));
+    return t * t * (3 - 2 * t);
+  };
+  const seedOffset = seed * 0.317 + 2.1;
+
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const u = (x / (width - 1)) * 2 - 1;
+      const v = (y / (height - 1)) * 2 - 1;
+      const warpX =
+        (fbm(u * 1.35 + seedOffset, v * 1.6 + seedOffset * 0.6) - 0.5) * 0.38;
+      const warpY =
+        (fbm(u * 1.5 - seedOffset * 0.4, v * 1.4 + seedOffset) - 0.5) * 0.24;
+      const wu = u + warpX;
+      const wv = v + warpY;
+      const centerY = -0.04;
+      const verticalRadius = wv < centerY ? 0.88 : 0.58;
+      const qx = wu / 0.86;
+      const qy = (wv - centerY) / verticalRadius;
+      const radius = Math.sqrt(qx * qx + qy * qy);
+      const envelope = smooth(1.08, 0.2, radius);
+      const billow =
+        fbm(wu * 2.7 + seedOffset * 1.2, wv * 3.2 - seedOffset) * 0.68 +
+        fbm(wu * 6.4 + seedOffset, wv * 7.2 + seedOffset * 0.8) * 0.32;
+      const density = envelope * 1.24 + (billow - 0.53) * 0.78 - 0.06;
+      let alpha = smooth(0.02, 0.54, density);
+      const border =
+        smooth(1.0, 0.8, Math.abs(u)) * smooth(1.0, 0.8, Math.abs(v));
+      alpha = clamp01(alpha * 0.94 * border);
+      const lit = clamp01(
+        0.53 +
+          0.36 * (0.2 - wv) +
+          (billow - 0.5) * 0.28 -
+          (1 - envelope) * 0.05,
+      );
+      const r = Math.round(166 + 86 * lit);
+      const g = Math.round(178 + 72 * lit);
+      const b = Math.round(192 + 54 * lit);
+      const index = (y * width + x) * 4;
+      data[index] = r;
+      data[index + 1] = g;
+      data[index + 2] = b;
+      data[index + 3] = Math.round(alpha * 255);
+    }
+  }
+  context.putImageData(image, 0, 0);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  return texture;
 }
 
 function makeGrassTextures(renderer: THREE.WebGLRenderer, size: number) {
@@ -416,10 +910,10 @@ function makeGrassTextures(renderer: THREE.WebGLRenderer, size: number) {
     renderer,
     size,
     (context, s) => {
-      context.fillStyle = "#84a15b";
+      context.fillStyle = "#788d58";
       context.fillRect(0, 0, s, s);
       const random = seededRandom(59);
-      const tones = ["#789650", "#93ad68", "#6d8a48", "#a1b876", "#809b56", "#98b16c"];
+      const tones = ["#6b8150", "#849868", "#607547", "#91a272", "#728754", "#86996b"];
 
       for (let i = 0; i < 180; i += 1) {
         const radius = s * (0.03 + random() * 0.11);
@@ -1053,7 +1547,7 @@ export function createVillaScene(
   options: VillaSceneOptions = {},
 ): VillaSceneHandle {
   const isCompact = window.innerWidth < 768;
-  const textureSize = isCompact ? 256 : 512;
+  const textureSize = isCompact ? 512 : 1024;
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -1062,18 +1556,18 @@ export function createVillaScene(
     powerPreference: "high-performance",
   });
   renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio || 1, isCompact ? 1.75 : 2),
+    Math.min(window.devicePixelRatio || 1, isCompact ? 2 : 2.5),
   );
   renderer.setClearColor(0x000000, 0);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.02;
+  renderer.toneMappingExposure = 1.0;
   renderer.localClippingEnabled = true;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0xd2e4e2, 46, 175);
+  scene.fog = new THREE.Fog(0xd3e0e2, 58, 235);
 
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 240);
   const cameraPosition = new THREE.Vector3();
@@ -1101,14 +1595,17 @@ export function createVillaScene(
   const roofTextures = makeRoofTileTextures(renderer, textureSize);
   const stoneTextures = makeStoneTextures(
     renderer,
-    Math.min(textureSize, 256),
+    Math.min(textureSize, 512),
   );
-  const porchTextures = makePorchTileTextures(renderer, 256);
-  const glassTexture = makeGlassTexture(renderer, 256);
-  const leafBump = makeLeafBumpTexture(renderer, 256);
-  const barkBump = makeBarkBumpTexture(renderer, 256);
-  const mountainTextures = makeMountainTextures(renderer, 256);
-  const seaTexture = makeSeaTexture(renderer, 256);
+  const porchTextures = makePorchTileTextures(renderer, 512);
+  const glassTexture = makeGlassTexture(renderer, 512);
+  const leafBump = makeLeafBumpTexture(renderer, 512);
+  const barkBump = makeBarkBumpTexture(renderer, 512);
+  const mountainTextures = makeMountainTextures(renderer, Math.min(textureSize, 512));
+  const seaTexture = makeSeaTexture(renderer, Math.min(textureSize, 512));
+  const leafAtlas = makeLeafAtlasTexture(renderer, textureSize);
+  const flowerAtlas = makeFlowerAtlasTexture(renderer, Math.min(textureSize, 512));
+  const palmFrondTexture = makePalmFrondTexture(renderer, textureSize);
 
   const paintPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0.25);
 
@@ -1213,38 +1710,89 @@ export function createVillaScene(
     bumpScale: 0.03,
   });
   const palmLeafMat = standard({
-    color: 0x4f7f3f,
+    map: palmFrondTexture,
+    color: 0x526f45,
     roughness: 0.9,
     bumpMap: leafBump,
-    bumpScale: 0.02,
+    bumpScale: 0.015,
+    alphaTest: 0.3,
     side: THREE.DoubleSide,
   });
+  palmLeafMat.alphaToCoverage = true;
   const leafMats = [
     standard({
-      color: 0x4f7a43,
-      roughness: 0.95,
+      map: leafAtlas,
+      color: 0x607c52,
+      roughness: 0.92,
       bumpMap: leafBump,
-      bumpScale: 0.03,
+      bumpScale: 0.02,
+      alphaTest: 0.32,
+      side: THREE.DoubleSide,
     }),
     standard({
-      color: 0x6d9855,
-      roughness: 0.95,
+      map: leafAtlas,
+      color: 0x7a9362,
+      roughness: 0.92,
       bumpMap: leafBump,
-      bumpScale: 0.03,
+      bumpScale: 0.02,
+      alphaTest: 0.32,
+      side: THREE.DoubleSide,
     }),
     standard({
-      color: 0x3f6a3c,
-      roughness: 0.95,
+      map: leafAtlas,
+      color: 0x4f6947,
+      roughness: 0.92,
       bumpMap: leafBump,
-      bumpScale: 0.03,
+      bumpScale: 0.02,
+      alphaTest: 0.32,
+      side: THREE.DoubleSide,
     }),
   ];
-  const cypressMat = standard({
-    color: 0x3f6a3d,
-    roughness: 0.95,
-    bumpMap: leafBump,
-    bumpScale: 0.03,
+  leafMats.forEach((material) => {
+    material.alphaToCoverage = true;
   });
+  const oliveMats = [
+    standard({
+      map: leafAtlas,
+      color: 0x7c8c73,
+      roughness: 0.92,
+      bumpMap: leafBump,
+      bumpScale: 0.02,
+      alphaTest: 0.32,
+      side: THREE.DoubleSide,
+    }),
+    standard({
+      map: leafAtlas,
+      color: 0x93a086,
+      roughness: 0.92,
+      bumpMap: leafBump,
+      bumpScale: 0.02,
+      alphaTest: 0.32,
+      side: THREE.DoubleSide,
+    }),
+    standard({
+      map: leafAtlas,
+      color: 0x687a61,
+      roughness: 0.92,
+      bumpMap: leafBump,
+      bumpScale: 0.02,
+      alphaTest: 0.32,
+      side: THREE.DoubleSide,
+    }),
+  ];
+  oliveMats.forEach((material) => {
+    material.alphaToCoverage = true;
+  });
+  const cypressMat = standard({
+    map: leafAtlas,
+    color: 0x425c3d,
+    roughness: 0.93,
+    bumpMap: leafBump,
+    bumpScale: 0.02,
+    alphaTest: 0.32,
+    side: THREE.DoubleSide,
+  });
+  cypressMat.alphaToCoverage = true;
   const potMat = standard({
     color: 0xb9653f,
     roughness: 0.9,
@@ -1288,17 +1836,17 @@ export function createVillaScene(
   ladderMat.depthWrite = true;
 
   const dryLeafColors = [
-    new THREE.Color(0x8f936d),
-    new THREE.Color(0x9a9f78),
-    new THREE.Color(0x848963),
+    new THREE.Color(0x99957b),
+    new THREE.Color(0xa6a087),
+    new THREE.Color(0x8e8a72),
   ];
   const freshLeafColors = [
-    new THREE.Color(0x4f7a43),
-    new THREE.Color(0x6d9855),
-    new THREE.Color(0x3f6a3c),
+    new THREE.Color(0x607c52),
+    new THREE.Color(0x7a9362),
+    new THREE.Color(0x4f6947),
   ];
-  const dryPalmColor = new THREE.Color(0x8e906c);
-  const freshPalmColor = new THREE.Color(0x4f7f3f);
+  const dryPalmColor = new THREE.Color(0x939073);
+  const freshPalmColor = new THREE.Color(0x526f45);
   const rawAgedColor = new THREE.Color(0xcfc4b1);
   const rawCleanColor = new THREE.Color(0xffffff);
   const roofOldColor = new THREE.Color(0x8f7964);
@@ -2064,10 +2612,10 @@ export function createVillaScene(
   /* ------------------------------ Jardín ----------------------------- */
 
   const blobGeometries = [
-    makeBlobGeometry(1, 1),
-    makeBlobGeometry(2, 1),
-    makeBlobGeometry(3, 1),
-    makeBlobGeometry(4, 1),
+    makeBlobGeometry(1, 2),
+    makeBlobGeometry(2, 2),
+    makeBlobGeometry(3, 2),
+    makeBlobGeometry(4, 2),
   ];
   const plants: PlantEntry[] = [];
   const palms: PalmEntry[] = [];
@@ -2085,14 +2633,135 @@ export function createVillaScene(
     plants.push({ group, scale, start, min });
   };
 
-  const buildMergedFoliage = (
-    partsByMaterial: Part[][],
+  type CardBucket = {
+    positions: number[];
+    uvs: number[];
+    normals: number[];
+  };
+
+  const makeCardBuckets = (count = 3): CardBucket[] =>
+    Array.from({ length: count }, () => ({
+      positions: [],
+      uvs: [],
+      normals: [],
+    }));
+
+  const cardUp = new THREE.Vector3(0, 1, 0);
+
+  const randomDirection = (random: () => number) => {
+    const z = random() * 2 - 1;
+    const angle = random() * Math.PI * 2;
+    const radius = Math.sqrt(Math.max(0, 1 - z * z));
+    return new THREE.Vector3(
+      radius * Math.cos(angle),
+      z,
+      radius * Math.sin(angle),
+    );
+  };
+
+  const pushCard = (
+    bucket: CardBucket,
+    center: THREE.Vector3,
+    outward: THREE.Vector3,
+    width: number,
+    height: number,
+    atlasIndex: number,
+    random: () => number,
+  ) => {
+    const normal = outward.clone().normalize();
+    normal.x += (random() - 0.5) * 0.4;
+    normal.y += (random() - 0.5) * 0.28;
+    normal.z += (random() - 0.5) * 0.4;
+    normal.normalize();
+
+    const tangent = new THREE.Vector3().crossVectors(cardUp, normal);
+    if (tangent.lengthSq() < 0.001) tangent.set(1, 0, 0);
+    tangent.normalize();
+    const bitangent = new THREE.Vector3().crossVectors(normal, tangent);
+    const roll = random() * Math.PI * 2;
+    const cos = Math.cos(roll);
+    const sin = Math.sin(roll);
+    const u = tangent
+      .clone()
+      .multiplyScalar(cos)
+      .addScaledVector(bitangent, sin);
+    const v = tangent
+      .clone()
+      .multiplyScalar(-sin)
+      .addScaledVector(bitangent, cos);
+    const halfWidth = width * (0.46 + random() * 0.08);
+    const halfHeight = height * (0.46 + random() * 0.08);
+
+    const cornerA = center
+      .clone()
+      .addScaledVector(u, -halfWidth)
+      .addScaledVector(v, -halfHeight);
+    const cornerB = center
+      .clone()
+      .addScaledVector(u, halfWidth)
+      .addScaledVector(v, -halfHeight);
+    const cornerC = center
+      .clone()
+      .addScaledVector(u, halfWidth)
+      .addScaledVector(v, halfHeight);
+    const cornerD = center
+      .clone()
+      .addScaledVector(u, -halfWidth)
+      .addScaledVector(v, halfHeight);
+
+    const col = atlasIndex % 2;
+    const row = Math.floor(atlasIndex / 2) % 2;
+    const pad = 0.008;
+    const u0 = col * 0.5 + pad;
+    const u1 = (col + 1) * 0.5 - pad;
+    const v0 = row * 0.5 + pad;
+    const v1 = (row + 1) * 0.5 - pad;
+
+    const shadeNormal = outward.clone().normalize();
+    shadeNormal.y += 0.3;
+    shadeNormal.z += 0.06;
+    shadeNormal.normalize();
+
+    const pushVertex = (
+      point: THREE.Vector3,
+      textureU: number,
+      textureV: number,
+    ) => {
+      bucket.positions.push(point.x, point.y, point.z);
+      bucket.uvs.push(textureU, textureV);
+      bucket.normals.push(shadeNormal.x, shadeNormal.y, shadeNormal.z);
+    };
+
+    pushVertex(cornerA, u0, v0);
+    pushVertex(cornerB, u1, v0);
+    pushVertex(cornerC, u1, v1);
+    pushVertex(cornerA, u0, v0);
+    pushVertex(cornerC, u1, v1);
+    pushVertex(cornerD, u0, v1);
+  };
+
+  const buildCardFoliage = (
+    buckets: CardBucket[],
     materials: THREE.Material[],
   ) => {
     const meshes: THREE.Mesh[] = [];
-    partsByMaterial.forEach((parts, index) => {
-      if (parts.length === 0) return;
-      const mesh = new THREE.Mesh(mergeParts(parts), materials[index]);
+    buckets.forEach((bucket, index) => {
+      if (bucket.positions.length === 0) return;
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute(
+        "position",
+        new THREE.Float32BufferAttribute(bucket.positions, 3),
+      );
+      geometry.setAttribute(
+        "normal",
+        new THREE.Float32BufferAttribute(bucket.normals, 3),
+      );
+      geometry.setAttribute(
+        "uv",
+        new THREE.Float32BufferAttribute(bucket.uvs, 2),
+      );
+      geometry.computeBoundingSphere();
+      const mesh = new THREE.Mesh(geometry, materials[index]);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
       meshes.push(mesh);
@@ -2103,34 +2772,35 @@ export function createVillaScene(
   const makeBush = (seed: number, size: number) => {
     const random = seededRandom(seed);
     const group = new THREE.Group();
-    const buckets: Part[][] = [[], [], []];
-    const clumps = 16;
+    const buckets = makeCardBuckets();
+    const cards = isCompact ? 48 : 62;
 
-    for (let i = 0; i < clumps; i += 1) {
-      const angle = (i / clumps) * Math.PI * 2 + random() * 0.8;
-      const radialFactor = i < 4 ? 0.25 + random() * 0.25 : random() * 0.75;
-      const radial = size * radialFactor;
-      const cx = Math.cos(angle) * radial;
-      const cz = Math.sin(angle) * radial;
-      const dome = Math.sqrt(Math.max(0.05, 1 - radialFactor * radialFactor * 0.9));
-      const cy = size * (0.26 + 0.85 * dome) + (random() - 0.5) * size * 0.12;
-      const radius = size * (0.28 + random() * 0.2) * (1 - radialFactor * 0.18);
-      const blob = blobGeometries[(i + seed) % blobGeometries.length];
-      const matrix = makeMatrix(
-        cx,
-        cy,
-        cz,
-        random() * 0.6 - 0.3,
-        random() * Math.PI * 2,
-        random() * 0.6 - 0.3,
-        radius * (0.95 + random() * 0.3),
-        radius * (0.78 + random() * 0.22),
-        radius * (0.95 + random() * 0.3),
+    for (let i = 0; i < cards; i += 1) {
+      const dir = randomDirection(random);
+      const fill = 0.58 + 0.42 * Math.pow(random(), 0.45);
+      const x = dir.x * size * 0.9 * fill;
+      const z = dir.z * size * 0.9 * fill;
+      let y = size * 0.46 + dir.y * size * 0.43 * fill;
+      if (y < size * 0.07) y = size * (0.07 + random() * 0.14);
+      const outward = new THREE.Vector3(
+        dir.x,
+        dir.y * 0.7 + 0.4,
+        dir.z,
+      ).normalize();
+      const width = size * (0.34 + random() * 0.14);
+      const height = width * (0.88 + random() * 0.22);
+      pushCard(
+        buckets[i % 3],
+        new THREE.Vector3(x, y, z),
+        outward,
+        width,
+        height,
+        Math.floor(random() * 4),
+        random,
       );
-      buckets[i % 3].push({ geometry: blob, matrix });
     }
 
-    buildMergedFoliage(buckets, leafMats).forEach((mesh) => group.add(mesh));
+    buildCardFoliage(buckets, leafMats).forEach((mesh) => group.add(mesh));
     return group;
   };
 
@@ -2147,7 +2817,6 @@ export function createVillaScene(
     );
     limbPart(trunkParts, basePoint, forkPoint, 0.19 * size, 0.115 * size, 8);
 
-    const branchTips: THREE.Vector3[] = [];
     const branchCount = 4;
     for (let i = 0; i < branchCount; i += 1) {
       const angle = (i / branchCount) * Math.PI * 2 + random() * 0.5 + seed;
@@ -2165,7 +2834,6 @@ export function createVillaScene(
       );
       limbPart(trunkParts, forkPoint, mid, 0.1 * size, 0.065 * size, 7);
       limbPart(trunkParts, mid, tip, 0.065 * size, 0.03 * size, 6);
-      branchTips.push(tip);
       const twigAngle = angle + (random() - 0.5) * 1.1;
       const twigTip = new THREE.Vector3(
         mid.x + Math.cos(twigAngle) * spread * 0.45,
@@ -2173,7 +2841,6 @@ export function createVillaScene(
         mid.z + Math.sin(twigAngle) * spread * 0.45,
       );
       limbPart(trunkParts, mid, twigTip, 0.05 * size, 0.022 * size, 5);
-      branchTips.push(twigTip);
     }
 
     const trunk = new THREE.Mesh(mergeParts(trunkParts), trunkMat);
@@ -2181,82 +2848,40 @@ export function createVillaScene(
     trunk.receiveShadow = true;
     group.add(trunk);
 
-    const buckets: Part[][] = [[], [], []];
+    const buckets = makeCardBuckets();
     const canopyCenter = new THREE.Vector3(
       0,
       trunkHeight + 0.62 * size,
       0,
     );
-    const clumpCount = 17;
-    for (let i = 0; i < clumpCount; i += 1) {
-      const blob = blobGeometries[(i * 3 + seed) % blobGeometries.length];
-      let position: THREE.Vector3;
-      if (i < branchTips.length) {
-        position = new THREE.Vector3()
-          .copy(branchTips[i])
-          .add(
-            new THREE.Vector3(
-              (random() - 0.5) * size * 0.3,
-              0.2 * size + random() * size * 0.24,
-              (random() - 0.5) * size * 0.3,
-            ),
-          );
-      } else {
-        const theta = random() * Math.PI * 2;
-        const phi = random() * Math.PI;
-        const radius = size * (0.25 + random() * 0.42);
-        position = new THREE.Vector3(
-          canopyCenter.x + Math.cos(theta) * Math.sin(phi) * radius * 1.15,
-          canopyCenter.y + Math.cos(phi) * radius * 0.65,
-          canopyCenter.z + Math.sin(theta) * Math.sin(phi) * radius * 0.95,
-        );
-      }
-      const clumpRadius = size * (0.26 + random() * 0.15);
-      const matrix = makeMatrix(
-        position.x,
-        position.y,
-        position.z,
-        random() * 0.5 - 0.25,
-        random() * Math.PI * 2,
-        random() * 0.5 - 0.25,
-        clumpRadius * (0.95 + random() * 0.25),
-        clumpRadius * (0.72 + random() * 0.22),
-        clumpRadius * (0.95 + random() * 0.25),
+    const cards = isCompact ? 56 : 74;
+    for (let i = 0; i < cards; i += 1) {
+      const dir = randomDirection(random);
+      const fill = 0.52 + 0.48 * Math.pow(random(), 0.45);
+      const position = new THREE.Vector3(
+        canopyCenter.x + dir.x * size * 0.9 * fill,
+        canopyCenter.y + dir.y * size * 0.52 * fill,
+        canopyCenter.z + dir.z * size * 0.86 * fill,
       );
-      buckets[(i + seed) % 3].push({ geometry: blob, matrix });
+      const outward = new THREE.Vector3(
+        dir.x,
+        dir.y * 0.8 + 0.35,
+        dir.z,
+      ).normalize();
+      const width = size * (0.4 + random() * 0.16);
+      const height = width * (0.85 + random() * 0.22);
+      pushCard(
+        buckets[i % 3],
+        position,
+        outward,
+        width,
+        height,
+        Math.floor(random() * 4),
+        random,
+      );
     }
-    buildMergedFoliage(buckets, leafMats).forEach((mesh) => group.add(mesh));
+    buildCardFoliage(buckets, oliveMats).forEach((mesh) => group.add(mesh));
     return group;
-  };
-
-  const pushQuad = (
-    positions: number[],
-    uvs: number[],
-    a: THREE.Vector3,
-    b: THREE.Vector3,
-    c: THREE.Vector3,
-    d: THREE.Vector3,
-    uvA: [number, number],
-    uvB: [number, number],
-    uvC: [number, number],
-    uvD: [number, number],
-  ) => {
-    positions.push(
-      a.x, a.y, a.z,
-      b.x, b.y, b.z,
-      c.x, c.y, c.z,
-      a.x, a.y, a.z,
-      c.x, c.y, c.z,
-      d.x, d.y, d.z,
-    );
-    uvs.push(
-      uvA[0], uvA[1],
-      uvB[0], uvB[1],
-      uvC[0], uvC[1],
-      uvA[0], uvA[1],
-      uvC[0], uvC[1],
-      uvD[0], uvD[1],
-    );
   };
 
   const makePalmFronds = (seed: number) => {
@@ -2272,15 +2897,21 @@ export function createVillaScene(
         (f / frondCount) * Math.PI * 2 +
         (upper ? 0.34 : 0) +
         (random() - 0.5) * 0.28;
-      const radial = new THREE.Vector3(Math.cos(azimuth), 0, Math.sin(azimuth));
-      const side = new THREE.Vector3(-Math.sin(azimuth), 0, Math.cos(azimuth));
-      const length = upper ? 1.8 + random() * 0.3 : 2.15 + random() * 0.4;
-      const rise = upper ? 1.05 + random() * 0.3 : 0.35 + random() * 0.32;
-      const droop = upper ? 1.25 + random() * 0.3 : 0.95 + random() * 0.4;
+      const radial = new THREE.Vector3(
+        Math.cos(azimuth),
+        0,
+        Math.sin(azimuth),
+      );
+      const length = upper ? 1.9 + random() * 0.3 : 2.2 + random() * 0.35;
+      const rise = upper ? 1.15 + random() * 0.3 : 0.38 + random() * 0.3;
+      const droop = upper ? 1.3 + random() * 0.3 : 1.0 + random() * 0.4;
+      const roll =
+        (f % 2 === 0 ? 1 : -1) * (0.4 + random() * 0.2);
+      const halfWidth = length * 0.25;
 
       const sample = (t: number) =>
         new THREE.Vector3()
-          .addScaledVector(radial, 0.1 + length * t)
+          .addScaledVector(radial, 0.08 + length * t)
           .addScaledVector(up, rise * t - droop * t * t);
 
       const sampleTangent = (t: number) =>
@@ -2289,94 +2920,41 @@ export function createVillaScene(
           .addScaledVector(up, rise - 2 * droop * t)
           .normalize();
 
-      const ribbonSteps = 12;
-      for (let i = 0; i < ribbonSteps; i += 1) {
-        const t0 = i / ribbonSteps;
-        const t1 = (i + 1) / ribbonSteps;
+      const widthAt = (t: number) => {
+        const tangent = sampleTangent(t);
+        const horizontalSide = new THREE.Vector3()
+          .crossVectors(up, tangent)
+          .normalize();
+        const planeNormal = new THREE.Vector3()
+          .crossVectors(tangent, horizontalSide)
+          .normalize();
+        return horizontalSide
+          .multiplyScalar(Math.cos(roll))
+          .addScaledVector(planeNormal, Math.sin(roll))
+          .multiplyScalar(halfWidth);
+      };
+
+      const steps = 10;
+      for (let i = 0; i < steps; i += 1) {
+        const t0 = i / steps;
+        const t1 = (i + 1) / steps;
         const p0 = sample(t0);
         const p1 = sample(t1);
-        const w0 = 0.04 * (1 - 0.65 * t0);
-        const w1 = 0.04 * (1 - 0.65 * t1);
-        const p0l = p0.clone().addScaledVector(side, -w0);
-        const p0r = p0.clone().addScaledVector(side, w0);
-        const p1l = p1.clone().addScaledVector(side, -w1);
-        const p1r = p1.clone().addScaledVector(side, w1);
-        pushQuad(
-          positions,
-          uvs,
-          p0l,
-          p0r,
-          p1r,
-          p1l,
-          [0, t0],
-          [1, t0],
-          [1, t1],
-          [0, t1],
+        const w0 = widthAt(t0);
+        const w1 = widthAt(t1);
+        const a = p0.clone().sub(w0);
+        const b = p0.clone().add(w0);
+        const c = p1.clone().add(w1);
+        const d = p1.clone().sub(w1);
+        positions.push(
+          a.x, a.y, a.z,
+          b.x, b.y, b.z,
+          c.x, c.y, c.z,
+          a.x, a.y, a.z,
+          c.x, c.y, c.z,
+          d.x, d.y, d.z,
         );
-      }
-
-      const leafletStations = 14;
-      for (let i = 0; i < leafletStations; i += 1) {
-        const t = 0.14 + (i / (leafletStations - 1)) * 0.84;
-        const p = sample(t);
-        const tangent = sampleTangent(t);
-        const normal = new THREE.Vector3()
-          .crossVectors(side, tangent)
-          .normalize();
-        const profile = 0.55 + 0.55 * Math.sin(Math.PI * t);
-        for (const dir of [-1, 1] as const) {
-          const leafletDir = new THREE.Vector3()
-            .addScaledVector(side, dir * 0.95)
-            .addScaledVector(tangent, 0.34)
-            .addScaledVector(up, -0.2 - 0.25 * t)
-            .normalize();
-          const leafletLength = (upper ? 0.5 : 0.6) * profile;
-          const halfWidth = (upper ? 0.045 : 0.055) * (0.65 + 0.55 * Math.sin(Math.PI * t));
-          const widthVector = new THREE.Vector3()
-            .crossVectors(normal, leafletDir)
-            .normalize();
-          const baseCenter = p.clone().addScaledVector(side, dir * 0.025);
-          const midCenter = baseCenter
-            .clone()
-            .addScaledVector(leafletDir, leafletLength * 0.52)
-            .addScaledVector(up, -0.035 * leafletLength);
-          const tipCenter = baseCenter
-            .clone()
-            .addScaledVector(leafletDir, leafletLength)
-            .addScaledVector(up, -0.11 * leafletLength);
-
-          const b0 = baseCenter.clone().addScaledVector(widthVector, -0.016);
-          const b1 = baseCenter.clone().addScaledVector(widthVector, 0.016);
-          const m0 = midCenter.clone().addScaledVector(widthVector, -halfWidth);
-          const m1 = midCenter.clone().addScaledVector(widthVector, halfWidth);
-          const t0v = tipCenter.clone().addScaledVector(widthVector, -0.006);
-          const t1v = tipCenter.clone().addScaledVector(widthVector, 0.006);
-
-          pushQuad(
-            positions,
-            uvs,
-            b0,
-            b1,
-            m1,
-            m0,
-            [0, 0],
-            [1, 0],
-            [1, 0.5],
-            [0, 0.5],
-          );
-          pushQuad(
-            positions,
-            uvs,
-            m0,
-            m1,
-            t1v,
-            t0v,
-            [0, 0.5],
-            [1, 0.5],
-            [1, 1],
-            [0, 1],
-          );
-        }
+        uvs.push(t0, 0, t0, 1, t1, 1, t0, 0, t1, 1, t1, 0);
       }
     }
 
@@ -2387,6 +2965,7 @@ export function createVillaScene(
     );
     geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
     geometry.computeVertexNormals();
+    geometry.computeBoundingSphere();
     return geometry;
   };
 
@@ -2472,87 +3051,110 @@ export function createVillaScene(
     group.add(soil);
 
     const random = seededRandom(seed);
-    const buckets: Part[][] = [[], [], []];
-    const clumps = 12;
-    for (let i = 0; i < clumps; i += 1) {
-      const blob = blobGeometries[(i + seed) % blobGeometries.length];
-      const angle = (i / clumps) * Math.PI * 2 + random() * 0.5;
-      const radial = i < 3 ? 0.04 : 0.08 + random() * 0.11;
-      const radius = 0.11 + random() * 0.09;
-      const cy = 0.68 + random() * 0.28 - radial * 0.25;
-      const matrix = makeMatrix(
-        Math.cos(angle) * radial,
-        cy,
-        Math.sin(angle) * radial,
-        random() * 0.5 - 0.25,
-        random() * Math.PI * 2,
-        random() * 0.5 - 0.25,
-        radius * (0.95 + random() * 0.3),
-        radius * (0.8 + random() * 0.25),
-        radius * (0.95 + random() * 0.3),
+    const buckets = makeCardBuckets();
+    const cards = isCompact ? 26 : 36;
+    const foliageCenter = new THREE.Vector3(0, 0.78, 0);
+    for (let i = 0; i < cards; i += 1) {
+      const dir = randomDirection(random);
+      const fill = 0.56 + 0.44 * Math.pow(random(), 0.4);
+      const position = new THREE.Vector3(
+        foliageCenter.x + dir.x * 0.26 * fill,
+        foliageCenter.y + dir.y * 0.25 * fill,
+        foliageCenter.z + dir.z * 0.26 * fill,
       );
-      buckets[i % 3].push({ geometry: blob, matrix });
+      if (position.y < 0.52) position.y = 0.52 + random() * 0.08;
+      const outward = new THREE.Vector3(
+        dir.x,
+        dir.y * 0.7 + 0.4,
+        dir.z,
+      ).normalize();
+      const width = 0.23 + random() * 0.09;
+      const height = width * (0.85 + random() * 0.22);
+      pushCard(
+        buckets[i % 3],
+        position,
+        outward,
+        width,
+        height,
+        Math.floor(random() * 4),
+        random,
+      );
     }
-    buildMergedFoliage(buckets, leafMats).forEach((mesh) => group.add(mesh));
+    buildCardFoliage(buckets, leafMats).forEach((mesh) => group.add(mesh));
     return group;
   };
 
   const makeCypress = (seed: number, height: number) => {
     const random = seededRandom(seed);
-    const parts: Part[] = [];
-    const layers = 16;
-    for (let layer = 0; layer < layers; layer += 1) {
-      const t = layer / (layers - 1);
-      const layerY = height * (0.1 + 0.86 * t);
-      const maxRadius = 0.62 * Math.pow(1 - t, 0.68) + 0.08;
-      const count = t < 0.22 ? 3 : t < 0.7 ? 2 : 1;
-      for (let i = 0; i < count; i += 1) {
-        const angle = random() * Math.PI * 2;
-        const clumpRadius = 0.2 + maxRadius * (0.3 + random() * 0.15) * (1 - t * 0.25);
-        const offset = Math.max(0, maxRadius - clumpRadius * 0.72);
-        const blob = blobGeometries[(layer + i + seed) % blobGeometries.length];
-        const matrix = makeMatrix(
-          Math.cos(angle) * offset,
-          layerY + (random() - 0.5) * height * 0.03,
-          Math.sin(angle) * offset,
-          (random() - 0.5) * 0.25,
-          random() * Math.PI * 2,
-          (random() - 0.5) * 0.25,
-          clumpRadius * (0.9 + random() * 0.25),
-          clumpRadius * (1.35 + random() * 0.35),
-          clumpRadius * (0.9 + random() * 0.25),
-        );
-        parts.push({ geometry: blob, matrix });
-      }
+    const buckets = makeCardBuckets(1);
+    const cards = isCompact ? 84 : 124;
+    for (let i = 0; i < cards; i += 1) {
+      const t = Math.pow(random(), 0.78);
+      const layerY = height * (0.09 + 0.88 * t);
+      const maxRadius = 0.6 * Math.pow(1 - t, 0.68) + 0.07;
+      const angle = random() * Math.PI * 2;
+      const radial = maxRadius * (0.4 + 0.6 * Math.sqrt(random()));
+      const position = new THREE.Vector3(
+        Math.cos(angle) * radial * 0.82,
+        layerY,
+        Math.sin(angle) * radial * 0.82,
+      );
+      const outward = new THREE.Vector3(
+        Math.cos(angle),
+        0.45,
+        Math.sin(angle),
+      ).normalize();
+      const width = height * (0.05 + random() * 0.026) + 0.07;
+      const cardHeight = width * (1.3 + random() * 0.4);
+      pushCard(
+        buckets[0],
+        position,
+        outward,
+        width,
+        cardHeight,
+        Math.floor(random() * 4),
+        random,
+      );
     }
-    const mesh = new THREE.Mesh(mergeParts(parts), cypressMat);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
     const group = new THREE.Group();
-    group.add(mesh);
+    buildCardFoliage(buckets, [cypressMat]).forEach((mesh) =>
+      group.add(mesh),
+    );
     return group;
   };
 
   const canopyLeafMats = [
     standard({
-      color: 0x3f9357,
-      roughness: 0.95,
+      map: leafAtlas,
+      color: 0x4c6b43,
+      roughness: 0.92,
       bumpMap: leafBump,
-      bumpScale: 0.03,
+      bumpScale: 0.02,
+      alphaTest: 0.32,
+      side: THREE.DoubleSide,
     }),
     standard({
-      color: 0x6bbd68,
-      roughness: 0.95,
+      map: leafAtlas,
+      color: 0x678253,
+      roughness: 0.92,
       bumpMap: leafBump,
-      bumpScale: 0.03,
+      bumpScale: 0.02,
+      alphaTest: 0.32,
+      side: THREE.DoubleSide,
     }),
     standard({
-      color: 0x2e7e4d,
-      roughness: 0.95,
+      map: leafAtlas,
+      color: 0x3d5939,
+      roughness: 0.92,
       bumpMap: leafBump,
-      bumpScale: 0.03,
+      bumpScale: 0.02,
+      alphaTest: 0.32,
+      side: THREE.DoubleSide,
     }),
   ];
+  canopyLeafMats.forEach((material) => {
+    material.alphaToCoverage = true;
+  });
 
   const makeCanopyTree = (seed: number, height: number, spread: number) => {
     const random = seededRandom(seed);
@@ -2572,93 +3174,107 @@ export function createVillaScene(
       0.028 * height + 0.03,
       9,
     );
-    const buckets: Part[][] = [[], [], []];
-    const clumps = 17;
-    for (let i = 0; i < clumps; i += 1) {
-      const angle = (i / clumps) * Math.PI * 2 + random() * 1.1;
-      const radial = Math.pow(random(), 0.62) * 0.68;
-      const cy =
-        forkY +
-        (0.15 + 0.4 * random()) * height -
-        radial * spread * 0.14;
-      const cx = fork.x + Math.cos(angle) * radial * spread;
-      const cz = fork.z + Math.sin(angle) * radial * spread;
-      if (i < 4) {
-        const branchEnd = new THREE.Vector3(
-          cx * 0.82,
-          cy - height * 0.12,
-          cz * 0.82,
-        );
-        limbPart(
-          trunkParts,
-          fork.clone().add(new THREE.Vector3(0, -0.04, 0)),
-          branchEnd,
-          0.022 * height + 0.02,
-          0.05,
-          7,
-        );
-      }
-      const radius =
-        spread *
-        (0.28 + random() * 0.17) *
-        (0.86 + 0.3 * clamp01((cy - forkY) / (height * 0.5)));
-      const blob = blobGeometries[(i + seed) % blobGeometries.length];
-      const matrix = makeMatrix(
-        cx,
-        cy,
-        cz,
-        (random() - 0.5) * 0.36,
-        random() * Math.PI * 2,
-        (random() - 0.5) * 0.36,
-        radius * (0.95 + random() * 0.3),
-        radius * (0.76 + random() * 0.28),
-        radius * (0.95 + random() * 0.3),
+
+    const branchCount = 4;
+    for (let i = 0; i < branchCount; i += 1) {
+      const angle = (i / branchCount) * Math.PI * 2 + random() * 0.9;
+      const reach = spread * (0.55 + random() * 0.25);
+      const branchEnd = new THREE.Vector3(
+        fork.x + Math.cos(angle) * reach * 0.8,
+        fork.y + height * (0.16 + random() * 0.12),
+        fork.z + Math.sin(angle) * reach * 0.8,
       );
-      buckets[i % 3].push({ geometry: blob, matrix });
+      limbPart(
+        trunkParts,
+        fork.clone().add(new THREE.Vector3(0, -0.04, 0)),
+        branchEnd,
+        0.022 * height + 0.02,
+        0.045,
+        7,
+      );
     }
+
     const trunk = new THREE.Mesh(mergeParts(trunkParts), trunkMat);
     trunk.castShadow = true;
     trunk.receiveShadow = true;
     group.add(trunk);
-    buildMergedFoliage(buckets, canopyLeafMats).forEach((mesh) => group.add(mesh));
+
+    const buckets = makeCardBuckets();
+    const cards = isCompact ? 84 : 118;
+    const crownCenter = new THREE.Vector3(
+      fork.x,
+      forkY + 0.29 * height,
+      fork.z,
+    );
+    for (let i = 0; i < cards; i += 1) {
+      const dir = randomDirection(random);
+      const fill = 0.44 + 0.56 * Math.pow(random(), 0.36);
+      const position = new THREE.Vector3(
+        crownCenter.x + dir.x * spread * 1.02 * fill,
+        crownCenter.y + dir.y * height * 0.31 * fill,
+        crownCenter.z + dir.z * spread * 0.98 * fill,
+      );
+      const outward = new THREE.Vector3(
+        dir.x,
+        dir.y * 0.75 + 0.3,
+        dir.z,
+      ).normalize();
+      const width = spread * (0.42 + random() * 0.18);
+      const cardHeight = width * (0.84 + random() * 0.24);
+      pushCard(
+        buckets[i % 3],
+        position,
+        outward,
+        width,
+        cardHeight,
+        Math.floor(random() * 4),
+        random,
+      );
+    }
+    buildCardFoliage(buckets, canopyLeafMats).forEach((mesh) =>
+      group.add(mesh),
+    );
     return group;
   };
 
   const makeFloweringBush = (seed: number, size: number, color: number) => {
     const group = makeBush(seed, size);
     const random = seededRandom(seed * 13 + 5);
-    const petalsMat = standard({ color, roughness: 0.8 });
-    const parts: Part[] = [];
-    const blob = blobGeometries[(seed + 1) % blobGeometries.length];
-    for (let i = 0; i < 40; i += 1) {
-      const angle = random() * Math.PI * 2;
-      const radialFactor = 0.46 + random() * 0.52;
-      const radial = size * radialFactor;
-      const dome = Math.sqrt(
-        Math.max(0.05, 1 - radialFactor * radialFactor * 0.9),
+    const petalsMat = standard({
+      map: flowerAtlas,
+      color,
+      roughness: 0.82,
+      alphaTest: 0.32,
+      side: THREE.DoubleSide,
+    });
+    petalsMat.alphaToCoverage = true;
+    const bucket = makeCardBuckets(1)[0];
+    const flowers = isCompact ? 22 : 32;
+    for (let i = 0; i < flowers; i += 1) {
+      const dir = randomDirection(random);
+      const fill = 0.78 + 0.2 * random();
+      const x = dir.x * size * 0.9 * fill;
+      const z = dir.z * size * 0.9 * fill;
+      const y =
+        size * (0.46 + 0.43 * fill * dir.y) +
+        (random() - 0.5) * size * 0.08;
+      const outward = new THREE.Vector3(
+        dir.x,
+        dir.y * 0.75 + 0.35,
+        dir.z,
+      ).normalize();
+      const width = size * (0.3 + random() * 0.12);
+      pushCard(
+        bucket,
+        new THREE.Vector3(x, Math.max(size * 0.2, y), z),
+        outward,
+        width,
+        width * (0.9 + random() * 0.16),
+        Math.floor(random() * 4),
+        random,
       );
-      const cy =
-        size * (0.27 + 0.87 * dome) + (random() - 0.5) * size * 0.12;
-      const r = size * (0.075 + random() * 0.06);
-      parts.push({
-        geometry: blob,
-        matrix: makeMatrix(
-          Math.cos(angle) * radial,
-          cy,
-          Math.sin(angle) * radial,
-          random() * 0.6,
-          random() * Math.PI * 2,
-          random() * 0.6,
-          r * 1.35,
-          r * 0.82,
-          r * 1.35,
-        ),
-      });
     }
-    const flowers = new THREE.Mesh(mergeParts(parts), petalsMat);
-    flowers.castShadow = true;
-    flowers.receiveShadow = true;
-    group.add(flowers);
+    buildCardFoliage([bucket], [petalsMat]).forEach((mesh) => group.add(mesh));
     return group;
   };
 
@@ -2942,11 +3558,11 @@ export function createVillaScene(
     seaPlaneGeometry,
     standard({
       map: seaTexture,
-      color: 0xb9edf2,
-      roughness: 0.32,
-      metalness: 0.16,
+      color: 0xdbeaec,
+      roughness: 0.38,
+      metalness: 0.12,
       emissive: new THREE.Color(0x1c6f88),
-      emissiveIntensity: 0.32,
+      emissiveIntensity: 0.16,
       fog: false,
     }),
   );
@@ -2954,115 +3570,58 @@ export function createVillaScene(
   sea.position.set(135, 7.4, -108);
   scene.add(sea);
 
-  makeRidge(300, 34, 10.5, 7, 5.2, -46, mountainMat(0x86b26c), [
+  makeRidge(300, 34, 10.5, 7, 5.2, -46, mountainMat(0x7d9067), [
     { x: 68, width: 9, dip: 0.95 },
     { x: -38, width: 8, dip: 0.95 },
     { x: 21, width: 6.5, dip: 0.9 },
   ]);
-  makeRidge(340, 44, 19, 19, 6.0, -76, mountainMat(0x6fa27b), [
+  makeRidge(340, 44, 19, 19, 6.0, -76, mountainMat(0x6f846f), [
     { x: 106, width: 13.5, dip: 0.95 },
     { x: -52, width: 11, dip: 0.95 },
     { x: 34, width: 9, dip: 0.88 },
   ]);
-  makeRidge(440, 64, 30, 33, 4.6, -128, mountainMat(0x82b3c0), [
+  makeRidge(440, 64, 30, 33, 4.6, -128, mountainMat(0x8196a0), [
     { x: 171, width: 22, dip: 0.95 },
     { x: -77, width: 18, dip: 0.95 },
     { x: 61, width: 14, dip: 0.9 },
   ]);
 
-  const cloudWhiteMat = standard({
-    color: 0xeef5f7,
-    roughness: 1,
-    fog: false,
-    emissive: new THREE.Color(0xffffff),
-    emissiveIntensity: 0.4,
-    transparent: true,
-    opacity: 0.96,
-    depthWrite: false,
-  });
-  const cloudShadeMat = standard({
-    color: 0xc9dde6,
-    roughness: 1,
-    fog: false,
-    emissive: new THREE.Color(0xb9d2de),
-    emissiveIntensity: 0.24,
-    transparent: true,
-    opacity: 0.9,
-    depthWrite: false,
+  const cloudMaterials = [503, 521, 541, 557].map((seed) => {
+    const material = new THREE.SpriteMaterial({
+      map: makeCloudTexture(renderer, seed),
+      transparent: true,
+      opacity: 0.92,
+      depthWrite: false,
+      fog: false,
+    });
+    return material;
   });
   const cloudDefs = [
-    [-58, 37, -142, 0.8, 501],
-    [-16, 44, -158, 0.92, 509],
-    [34, 39, -148, 0.8, 521],
-    [76, 44, -164, 0.86, 541],
-    [-96, 32, -154, 0.72, 557],
-    [18, 30, -170, 0.66, 563],
-    [60, 29, -158, 0.68, 571],
-    [-38, 30, -168, 0.64, 577],
-    [110, 31, -150, 0.7, 587],
-    [-78, 27, -160, 0.62, 593],
+    [-58, 35, -142, 0.82, 0],
+    [-14, 41, -155, 0.94, 1],
+    [36, 37, -148, 0.82, 2],
+    [82, 43, -164, 0.94, 3],
+    [-98, 30, -154, 0.7, 0],
+    [18, 29, -166, 0.64, 2],
+    [62, 28, -158, 0.68, 1],
+    [-36, 29, -168, 0.62, 3],
+    [112, 30, -148, 0.7, 2],
+    [-78, 26, -158, 0.58, 0],
   ] as const;
-  for (const [cx, cy, cz, scale, seed] of cloudDefs) {
-    const random = seededRandom(seed * 11 + 3);
-    const whiteParts: Part[] = [];
-    const shadeParts: Part[] = [];
-    for (let i = 0; i < 9; i += 1) {
-      const t = i / 8;
-      const lift = Math.sin(t * Math.PI);
-      const offX = (t - 0.5) * 15 * scale + (random() - 0.5) * 2.4 * scale;
-      const width = (4.0 + random() * 2.8) * scale;
-      const height = (3.0 + random() * 1.7) * scale * (0.8 + lift * 0.35);
-      const offY =
-        (random() - 0.32) * 1.7 * scale + lift * 2.7 * scale;
-      const offZ = (random() - 0.5) * 3.2 * scale;
-      const blob = blobGeometries[(i + seed) % blobGeometries.length];
-      whiteParts.push({
-        geometry: blob,
-        matrix: makeMatrix(
-          offX,
-          offY,
-          offZ,
-          (random() - 0.5) * 0.2,
-          random() * Math.PI * 2,
-          (random() - 0.5) * 0.2,
-          width,
-          height,
-          width * (0.78 + random() * 0.16),
-        ),
-      });
-      if (i === 1 || i === 3 || i === 5 || i === 6) {
-        shadeParts.push({
-          geometry: blob,
-          matrix: makeMatrix(
-            offX,
-            offY - height * 0.5,
-            offZ + 0.4,
-            0,
-            random() * Math.PI * 2,
-            0,
-            width * 0.78,
-            height * 0.55,
-            width * 0.62,
-          ),
-        });
-      }
-    }
-    const cloudWhite = new THREE.Mesh(mergeParts(whiteParts), cloudWhiteMat);
-    const cloudShade = new THREE.Mesh(mergeParts(shadeParts), cloudShadeMat);
-    cloudWhite.position.set(cx, cy, cz);
-    cloudShade.position.set(cx, cy, cz);
-    cloudWhite.frustumCulled = false;
-    cloudShade.frustumCulled = false;
-    scene.add(cloudShade);
-    scene.add(cloudWhite);
+  for (const [cx, cy, cz, scale, materialIndex] of cloudDefs) {
+    const cloud = new THREE.Sprite(cloudMaterials[materialIndex]);
+    cloud.position.set(cx, cy, cz);
+    cloud.scale.set(30 * scale, 15 * scale, 1);
+    cloud.frustumCulled = false;
+    scene.add(cloud);
   }
 
   /* ----------------------------- Luces ------------------------------- */
 
-  const hemisphere = new THREE.HemisphereLight(0xf1f6ee, 0x7f9665, 1.12);
+  const hemisphere = new THREE.HemisphereLight(0xeef3ea, 0x7c8a70, 0.98);
   scene.add(hemisphere);
 
-  const sun = new THREE.DirectionalLight(0xfff0d4, 2.55);
+  const sun = new THREE.DirectionalLight(0xfff0d8, 2.35);
   sun.position.set(9, 13, 10);
   sun.castShadow = true;
   sun.shadow.mapSize.set(
@@ -3079,7 +3638,7 @@ export function createVillaScene(
   sun.shadow.normalBias = 0.03;
   scene.add(sun);
 
-  const fillLight = new THREE.DirectionalLight(0xb9d9ea, 0.5);
+  const fillLight = new THREE.DirectionalLight(0xb9d9ea, 0.38);
   fillLight.position.set(-8, 6, -6);
   scene.add(fillLight);
 
