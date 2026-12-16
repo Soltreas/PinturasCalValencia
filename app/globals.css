@@ -546,10 +546,11 @@
   .story-sky {
     background-image: linear-gradient(
       180deg,
-      #8fb2cc 0%,
-      #bed4dc 32%,
-      #ecdfca 56%,
-      #e7d5ba 100%
+      #5d9fd3 0%,
+      #83bcdf 30%,
+      #b9dbe8 54%,
+      #e1eef0 74%,
+      #e6f0e6 100%
     );
   }
 

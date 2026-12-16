@@ -215,39 +215,71 @@ function makeStuccoTextures(
 }
 
 function makeGroundTextures(renderer: THREE.WebGLRenderer, size: number) {
-  const repeat = 24;
+  const repeat = 26;
   const map = createCanvasTexture(
     renderer,
     size,
     (context, s) => {
-      context.fillStyle = "#d3bf9c";
+      context.fillStyle = "#7b9957";
       context.fillRect(0, 0, s, s);
       const random = seededRandom(31);
-      const tones = ["#c0a982", "#e3d1b1", "#ab9470", "#dcc9a8", "#c9b38c"];
+      const greens = [
+        "#6a884b",
+        "#8aa662",
+        "#5e7b43",
+        "#94ad6c",
+        "#7f9d5c",
+        "#738f52",
+      ];
+      const earths = ["#8e875f", "#7a7650", "#9c9068"];
 
-      for (let i = 0; i < 150; i += 1) {
-        const radius = s * (0.03 + random() * 0.12);
-        context.globalAlpha = 0.08 + random() * 0.1;
-        context.fillStyle = tones[Math.floor(random() * tones.length)];
+      for (let i = 0; i < 170; i += 1) {
+        const radius = s * (0.03 + random() * 0.13);
+        context.globalAlpha = 0.08 + random() * 0.12;
+        context.fillStyle = greens[Math.floor(random() * greens.length)];
         context.beginPath();
         context.arc(random() * s, random() * s, radius, 0, Math.PI * 2);
         context.fill();
       }
 
-      for (let i = 0; i < 420; i += 1) {
-        const x = random() * s;
-        const y = random() * s;
-        const rx = s * (0.004 + random() * 0.01);
-        const ry = rx * (0.55 + random() * 0.5);
-        context.globalAlpha = 0.25 + random() * 0.35;
-        context.fillStyle = random() > 0.5 ? "#efe2c8" : "#9c8765";
+      for (let i = 0; i < 26; i += 1) {
+        const radius = s * (0.02 + random() * 0.055);
+        context.globalAlpha = 0.1 + random() * 0.1;
+        context.fillStyle = earths[Math.floor(random() * earths.length)];
         context.beginPath();
-        context.ellipse(x, y, rx, ry, random() * Math.PI, 0, Math.PI * 2);
+        context.ellipse(
+          random() * s,
+          random() * s,
+          radius * 1.4,
+          radius,
+          random() * Math.PI,
+          0,
+          Math.PI * 2,
+        );
         context.fill();
       }
 
+      for (let i = 0; i < 900; i += 1) {
+        const x = random() * s;
+        const y = random() * s;
+        const length = s * (0.008 + random() * 0.024);
+        const angle = Math.PI / 2 + (random() - 0.5) * 1.5;
+        context.globalAlpha = 0.18 + random() * 0.3;
+        context.strokeStyle =
+          random() > 0.18
+            ? random() > 0.5
+              ? "#9ab573"
+              : "#4f6e3b"
+            : "#a79a6d";
+        context.lineWidth = 1 + (random() > 0.7 ? 1 : 0);
+        context.beginPath();
+        context.moveTo(x, y);
+        context.lineTo(x + Math.cos(angle) * length, y + Math.sin(angle) * length);
+        context.stroke();
+      }
+
       context.globalAlpha = 1;
-      addPixelGrain(context, s, seededRandom(47), 20);
+      addPixelGrain(context, s, seededRandom(47), 22);
     },
     { srgb: true, repeatX: repeat, repeatY: repeat },
   );
@@ -260,25 +292,28 @@ function makeGroundTextures(renderer: THREE.WebGLRenderer, size: number) {
       context.fillStyle = "#808080";
       context.fillRect(0, 0, s, s);
       const random = seededRandom(bumpRandomSeed);
-      for (let i = 0; i < 120; i += 1) {
-        const radius = s * (0.02 + random() * 0.1);
-        const shade = clampByte(96 + random() * 88);
-        context.globalAlpha = 0.12 + random() * 0.15;
+      for (let i = 0; i < 140; i += 1) {
+        const radius = s * (0.025 + random() * 0.11);
+        const shade = clampByte(104 + random() * 72);
+        context.globalAlpha = 0.12 + random() * 0.16;
         context.fillStyle = `rgb(${shade}, ${shade}, ${shade})`;
         context.beginPath();
         context.arc(random() * s, random() * s, radius, 0, Math.PI * 2);
         context.fill();
       }
-      for (let i = 0; i < 360; i += 1) {
+      for (let i = 0; i < 1300; i += 1) {
         const x = random() * s;
         const y = random() * s;
-        const r = s * (0.003 + random() * 0.008);
-        const shade = clampByte(random() > 0.5 ? 210 : 45);
-        context.globalAlpha = 0.3 + random() * 0.35;
-        context.fillStyle = `rgb(${shade}, ${shade}, ${shade})`;
+        const length = s * (0.008 + random() * 0.026);
+        const angle = Math.PI / 2 + (random() - 0.5) * 1.5;
+        const shade = clampByte(random() > 0.5 ? 196 : 66);
+        context.globalAlpha = 0.22 + random() * 0.3;
+        context.strokeStyle = `rgb(${shade}, ${shade}, ${shade})`;
+        context.lineWidth = 1;
         context.beginPath();
-        context.arc(x, y, r, 0, Math.PI * 2);
-        context.fill();
+        context.moveTo(x, y);
+        context.lineTo(x + Math.cos(angle) * length, y + Math.sin(angle) * length);
+        context.stroke();
       }
       context.globalAlpha = 1;
       addPixelGrain(context, s, seededRandom(bumpRandomSeed + 3), 30);
@@ -289,6 +324,90 @@ function makeGroundTextures(renderer: THREE.WebGLRenderer, size: number) {
   return { map, bumpMap };
 }
 
+function makeMountainTextures(renderer: THREE.WebGLRenderer, size: number) {
+  const map = createCanvasTexture(
+    renderer,
+    size,
+    (context, s) => {
+      context.fillStyle = "#d9dcd2";
+      context.fillRect(0, 0, s, s);
+      const random = seededRandom(401);
+      const speckles = ["#b8c0ac", "#eef1e4", "#9fa995", "#cdd3c2", "#c4ccb6"];
+      for (let i = 0; i < 260; i += 1) {
+        const radius = s * (0.025 + random() * 0.1);
+        context.globalAlpha = 0.12 + random() * 0.22;
+        context.fillStyle = speckles[Math.floor(random() * speckles.length)];
+        context.beginPath();
+        context.arc(random() * s, random() * s, radius, 0, Math.PI * 2);
+        context.fill();
+      }
+      for (let i = 0; i < 1700; i += 1) {
+        const x = random() * s;
+        const y = random() * s;
+        const r = s * (0.002 + random() * 0.006);
+        const shade = random() > 0.5 ? "#eef3e6" : "#98a48f";
+        context.globalAlpha = 0.2 + random() * 0.35;
+        context.fillStyle = shade;
+        context.beginPath();
+        context.arc(x, y, r, 0, Math.PI * 2);
+        context.fill();
+      }
+      context.globalAlpha = 1;
+    },
+    { srgb: true, repeatX: 14, repeatY: 3 },
+  );
+
+  const bumpMap = createCanvasTexture(
+    renderer,
+    size,
+    (context, s) => {
+      context.fillStyle = "#808080";
+      context.fillRect(0, 0, s, s);
+      const random = seededRandom(409);
+      for (let i = 0; i < 280; i += 1) {
+        const radius = s * (0.012 + random() * 0.07);
+        const shade = clampByte(88 + random() * 88);
+        context.globalAlpha = 0.18 + random() * 0.24;
+        context.fillStyle = `rgb(${shade}, ${shade}, ${shade})`;
+        context.beginPath();
+        context.arc(random() * s, random() * s, radius, 0, Math.PI * 2);
+        context.fill();
+      }
+      context.globalAlpha = 1;
+      addPixelGrain(context, s, seededRandom(419), 34);
+    },
+    { srgb: false, repeatX: 14, repeatY: 3 },
+  );
+
+  return { map, bumpMap };
+}
+
+function makeSeaTexture(renderer: THREE.WebGLRenderer, size: number) {
+  return createCanvasTexture(
+    renderer,
+    size,
+    (context, s) => {
+      const gradient = context.createLinearGradient(0, 0, 0, s);
+      gradient.addColorStop(0, "#5aa7bd");
+      gradient.addColorStop(0.55, "#3f8ea9");
+      gradient.addColorStop(1, "#2f7b97");
+      context.fillStyle = gradient;
+      context.fillRect(0, 0, s, s);
+      const random = seededRandom(431);
+      for (let i = 0; i < 220; i += 1) {
+        const y = random() * s;
+        const x = random() * s;
+        const width = s * (0.03 + random() * 0.2);
+        context.globalAlpha = 0.06 + random() * 0.22;
+        context.fillStyle = random() > 0.4 ? "#9ed7e2" : "#2a708c";
+        context.fillRect(x, y, width, 1 + random() * 2.2);
+      }
+      context.globalAlpha = 1;
+    },
+    { srgb: true, repeatX: 4, repeatY: 2 },
+  );
+}
+
 function makeGrassTextures(renderer: THREE.WebGLRenderer, size: number) {
   const repeatX = 14;
   const repeatY = 9;
@@ -297,10 +416,10 @@ function makeGrassTextures(renderer: THREE.WebGLRenderer, size: number) {
     renderer,
     size,
     (context, s) => {
-      context.fillStyle = "#99a277";
+      context.fillStyle = "#84a15b";
       context.fillRect(0, 0, s, s);
       const random = seededRandom(59);
-      const tones = ["#8c976c", "#a6b083", "#7f8b62", "#b3ba8f", "#939c70", "#aeb68a"];
+      const tones = ["#789650", "#93ad68", "#6d8a48", "#a1b876", "#809b56", "#98b16c"];
 
       for (let i = 0; i < 180; i += 1) {
         const radius = s * (0.03 + random() * 0.11);
@@ -954,7 +1073,7 @@ export function createVillaScene(
   renderer.localClippingEnabled = true;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0xecdfca, 34, 82);
+  scene.fog = new THREE.Fog(0xd2e4e2, 46, 175);
 
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 240);
   const cameraPosition = new THREE.Vector3();
@@ -988,6 +1107,8 @@ export function createVillaScene(
   const glassTexture = makeGlassTexture(renderer, 256);
   const leafBump = makeLeafBumpTexture(renderer, 256);
   const barkBump = makeBarkBumpTexture(renderer, 256);
+  const mountainTextures = makeMountainTextures(renderer, 256);
+  const seaTexture = makeSeaTexture(renderer, 256);
 
   const paintPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0.25);
 
@@ -1092,7 +1213,7 @@ export function createVillaScene(
     bumpScale: 0.03,
   });
   const palmLeafMat = standard({
-    color: 0x5b7545,
+    color: 0x4f7f3f,
     roughness: 0.9,
     bumpMap: leafBump,
     bumpScale: 0.02,
@@ -1100,32 +1221,30 @@ export function createVillaScene(
   });
   const leafMats = [
     standard({
-      color: 0x62754c,
+      color: 0x4f7a43,
       roughness: 0.95,
       bumpMap: leafBump,
       bumpScale: 0.03,
     }),
     standard({
-      color: 0x788a5c,
+      color: 0x6d9855,
       roughness: 0.95,
       bumpMap: leafBump,
       bumpScale: 0.03,
     }),
     standard({
-      color: 0x536743,
+      color: 0x3f6a3c,
       roughness: 0.95,
       bumpMap: leafBump,
       bumpScale: 0.03,
     }),
   ];
   const cypressMat = standard({
-    color: 0x4e6244,
+    color: 0x3f6a3d,
     roughness: 0.95,
     bumpMap: leafBump,
     bumpScale: 0.03,
   });
-  const hillMatA = standard({ color: 0xc5c2a8, roughness: 1 });
-  const hillMatB = standard({ color: 0xb7bca4, roughness: 1 });
   const potMat = standard({
     color: 0xb9653f,
     roughness: 0.9,
@@ -1150,7 +1269,7 @@ export function createVillaScene(
     roughness: 0.6,
   });
   const pebbleMat = standard({
-    color: 0xcbb894,
+    color: 0x9d998c,
     roughness: 0.95,
     bumpMap: stoneTextures.bumpMap,
     bumpScale: 0.02,
@@ -1169,17 +1288,17 @@ export function createVillaScene(
   ladderMat.depthWrite = true;
 
   const dryLeafColors = [
-    new THREE.Color(0x9a937a),
-    new THREE.Color(0xa39c82),
-    new THREE.Color(0x8d876f),
+    new THREE.Color(0x8f936d),
+    new THREE.Color(0x9a9f78),
+    new THREE.Color(0x848963),
   ];
   const freshLeafColors = [
-    new THREE.Color(0x62754c),
-    new THREE.Color(0x788a5c),
-    new THREE.Color(0x536743),
+    new THREE.Color(0x4f7a43),
+    new THREE.Color(0x6d9855),
+    new THREE.Color(0x3f6a3c),
   ];
-  const dryPalmColor = new THREE.Color(0x9a9375);
-  const freshPalmColor = new THREE.Color(0x5b7545);
+  const dryPalmColor = new THREE.Color(0x8e906c);
+  const freshPalmColor = new THREE.Color(0x4f7f3f);
   const rawAgedColor = new THREE.Color(0xcfc4b1);
   const rawCleanColor = new THREE.Color(0xffffff);
   const roofOldColor = new THREE.Color(0x8f7964);
@@ -1531,11 +1650,16 @@ export function createVillaScene(
     const gx = groundPositions.getX(i);
     const gz = groundPositions.getZ(i);
     const radius = Math.hypot(gx, gz);
-    if (radius > 22) {
-      const fade = smoothRange(radius, 22, 76);
+    if (radius > 19) {
+      const fade = smoothRange(radius, 19, 72);
       const ripple =
-        Math.sin(gx * 0.055 + 1.2) * 0.55 + Math.cos(gz * 0.07) * 0.45;
-      const rise = fade * ripple + smoothRange(-gz, 8, 46) * 1.6;
+        Math.sin(gx * 0.05 + 1.1) * 0.82 +
+        Math.cos(gz * 0.064) * 0.66 +
+        Math.sin((gx - gz) * 0.036 + 2) * 0.52;
+      let rise = fade * ripple + smoothRange(-gz, 6, 50) * 2.3;
+      const bay =
+        (1 - smoothRange(Math.abs(gx), 100, 140)) * smoothRange(-gz, 30, 52);
+      rise *= 1 - 0.9 * bay;
       groundPositions.setY(i, groundPositions.getY(i) + rise);
     }
   }
@@ -2409,6 +2533,135 @@ export function createVillaScene(
     return group;
   };
 
+  const canopyLeafMats = [
+    standard({
+      color: 0x3f9357,
+      roughness: 0.95,
+      bumpMap: leafBump,
+      bumpScale: 0.03,
+    }),
+    standard({
+      color: 0x6bbd68,
+      roughness: 0.95,
+      bumpMap: leafBump,
+      bumpScale: 0.03,
+    }),
+    standard({
+      color: 0x2e7e4d,
+      roughness: 0.95,
+      bumpMap: leafBump,
+      bumpScale: 0.03,
+    }),
+  ];
+
+  const makeCanopyTree = (seed: number, height: number, spread: number) => {
+    const random = seededRandom(seed);
+    const group = new THREE.Group();
+    const trunkParts: Part[] = [];
+    const forkY = height * (0.42 + random() * 0.08);
+    const fork = new THREE.Vector3(
+      (random() - 0.5) * 0.7,
+      forkY,
+      (random() - 0.5) * 0.6,
+    );
+    limbPart(
+      trunkParts,
+      new THREE.Vector3(0, 0, 0),
+      fork,
+      0.05 * height + 0.04,
+      0.028 * height + 0.03,
+      9,
+    );
+    const buckets: Part[][] = [[], [], []];
+    const clumps = 17;
+    for (let i = 0; i < clumps; i += 1) {
+      const angle = (i / clumps) * Math.PI * 2 + random() * 1.1;
+      const radial = Math.pow(random(), 0.62) * 0.68;
+      const cy =
+        forkY +
+        (0.15 + 0.4 * random()) * height -
+        radial * spread * 0.14;
+      const cx = fork.x + Math.cos(angle) * radial * spread;
+      const cz = fork.z + Math.sin(angle) * radial * spread;
+      if (i < 4) {
+        const branchEnd = new THREE.Vector3(
+          cx * 0.82,
+          cy - height * 0.12,
+          cz * 0.82,
+        );
+        limbPart(
+          trunkParts,
+          fork.clone().add(new THREE.Vector3(0, -0.04, 0)),
+          branchEnd,
+          0.022 * height + 0.02,
+          0.05,
+          7,
+        );
+      }
+      const radius =
+        spread *
+        (0.28 + random() * 0.17) *
+        (0.86 + 0.3 * clamp01((cy - forkY) / (height * 0.5)));
+      const blob = blobGeometries[(i + seed) % blobGeometries.length];
+      const matrix = makeMatrix(
+        cx,
+        cy,
+        cz,
+        (random() - 0.5) * 0.36,
+        random() * Math.PI * 2,
+        (random() - 0.5) * 0.36,
+        radius * (0.95 + random() * 0.3),
+        radius * (0.76 + random() * 0.28),
+        radius * (0.95 + random() * 0.3),
+      );
+      buckets[i % 3].push({ geometry: blob, matrix });
+    }
+    const trunk = new THREE.Mesh(mergeParts(trunkParts), trunkMat);
+    trunk.castShadow = true;
+    trunk.receiveShadow = true;
+    group.add(trunk);
+    buildMergedFoliage(buckets, canopyLeafMats).forEach((mesh) => group.add(mesh));
+    return group;
+  };
+
+  const makeFloweringBush = (seed: number, size: number, color: number) => {
+    const group = makeBush(seed, size);
+    const random = seededRandom(seed * 13 + 5);
+    const petalsMat = standard({ color, roughness: 0.8 });
+    const parts: Part[] = [];
+    const blob = blobGeometries[(seed + 1) % blobGeometries.length];
+    for (let i = 0; i < 40; i += 1) {
+      const angle = random() * Math.PI * 2;
+      const radialFactor = 0.46 + random() * 0.52;
+      const radial = size * radialFactor;
+      const dome = Math.sqrt(
+        Math.max(0.05, 1 - radialFactor * radialFactor * 0.9),
+      );
+      const cy =
+        size * (0.27 + 0.87 * dome) + (random() - 0.5) * size * 0.12;
+      const r = size * (0.075 + random() * 0.06);
+      parts.push({
+        geometry: blob,
+        matrix: makeMatrix(
+          Math.cos(angle) * radial,
+          cy,
+          Math.sin(angle) * radial,
+          random() * 0.6,
+          random() * Math.PI * 2,
+          random() * 0.6,
+          r * 1.35,
+          r * 0.82,
+          r * 1.35,
+        ),
+      });
+    }
+    const flowers = new THREE.Mesh(mergeParts(parts), petalsMat);
+    flowers.castShadow = true;
+    flowers.receiveShadow = true;
+    group.add(flowers);
+    return group;
+  };
+
   addPlant(makeBush(11, 0.82), -3.0, 5.65, 1, 0.42);
   addPlant(makeBush(23, 0.76), 3.05, 5.85, 1, 0.48);
   addPlant(makeBush(37, 0.64), -1.85, 4.9, 1, 0.5);
@@ -2422,6 +2675,14 @@ export function createVillaScene(
   addPlant(makeBush(83, 0.4), 2.35, 6.7, 1, 0.54);
   addPlant(makeBush(97, 0.52), -6.55, 2.25, 1, 0.58);
   addPlant(makeBush(109, 0.48), 5.95, 2.5, 1, 0.62);
+  addPlant(makeBush(127, 0.82), -9.4, 3.4, 1, 0.56, 0.74);
+  addPlant(makeBush(139, 0.86), 9.6, 3.3, 1, 0.58, 0.74);
+  addPlant(makeBush(149, 0.7), -6.9, 6.45, 1, 0.6, 0.78);
+  addPlant(makeBush(157, 0.72), 6.95, 6.55, 1, 0.62, 0.78);
+  addPlant(makeFloweringBush(163, 0.5, 0xb03d63), -1.62, 7.15, 1, 0.56, 0.72);
+  addPlant(makeFloweringBush(173, 0.48, 0xd0632f), 1.66, 7.2, 1, 0.58, 0.72);
+  addPlant(makeFloweringBush(181, 0.62, 0xb84a6c), -10.1, 0.9, 1, 0.6, 0.76);
+  addPlant(makeFloweringBush(191, 0.58, 0xcc5a34), 10.3, 1.1, 1, 0.62, 0.76);
 
   const potLeft = makePot(4);
   potLeft.position.set(-1.02, 0.45, 3.85);
@@ -2440,15 +2701,44 @@ export function createVillaScene(
     scene.add(cypress);
   }
 
+  for (const [x, z, height, spread, seed] of [
+    [-16.0, -9.0, 8.3, 4.2, 301],
+    [16.0, -14.0, 8.5, 4.2, 313],
+    [-20.0, -16.0, 9.3, 4.7, 323],
+    [11.0, -20.0, 9.4, 4.7, 337],
+    [-24.0, -4.0, 8.2, 4.2, 347],
+    [-24.5, -23.0, 10.2, 5.2, 367],
+    [8.0, -22.0, 9.4, 4.9, 379],
+    [-9.5, -16.0, 8.4, 4.3, 397],
+  ] as const) {
+    if (isCompact && Math.abs(x) > 23) continue;
+    const tree = makeCanopyTree(seed, height, spread);
+    tree.position.set(x, 0, z);
+    scene.add(tree);
+  }
+
+  for (const [x, z, height, seed] of [
+    [-13.6, -6.8, 7.4, 41],
+    [11.6, -9.2, 8.0, 43],
+    [-17.0, -12.0, 7.0, 45],
+    [18.0, -13.0, 8.2, 47],
+    [-12.4, 4.0, 6.4, 49],
+    [12.8, 4.4, 6.8, 51],
+  ] as const) {
+    const palm = makePalm(seed, height);
+    palm.position.set(x, 0, z);
+    scene.add(palm);
+  }
+
   /* ------------------------- Hierba y guijarros ----------------------- */
 
   const makeGrassTufts = () => {
     const random = seededRandom(211);
     const positions: number[] = [];
     const colors: number[] = [];
-    const low = new THREE.Color(0x76855d);
-    const high = new THREE.Color(0xa1ab7e);
-    const count = isCompact ? 190 : 480;
+    const low = new THREE.Color(0x547c3a);
+    const high = new THREE.Color(0x8bb05f);
+    const count = isCompact ? 240 : 620;
     let placed = 0;
     let attempts = 0;
 
@@ -2573,43 +2863,206 @@ export function createVillaScene(
   pebbles.receiveShadow = true;
   scene.add(pebbles);
 
-  /* --------------------------- Colinas lejanas ----------------------- */
+  /* ------------------- Cordillera de la Costa y mar ------------------ */
 
-  const hillGeometry = new THREE.SphereGeometry(
-    1,
-    28,
-    10,
-    0,
-    Math.PI * 2,
-    0,
-    Math.PI / 2,
-  );
-  const addHill = (
-    x: number,
+  const mountainMat = (color: number) =>
+    standard({
+      color,
+      map: mountainTextures.map,
+      bumpMap: mountainTextures.bumpMap,
+      bumpScale: 0.4,
+      roughness: 1,
+      vertexColors: true,
+    });
+
+  const makeRidge = (
+    width: number,
+    depth: number,
+    amplitude: number,
+    seed: number,
+    peakFreq: number,
     z: number,
-    scaleX: number,
-    scaleY: number,
-    scaleZ: number,
     material: THREE.Material,
+    gaps: { x: number; width: number; dip: number }[] = [],
   ) => {
-    const hill = new THREE.Mesh(hillGeometry, material);
-    hill.scale.set(scaleX, scaleY, scaleZ);
-    hill.position.set(x, -0.25, z);
-    hill.receiveShadow = false;
-    hill.castShadow = false;
-    scene.add(hill);
+    const segX = isCompact ? 72 : 116;
+    const segZ = isCompact ? 12 : 16;
+    const geometry = new THREE.PlaneGeometry(width, depth, segX, segZ);
+    geometry.rotateX(-Math.PI / 2);
+    const pos = geometry.attributes.position as THREE.BufferAttribute;
+    const colors: number[] = [];
+    for (let i = 0; i < pos.count; i += 1) {
+      const px = pos.getX(i);
+      const pz = pos.getZ(i);
+      const u = px / (width / 2);
+      const zt = (pz + depth / 2) / depth;
+      const peakBase =
+        0.55 +
+        0.24 * Math.sin(u * peakFreq + seed * 0.71) +
+        0.14 * Math.sin(u * peakFreq * 2.23 + seed * 1.3 + 1.7) +
+        0.08 * Math.sin(u * peakFreq * 4.61 + seed * 0.4 + 0.3) +
+        0.05 * Math.sin(u * peakFreq * 8.3 + seed * 2.1);
+      let gapFactor = 1;
+      for (const gap of gaps) {
+        const g = Math.exp(-Math.pow((px - gap.x) / gap.width, 2));
+        gapFactor *= 1 - gap.dip * g;
+      }
+      const peak = Math.max(0.08, peakBase) * gapFactor;
+      const crest = Math.exp(-Math.pow((zt - 0.42) / 0.31, 2));
+      const shoulder = 0.3 * Math.exp(-Math.pow((zt - 0.2) / 0.17, 2));
+      const crag =
+        1 +
+        0.11 * Math.sin(px * 0.23 + zt * 9 + seed * 0.5) +
+        0.055 * Math.sin(px * 0.51 - zt * 14 + seed * 1.4);
+      let h =
+        amplitude *
+        peak *
+        (crest + shoulder * (0.55 + 0.45 * peak)) *
+        crag;
+      h += amplitude * 0.022 * Math.sin(px * 0.31 + seed) * crest;
+      h = Math.max(0.02, h);
+      pos.setY(i, h);
+      const t = clamp01(h / (amplitude * 0.92));
+      const shade = 0.74 + 0.26 * Math.pow(t, 0.85);
+      colors.push(shade, shade, shade);
+    }
+    geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    geometry.computeVertexNormals();
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(0, 0.15, z);
+    mesh.receiveShadow = false;
+    mesh.castShadow = false;
+    scene.add(mesh);
+    return mesh;
   };
-  addHill(-27, -38, 27, 7, 18, hillMatA);
-  addHill(18, -44, 31, 8.5, 20, hillMatB);
-  addHill(44, -35, 21, 5.5, 16, hillMatA);
-  addHill(-52, -30, 20, 4.5, 15, hillMatB);
+
+  const seaPlaneGeometry = new THREE.PlaneGeometry(120, 110);
+  seaPlaneGeometry.rotateX(-Math.PI / 2);
+  const sea = new THREE.Mesh(
+    seaPlaneGeometry,
+    standard({
+      map: seaTexture,
+      color: 0xb9edf2,
+      roughness: 0.32,
+      metalness: 0.16,
+      emissive: new THREE.Color(0x1c6f88),
+      emissiveIntensity: 0.32,
+      fog: false,
+    }),
+  );
+  sea.rotation.x = 0.11;
+  sea.position.set(135, 7.4, -108);
+  scene.add(sea);
+
+  makeRidge(300, 34, 10.5, 7, 5.2, -46, mountainMat(0x86b26c), [
+    { x: 68, width: 9, dip: 0.95 },
+    { x: -38, width: 8, dip: 0.95 },
+    { x: 21, width: 6.5, dip: 0.9 },
+  ]);
+  makeRidge(340, 44, 19, 19, 6.0, -76, mountainMat(0x6fa27b), [
+    { x: 106, width: 13.5, dip: 0.95 },
+    { x: -52, width: 11, dip: 0.95 },
+    { x: 34, width: 9, dip: 0.88 },
+  ]);
+  makeRidge(440, 64, 30, 33, 4.6, -128, mountainMat(0x82b3c0), [
+    { x: 171, width: 22, dip: 0.95 },
+    { x: -77, width: 18, dip: 0.95 },
+    { x: 61, width: 14, dip: 0.9 },
+  ]);
+
+  const cloudWhiteMat = standard({
+    color: 0xeef5f7,
+    roughness: 1,
+    fog: false,
+    emissive: new THREE.Color(0xffffff),
+    emissiveIntensity: 0.4,
+    transparent: true,
+    opacity: 0.96,
+    depthWrite: false,
+  });
+  const cloudShadeMat = standard({
+    color: 0xc9dde6,
+    roughness: 1,
+    fog: false,
+    emissive: new THREE.Color(0xb9d2de),
+    emissiveIntensity: 0.24,
+    transparent: true,
+    opacity: 0.9,
+    depthWrite: false,
+  });
+  const cloudDefs = [
+    [-58, 37, -142, 0.8, 501],
+    [-16, 44, -158, 0.92, 509],
+    [34, 39, -148, 0.8, 521],
+    [76, 44, -164, 0.86, 541],
+    [-96, 32, -154, 0.72, 557],
+    [18, 30, -170, 0.66, 563],
+    [60, 29, -158, 0.68, 571],
+    [-38, 30, -168, 0.64, 577],
+    [110, 31, -150, 0.7, 587],
+    [-78, 27, -160, 0.62, 593],
+  ] as const;
+  for (const [cx, cy, cz, scale, seed] of cloudDefs) {
+    const random = seededRandom(seed * 11 + 3);
+    const whiteParts: Part[] = [];
+    const shadeParts: Part[] = [];
+    for (let i = 0; i < 9; i += 1) {
+      const t = i / 8;
+      const lift = Math.sin(t * Math.PI);
+      const offX = (t - 0.5) * 15 * scale + (random() - 0.5) * 2.4 * scale;
+      const width = (4.0 + random() * 2.8) * scale;
+      const height = (3.0 + random() * 1.7) * scale * (0.8 + lift * 0.35);
+      const offY =
+        (random() - 0.32) * 1.7 * scale + lift * 2.7 * scale;
+      const offZ = (random() - 0.5) * 3.2 * scale;
+      const blob = blobGeometries[(i + seed) % blobGeometries.length];
+      whiteParts.push({
+        geometry: blob,
+        matrix: makeMatrix(
+          offX,
+          offY,
+          offZ,
+          (random() - 0.5) * 0.2,
+          random() * Math.PI * 2,
+          (random() - 0.5) * 0.2,
+          width,
+          height,
+          width * (0.78 + random() * 0.16),
+        ),
+      });
+      if (i === 1 || i === 3 || i === 5 || i === 6) {
+        shadeParts.push({
+          geometry: blob,
+          matrix: makeMatrix(
+            offX,
+            offY - height * 0.5,
+            offZ + 0.4,
+            0,
+            random() * Math.PI * 2,
+            0,
+            width * 0.78,
+            height * 0.55,
+            width * 0.62,
+          ),
+        });
+      }
+    }
+    const cloudWhite = new THREE.Mesh(mergeParts(whiteParts), cloudWhiteMat);
+    const cloudShade = new THREE.Mesh(mergeParts(shadeParts), cloudShadeMat);
+    cloudWhite.position.set(cx, cy, cz);
+    cloudShade.position.set(cx, cy, cz);
+    cloudWhite.frustumCulled = false;
+    cloudShade.frustumCulled = false;
+    scene.add(cloudShade);
+    scene.add(cloudWhite);
+  }
 
   /* ----------------------------- Luces ------------------------------- */
 
-  const hemisphere = new THREE.HemisphereLight(0xfff1dc, 0xa8916f, 1.15);
+  const hemisphere = new THREE.HemisphereLight(0xf1f6ee, 0x7f9665, 1.12);
   scene.add(hemisphere);
 
-  const sun = new THREE.DirectionalLight(0xffe7c4, 2.6);
+  const sun = new THREE.DirectionalLight(0xfff0d4, 2.55);
   sun.position.set(9, 13, 10);
   sun.castShadow = true;
   sun.shadow.mapSize.set(
@@ -2626,7 +3079,7 @@ export function createVillaScene(
   sun.shadow.normalBias = 0.03;
   scene.add(sun);
 
-  const fillLight = new THREE.DirectionalLight(0xbfd8e8, 0.45);
+  const fillLight = new THREE.DirectionalLight(0xb9d9ea, 0.5);
   fillLight.position.set(-8, 6, -6);
   scene.add(fillLight);
 
