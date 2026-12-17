@@ -110,9 +110,10 @@ function makeStuccoTextures(
     seed: number;
     repeat: number;
     size: number;
+    weathering?: boolean;
   },
 ) {
-  const { size, base, blotches, seed, repeat } = options;
+  const { size, base, blotches, seed, repeat, weathering = false } = options;
 
   const map = createCanvasTexture(
     renderer,
@@ -162,6 +163,71 @@ function makeStuccoTextures(
         context.fill();
       }
       context.globalAlpha = 1;
+
+      if (weathering) {
+        const wear = seededRandom(seed + 991);
+
+        for (let i = 0; i < 13; i += 1) {
+          const x = wear() * s;
+          const top = wear() * s * 0.46;
+          const length = s * (0.22 + wear() * 0.52);
+          const width = s * (0.014 + wear() * 0.036);
+          const tone = wear() > 0.5 ? "112, 102, 82" : "120, 124, 100";
+          const damp = context.createLinearGradient(
+            x,
+            top,
+            x + width * 0.6,
+            top + length,
+          );
+          damp.addColorStop(0, `rgba(${tone}, 0)`);
+          damp.addColorStop(0.18, `rgba(${tone}, 0.085)`);
+          damp.addColorStop(0.72, `rgba(${tone}, 0.045)`);
+          damp.addColorStop(1, `rgba(${tone}, 0)`);
+          context.fillStyle = damp;
+          context.fillRect(x, top, width, length);
+        }
+
+        for (let i = 0; i < 11; i += 1) {
+          let x = wear() * s;
+          let y = wear() * s;
+          context.beginPath();
+          context.moveTo(x, y);
+          const steps = 2 + Math.floor(wear() * 4);
+          for (let step = 0; step < steps; step += 1) {
+            x += (wear() - 0.5) * s * 0.085;
+            y += s * (0.024 + wear() * 0.06);
+            context.lineTo(x, y);
+          }
+          context.strokeStyle =
+            wear() > 0.34
+              ? "rgba(96, 84, 66, 0.2)"
+              : "rgba(250, 244, 230, 0.2)";
+          context.lineWidth = 0.6 + wear() * 0.8;
+          context.stroke();
+        }
+
+        for (let i = 0; i < 22; i += 1) {
+          const x = wear() * s;
+          const y = wear() * s;
+          const radius = s * (0.012 + wear() * 0.048);
+          context.globalAlpha = 0.05 + wear() * 0.08;
+          context.fillStyle = wear() > 0.46 ? "#c3b49b" : "#ece2d0";
+          context.beginPath();
+          const sides = 7;
+          for (let side = 0; side < sides; side += 1) {
+            const angle = (side / sides) * Math.PI * 2;
+            const r = radius * (0.62 + wear() * 0.78);
+            const px = x + Math.cos(angle) * r;
+            const py = y + Math.sin(angle) * r * 0.7;
+            if (side === 0) context.moveTo(px, py);
+            else context.lineTo(px, py);
+          }
+          context.closePath();
+          context.fill();
+        }
+        context.globalAlpha = 1;
+      }
+
       addPixelGrain(context, s, seededRandom(seed + 7), 12);
     },
     { srgb: true, repeatX: repeat, repeatY: repeat },
@@ -1259,29 +1325,29 @@ function makePorchTileTextures(renderer: THREE.WebGLRenderer, size: number) {
 function makeGlassTexture(renderer: THREE.WebGLRenderer, size: number) {
   return createCanvasTexture(renderer, size, (context, s) => {
     const base = context.createLinearGradient(0, 0, 0, s);
-    base.addColorStop(0, "#243f3e");
-    base.addColorStop(0.55, "#2c4a47");
-    base.addColorStop(1, "#355650");
+    base.addColorStop(0, "#27424e");
+    base.addColorStop(0.55, "#324f5c");
+    base.addColorStop(1, "#3d5c68");
     context.fillStyle = base;
     context.fillRect(0, 0, s, s);
 
     const warm = context.createLinearGradient(0, s * 0.5, 0, s);
     warm.addColorStop(0, "rgba(255, 190, 120, 0)");
-    warm.addColorStop(1, "rgba(255, 190, 120, 0.16)");
+    warm.addColorStop(1, "rgba(255, 190, 120, 0.04)");
     context.fillStyle = warm;
     context.fillRect(0, 0, s, s);
 
     context.save();
     context.translate(s * 0.5, s * 0.5);
     context.rotate(-0.6);
-    const streak = context.createLinearGradient(-s * 0.5, 0, s * 0.5, 0);
-    streak.addColorStop(0, "rgba(255, 250, 235, 0)");
-    streak.addColorStop(0.42, "rgba(255, 250, 235, 0)");
-    streak.addColorStop(0.5, "rgba(255, 250, 235, 0.2)");
-    streak.addColorStop(0.58, "rgba(255, 250, 235, 0)");
-    streak.addColorStop(1, "rgba(255, 250, 235, 0)");
+    const streak = context.createLinearGradient(-s * 0.42, 0, s * 0.42, 0);
+    streak.addColorStop(0, "rgba(226, 240, 242, 0)");
+    streak.addColorStop(0.4, "rgba(226, 240, 242, 0)");
+    streak.addColorStop(0.5, "rgba(226, 240, 242, 0.07)");
+    streak.addColorStop(0.6, "rgba(226, 240, 242, 0)");
+    streak.addColorStop(1, "rgba(226, 240, 242, 0)");
     context.fillStyle = streak;
-    context.fillRect(-s, -s * 0.45, s * 2, s * 0.9);
+    context.fillRect(-s, -s * 0.42, s * 2, s * 0.84);
     context.restore();
   });
 }
@@ -1577,17 +1643,25 @@ export function createVillaScene(
   /* ------------------------------ Texturas ------------------------------ */
 
   const rawStucco = makeStuccoTextures(renderer, {
-    base: "#b9ae9c",
-    blotches: ["#8f8472", "#d0c4af", "#756b5b", "#a39784", "#6b6253"],
+    base: "#ddd3c1",
+    blotches: [
+      "#bfb19b",
+      "#eae1d1",
+      "#ab9e89",
+      "#d2c5b0",
+      "#9c907d",
+      "#f2ebdd",
+    ],
     seed: 7,
-    repeat: 2,
+    repeat: 3,
     size: textureSize,
+    weathering: true,
   });
   const creamStucco = makeStuccoTextures(renderer, {
     base: "#f2eadc",
     blotches: ["#fffaf0", "#e4d8c4", "#d9ccb6", "#fcf6ea", "#eae0ce"],
     seed: 19,
-    repeat: 2,
+    repeat: 3,
     size: textureSize,
   });
   const groundTextures = makeGroundTextures(renderer, textureSize);
@@ -1620,17 +1694,24 @@ export function createVillaScene(
     map: rawStucco.map,
     bumpMap: rawStucco.bumpMap,
     bumpScale: 0.05,
-    color: 0xcfc4b1,
+    color: 0xf2ecdf,
     roughness: 0.98,
   });
   const paintMat = standard({
     map: creamStucco.map,
     bumpMap: creamStucco.bumpMap,
-    bumpScale: 0.035,
+    bumpScale: 0.045,
     color: 0xffffff,
     roughness: 0.9,
     clippingPlanes: [paintPlane],
     clipShadows: true,
+  });
+  const frameMat = standard({
+    map: creamStucco.map,
+    bumpMap: creamStucco.bumpMap,
+    bumpScale: 0.03,
+    color: 0xbcb1a0,
+    roughness: 0.92,
   });
   const stoneMat = standard({
     color: 0xd6c6ab,
@@ -1670,8 +1751,8 @@ export function createVillaScene(
   const glassMat = standard({
     map: glassTexture,
     color: 0xffffff,
-    roughness: 0.16,
-    metalness: 0.25,
+    roughness: 0.3,
+    metalness: 0.12,
     emissive: new THREE.Color(0xffb35e),
     emissiveIntensity: 0.08,
   });
@@ -1847,10 +1928,42 @@ export function createVillaScene(
   ];
   const dryPalmColor = new THREE.Color(0x939073);
   const freshPalmColor = new THREE.Color(0x526f45);
-  const rawAgedColor = new THREE.Color(0xcfc4b1);
+  const rawAgedColor = new THREE.Color(0xe3d8c4);
   const rawCleanColor = new THREE.Color(0xffffff);
-  const roofOldColor = new THREE.Color(0x8f7964);
-  const roofNewColor = new THREE.Color(0xa95a3c);
+  const frameOldColor = new THREE.Color(0xbcb1a0);
+  const frameNewColor = new THREE.Color(0xffffff);
+  const roofOldColor = new THREE.Color(0x887a68);
+  const roofNewColor = new THREE.Color(0xa15b40);
+  const stoneOldColor = new THREE.Color(0xb6a792);
+  const stoneNewColor = new THREE.Color(0xd6c6ab);
+  const stepOldColor = new THREE.Color(0xc6b8a2);
+  const stepNewColor = new THREE.Color(0xe7dac3);
+  const woodOldColor = new THREE.Color(0x87745f);
+  const woodNewColor = new THREE.Color(0xa37443);
+  const darkWoodOldColor = new THREE.Color(0x6c5b48);
+  const darkWoodNewColor = new THREE.Color(0x4d3725);
+  const tealOldColor = new THREE.Color(0x586860);
+  const tealNewColor = new THREE.Color(0x385c52);
+  const tealPanelOldColor = new THREE.Color(0x526159);
+  const tealPanelNewColor = new THREE.Color(0x305149);
+  const lawnOldColor = new THREE.Color(0xcdc09f);
+  const lawnNewColor = new THREE.Color(0xffffff);
+  const groundOldColor = new THREE.Color(0xd3c6a8);
+  const groundNewColor = new THREE.Color(0xffffff);
+  const grassOldColor = new THREE.Color(0xcbbd99);
+  const grassNewColor = new THREE.Color(0xffffff);
+  const pathOldColor = new THREE.Color(0xc1b6a3);
+  const pathNewColor = new THREE.Color(0xffffff);
+  const porchOldColor = new THREE.Color(0xc2b7a4);
+  const porchNewColor = new THREE.Color(0xffffff);
+  const potOldColor = new THREE.Color(0xa17a65);
+  const potNewColor = new THREE.Color(0xbb5e38);
+  const brassOldColor = new THREE.Color(0x83704d);
+  const brassNewColor = new THREE.Color(0xcfa45b);
+  const ironOldColor = new THREE.Color(0x5a4d3d);
+  const ironNewColor = new THREE.Color(0x352c24);
+  const sunOldColor = new THREE.Color(0xf1e3ce);
+  const sunNewColor = new THREE.Color(0xffe8c2);
 
   const BASE_Y = 0.42;
   const house = new THREE.Group();
@@ -2478,9 +2591,9 @@ export function createVillaScene(
     const group = new THREE.Group();
     const batch = new GeometryBatcher();
 
-    batch.box(paintMat, width + 0.28, height + 0.28, 0.1, 0, 0, 0.04);
-    batch.box(paintMat, width + 0.48, 0.12, 0.19, 0, height / 2 + 0.19, 0.085);
-    batch.box(paintMat, width + 0.36, 0.06, 0.14, 0, height / 2 + 0.275, 0.07);
+    batch.box(frameMat, width + 0.28, height + 0.28, 0.1, 0, 0, 0.04);
+    batch.box(frameMat, width + 0.48, 0.12, 0.19, 0, height / 2 + 0.19, 0.085);
+    batch.box(frameMat, width + 0.36, 0.06, 0.14, 0, height / 2 + 0.275, 0.07);
 
     batch.box(stepMat, width + 0.42, 0.09, 0.25, 0, -height / 2 - 0.13, 0.115);
     batch.box(stepMat, width + 0.52, 0.05, 0.21, 0, -height / 2 - 0.195, 0.09);
@@ -2499,12 +2612,12 @@ export function createVillaScene(
     batch.box(glassMat, width - 0.02, height - 0.02, 0.04, 0, 0, 0.09);
 
     const bar = 0.075;
-    batch.box(paintMat, width, bar, 0.075, 0, height / 2 - bar / 2, 0.135);
-    batch.box(paintMat, width, bar, 0.075, 0, -height / 2 + bar / 2, 0.135);
-    batch.box(paintMat, bar, height, 0.075, -width / 2 + bar / 2, 0, 0.135);
-    batch.box(paintMat, bar, height, 0.075, width / 2 - bar / 2, 0, 0.135);
-    batch.box(paintMat, 0.055, height, 0.06, 0, 0, 0.138);
-    batch.box(paintMat, width, 0.055, 0.06, 0, height * 0.12, 0.138);
+    batch.box(frameMat, width, bar, 0.075, 0, height / 2 - bar / 2, 0.135);
+    batch.box(frameMat, width, bar, 0.075, 0, -height / 2 + bar / 2, 0.135);
+    batch.box(frameMat, bar, height, 0.075, -width / 2 + bar / 2, 0, 0.135);
+    batch.box(frameMat, bar, height, 0.075, width / 2 - bar / 2, 0, 0.135);
+    batch.box(frameMat, 0.055, height, 0.06, 0, 0, 0.138);
+    batch.box(frameMat, width, 0.055, 0.06, 0, height * 0.12, 0.138);
 
     if (shutters) {
       const shutterWidth = width * 0.44;
@@ -3618,7 +3731,7 @@ export function createVillaScene(
 
   /* ----------------------------- Luces ------------------------------- */
 
-  const hemisphere = new THREE.HemisphereLight(0xeef3ea, 0x7c8a70, 0.98);
+  const hemisphere = new THREE.HemisphereLight(0xeef3ea, 0x7c8a70, 1.06);
   scene.add(hemisphere);
 
   const sun = new THREE.DirectionalLight(0xfff0d8, 2.35);
@@ -3638,30 +3751,30 @@ export function createVillaScene(
   sun.shadow.normalBias = 0.03;
   scene.add(sun);
 
-  const fillLight = new THREE.DirectionalLight(0xb9d9ea, 0.38);
-  fillLight.position.set(-8, 6, -6);
+  const fillLight = new THREE.DirectionalLight(0xc6dfea, 0.68);
+  fillLight.position.set(-8, 6, 9);
   scene.add(fillLight);
 
   /* ---------------------------- Cámara ------------------------------- */
 
   const positionCurve = new THREE.CatmullRomCurve3(
     [
-      new THREE.Vector3(-8.6, 4.4, 15.2),
-      new THREE.Vector3(-5.8, 3.3, 12.2),
-      new THREE.Vector3(-2.2, 2.7, 9.6),
-      new THREE.Vector3(2.9, 2.6, 9.9),
-      new THREE.Vector3(3.4, 3.8, 15.6),
+      new THREE.Vector3(-4.55, 3.0, 7.3),
+      new THREE.Vector3(-4.05, 3.1, 9.3),
+      new THREE.Vector3(-2.55, 3.25, 11.4),
+      new THREE.Vector3(-0.95, 3.72, 14.3),
+      new THREE.Vector3(-0.65, 4.25, 17.7),
     ],
     false,
     "centripetal",
   );
   const targetCurve = new THREE.CatmullRomCurve3(
     [
-      new THREE.Vector3(-0.2, 2.25, 0.2),
-      new THREE.Vector3(-0.6, 2.35, 0.6),
-      new THREE.Vector3(-0.2, 2.45, 1.2),
-      new THREE.Vector3(0.4, 2.5, 0.8),
-      new THREE.Vector3(0.1, 2.3, 0.3),
+      new THREE.Vector3(-3.95, 2.4, 2.0),
+      new THREE.Vector3(-3.35, 2.42, 2.05),
+      new THREE.Vector3(-1.9, 2.46, 2.15),
+      new THREE.Vector3(-0.55, 2.52, 1.6),
+      new THREE.Vector3(0.0, 2.55, 0.9),
     ],
     false,
     "centripetal",
@@ -3673,18 +3786,16 @@ export function createVillaScene(
 
   const updateScene = (progress: number, time: number) => {
     const p = clamp01(progress);
+    const travel = smoothRange(p, 0, 1);
 
-    positionCurve.getPoint(p, cameraPosition);
-    targetCurve.getPoint(p, cameraTarget);
+    positionCurve.getPoint(travel, cameraPosition);
+    targetCurve.getPoint(travel, cameraTarget);
 
     const aspect = camera.aspect;
     const portrait = aspect < 0.85;
     const medium = !portrait && aspect < 1.25;
 
-    const baseFov =
-      p < 0.5
-        ? THREE.MathUtils.lerp(35, 37, smoothRange(p, 0, 0.5))
-        : THREE.MathUtils.lerp(37, 35, smoothRange(p, 0.5, 1));
+    const baseFov = THREE.MathUtils.lerp(38, 35, travel);
 
     const distanceFactor = portrait ? 1.25 + (0.85 - aspect) * 1.0 : 1;
     cameraOffset
@@ -3705,17 +3816,44 @@ export function createVillaScene(
       camera.updateProjectionMatrix();
     }
 
-    const paint = smoothRange(p, 0.36, 0.8);
+    const paint = smoothRange(p, 0.3, 0.82);
     paintPlane.constant = 0.25 + paint * 6.05;
 
     rawWallMat.color.lerpColors(
       rawAgedColor,
       rawCleanColor,
-      smoothRange(p, 0.16, 0.46),
+      smoothRange(p, 0.14, 0.44),
     );
-    const roofTone = smoothRange(p, 0.3, 0.9);
+
+    const restore = smoothRange(p, 0.28, 0.88);
+    frameMat.color.lerpColors(
+      frameOldColor,
+      frameNewColor,
+      smoothRange(p, 0.26, 0.78),
+    );
+    const roofTone = smoothRange(p, 0.34, 0.9);
     terracottaMat.color.lerpColors(roofOldColor, roofNewColor, roofTone);
     roofMat.color.lerpColors(roofOldColor, roofNewColor, roofTone);
+
+    stoneMat.color.lerpColors(stoneOldColor, stoneNewColor, restore);
+    stepMat.color.lerpColors(stepOldColor, stepNewColor, restore);
+    woodMat.color.lerpColors(woodOldColor, woodNewColor, restore);
+    darkWoodMat.color.lerpColors(darkWoodOldColor, darkWoodNewColor, restore);
+    tealMat.color.lerpColors(tealOldColor, tealNewColor, restore);
+    tealPanelMat.color.lerpColors(
+      tealPanelOldColor,
+      tealPanelNewColor,
+      restore,
+    );
+    pathMat.color.lerpColors(pathOldColor, pathNewColor, restore);
+    porchTileMat.color.lerpColors(porchOldColor, porchNewColor, restore);
+    lawnMat.color.lerpColors(lawnOldColor, lawnNewColor, restore);
+    groundMat.color.lerpColors(groundOldColor, groundNewColor, restore);
+    grassBladeMat.color.lerpColors(grassOldColor, grassNewColor, restore);
+    potMat.color.lerpColors(potOldColor, potNewColor, restore);
+    brassMat.color.lerpColors(brassOldColor, brassNewColor, restore);
+    brassMat.roughness = THREE.MathUtils.lerp(0.58, 0.32, restore);
+    ironMat.color.lerpColors(ironOldColor, ironNewColor, restore);
 
     const green = smoothRange(p, 0.42, 0.92);
     leafMats.forEach((material, index) => {
@@ -3727,8 +3865,8 @@ export function createVillaScene(
     });
     palmLeafMat.color.lerpColors(dryPalmColor, freshPalmColor, green);
 
-    glassMat.emissiveIntensity = 0.08 + smoothRange(p, 0.7, 0.98) * 0.5;
-    lampMat.emissiveIntensity = 0.12 + smoothRange(p, 0.7, 0.98) * 2.1;
+    glassMat.emissiveIntensity = 0.04 + smoothRange(p, 0.68, 0.98) * 0.57;
+    lampMat.emissiveIntensity = 0.08 + smoothRange(p, 0.66, 0.98) * 2.25;
 
     plants.forEach((plant) => {
       const growth = smoothRange(p, plant.start, plant.start + 0.24);
@@ -3748,10 +3886,11 @@ export function createVillaScene(
       }
     });
 
-    sun.intensity = 2.45 + 0.55 * smoothRange(p, 0.3, 0.9);
-    hemisphere.intensity = 1.05 + 0.22 * smoothRange(p, 0.2, 0.9);
-    renderer.toneMappingExposure =
-      0.98 + 0.08 * smoothRange(p, 0.2, 0.9);
+    sun.color.lerpColors(sunOldColor, sunNewColor, restore);
+    sun.intensity = 2.45 + 0.55 * restore;
+    fillLight.intensity = 0.68 + 0.12 * restore;
+    hemisphere.intensity = 1.1 + 0.18 * restore;
+    renderer.toneMappingExposure = 1.0 + 0.08 * restore;
 
     palms.forEach((palm) => {
       palm.crown.rotation.z = Math.sin(time * 0.6 + palm.phase) * 0.028;

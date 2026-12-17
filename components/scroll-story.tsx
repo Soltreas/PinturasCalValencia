@@ -65,7 +65,7 @@ export function ScrollStory() {
     canvas.setAttribute("role", "img");
     canvas.setAttribute(
       "aria-label",
-      "Ilustración 3D de una villa mediterránea que se transforma con pintura a la cal a medida que haces scroll",
+      "Ilustración 3D de una villa mediterránea: la cámara se aleja de un muro envejecido mientras la pintura a la cal lo transforma en blanco",
     );
     mount.appendChild(canvas);
 
@@ -217,7 +217,7 @@ export function ScrollStory() {
           >
             <span className="sm:hidden">Desliza</span>
             <span className="hidden sm:inline">
-              Desliza para verla renacer
+              Desliza para alejarte y verla renacer
             </span>
             <ArrowDownIcon className="h-3.5 w-3.5" />
           </span>
