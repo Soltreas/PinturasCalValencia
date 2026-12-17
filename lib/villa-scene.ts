@@ -1612,21 +1612,29 @@ export function createVillaScene(
   canvas: HTMLCanvasElement,
   options: VillaSceneOptions = {},
 ): VillaSceneHandle {
-  const isCompact = window.innerWidth < 768;
+  const isCompact =
+    Math.min(window.innerWidth, window.innerHeight) < 768 ||
+    window.matchMedia("(pointer: coarse)").matches;
   const textureSize = isCompact ? 512 : 1024;
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
-    antialias: true,
+    antialias: !isCompact,
     alpha: true,
-    powerPreference: "high-performance",
+    powerPreference: isCompact ? "default" : "high-performance",
+    failIfMajorPerformanceCaveat: false,
   });
   renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio || 1, isCompact ? 2 : 2.5),
+    Math.min(window.devicePixelRatio || 1, isCompact ? 1.75 : 2.5),
   );
   renderer.setClearColor(0x000000, 0);
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+
+  const handleContextLost = (event: Event) => {
+    event.preventDefault();
+  };
+  canvas.addEventListener("webglcontextlost", handleContextLost, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
@@ -3902,8 +3910,8 @@ export function createVillaScene(
   };
 
   const resize = () => {
-    const width = canvas.clientWidth || 1;
-    const height = canvas.clientHeight || 1;
+    const width = canvas.clientWidth || window.innerWidth || 1;
+    const height = canvas.clientHeight || window.innerHeight || 1;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
@@ -3927,7 +3935,18 @@ export function createVillaScene(
     render();
   };
 
+  const handleContextRestored = () => {
+    render();
+  };
+  canvas.addEventListener("webglcontextrestored", handleContextRestored, false);
+
   const dispose = () => {
+    canvas.removeEventListener("webglcontextlost", handleContextLost, false);
+    canvas.removeEventListener(
+      "webglcontextrestored",
+      handleContextRestored,
+      false,
+    );
     const geometries = new Set<THREE.BufferGeometry>();
     const materials = new Set<THREE.Material>();
     scene.traverse((object) => {

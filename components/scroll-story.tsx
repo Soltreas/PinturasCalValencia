@@ -50,6 +50,7 @@ export function ScrollStory() {
   const progressRef = useRef<HTMLSpanElement>(null);
   const [phase, setPhase] = useState(0);
   const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -126,6 +127,7 @@ export function ScrollStory() {
             if (!cancelled) syncOverlay(computeProgress());
           });
         }
+        if (!cancelled) setReady(true);
 
         intersectionObserver = new IntersectionObserver(
           (entries) => {
@@ -182,7 +184,7 @@ export function ScrollStory() {
         Cómo renace una fachada con pintura a la cal
       </h2>
 
-      <div className="sticky top-0 h-dvh overflow-hidden motion-reduce:relative motion-reduce:h-auto">
+      <div className="story-stage sticky top-0 overflow-hidden motion-reduce:relative">
         <div className="story-sky absolute inset-0 motion-reduce:relative motion-reduce:h-[58vh]">
           <div
             ref={mountRef}
@@ -195,6 +197,13 @@ export function ScrollStory() {
               alt="Villa mediterránea con fachada encalada"
               className="absolute inset-0 h-full w-full object-cover"
             />
+          )}
+          {!ready && !failed && (
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center motion-reduce:hidden">
+              <span className="glass-card kicker-sm rounded-full px-4 py-2 text-on-deep">
+                Cargando historia 3D…
+              </span>
+            </div>
           )}
         </div>
 

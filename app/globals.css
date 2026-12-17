@@ -543,6 +543,22 @@
       radial-gradient(45% 45% at 95% 10%, rgba(76, 90, 67, 0.12), transparent 72%);
   }
 
+  .story-stage {
+    height: 100vh;
+  }
+
+  @supports (height: 100dvh) {
+    .story-stage {
+      height: 100dvh;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .story-stage {
+      height: auto;
+    }
+  }
+
   .story-sky {
     background-image: linear-gradient(
       180deg,
