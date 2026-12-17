@@ -3759,10 +3759,10 @@ export function createVillaScene(
 
   const positionCurve = new THREE.CatmullRomCurve3(
     [
-      new THREE.Vector3(-4.55, 3.0, 7.3),
-      new THREE.Vector3(-4.05, 3.1, 9.3),
-      new THREE.Vector3(-2.55, 3.25, 11.4),
-      new THREE.Vector3(-0.95, 3.72, 14.3),
+      new THREE.Vector3(0.15, 2.95, 7.4),
+      new THREE.Vector3(0.05, 3.05, 9.4),
+      new THREE.Vector3(-0.2, 3.3, 11.8),
+      new THREE.Vector3(-0.5, 3.85, 14.6),
       new THREE.Vector3(-0.65, 4.25, 17.7),
     ],
     false,
@@ -3770,10 +3770,10 @@ export function createVillaScene(
   );
   const targetCurve = new THREE.CatmullRomCurve3(
     [
-      new THREE.Vector3(-3.95, 2.4, 2.0),
-      new THREE.Vector3(-3.35, 2.42, 2.05),
-      new THREE.Vector3(-1.9, 2.46, 2.15),
-      new THREE.Vector3(-0.55, 2.52, 1.6),
+      new THREE.Vector3(0.0, 2.5, 2.2),
+      new THREE.Vector3(0.0, 2.5, 2.1),
+      new THREE.Vector3(-0.15, 2.52, 1.9),
+      new THREE.Vector3(-0.45, 2.54, 1.4),
       new THREE.Vector3(0.0, 2.55, 0.9),
     ],
     false,
@@ -3869,12 +3869,10 @@ export function createVillaScene(
     lampMat.emissiveIntensity = 0.08 + smoothRange(p, 0.66, 0.98) * 2.25;
 
     plants.forEach((plant) => {
-      const growth = smoothRange(p, plant.start, plant.start + 0.24);
-      const scale = plant.scale * (plant.min + (1 - plant.min) * growth);
-      plant.group.scale.setScalar(scale);
+      plant.group.scale.setScalar(plant.scale);
     });
-    potLeft.scale.setScalar(0.94 + 0.06 * smoothRange(p, 0.35, 0.85));
-    potRight.scale.setScalar(0.94 + 0.06 * smoothRange(p, 0.35, 0.85));
+    potLeft.scale.setScalar(1);
+    potRight.scale.setScalar(1);
 
     const ladderOpacity =
       smoothRange(p, 0.16, 0.28) * (1 - smoothRange(p, 0.84, 0.94));
